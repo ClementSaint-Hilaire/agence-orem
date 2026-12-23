@@ -1,0 +1,33 @@
+/* Bloc de texte d'un cas client (Figma « Frame 38775 ») : 2 colonnes, intitulé · texte */
+.case-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  font-family: var(--font-primary);
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.case-section__title,
+.case-section__text {
+  margin: 0;
+  font: inherit;
+}
+
+.case-section__title {
+  color: var(--light); /* Figma : typography/primary */
+}
+
+.case-section__text {
+  color: var(--light-muted); /* Figma : typography/secondary */
+}
+
+/* Pas de mobile dans la maquette : l'intitulé passe au-dessus du texte. */
+@media (max-width: 720px) {
+  .case-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

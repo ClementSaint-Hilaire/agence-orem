@@ -1,0 +1,47 @@
+/* Témoignage (Figma « Frame 38786 ») : centré dans un bloc de 512 px de haut */
+.case-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 512px;
+  margin: 0;
+  font-family: var(--font-primary);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.case-quote__mark,
+.case-quote__text {
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+  color: var(--light); /* Figma : typography/primary */
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  line-height: 1.1;
+}
+
+.case-quote__text p {
+  margin: 0;
+}
+
+.case-quote__author {
+  width: 100%;
+  padding-top: 16px;
+  color: var(--light-muted); /* Figma : typography/secondary */
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 1.2;
+}
+
+.case-quote__name {
+  color: var(--light);
+}
+
+@media (max-width: 720px) {
+  .case-quote {
+    min-height: 0;
+    padding-block: 96px;
+  }
+}

@@ -1,0 +1,60 @@
+<!--
+  Section « expertises » (Figma « expertises ») : titre et accroche, puis une carte par expertise.
+  Comportement : expertises.js (apparition au scroll).
+
+  Chaque carte est un lien vers l'offre (href="#" en attendant les pages Offres).
+  Au survol ou au focus, son cadre et son fond en dégradé apparaissent (bleu pour Branding,
+  orange pour Site web : expertises.css), et ses livrables (annotations de la maquette)
+  se posent autour du texte, comme les légendes du hero. Sur écran tactile, tout est
+  affiché d'emblée.
+  Livrables : --x et --y placent le centre du mot dans la carte (en %), --i fixe l'ordre
+  d'apparition. Gardez-les hors de la bande centrale (entre 32 % et 68 % de hauteur),
+  réservée au texte.
+-->
+<section class="expertises" data-component="expertises" aria-labelledby="expertises-title">
+  <div class="expertises__head">
+    <h2 class="expertises__title" id="expertises-title">Le même niveau, partout où l’on vous voit.</h2>
+    <p class="expertises__intro">Une nouvelle identité, un nouveau site, <span class="expertises__intro-em">ou les deux.</span></p>
+  </div>
+
+  <div class="expertises__list">
+    <a class="expertise-card expertise-card--branding" href="#" aria-labelledby="expertise-branding" aria-describedby="expertise-branding-text">
+      <span class="expertise-card__bg" aria-hidden="true"></span>
+      <div class="expertise-card__body">
+        <h3 class="expertise-card__title" id="expertise-branding">Branding</h3>
+        <div class="expertise-card__text" id="expertise-branding-text">
+          <p class="expertise-card__lead">Une identité qu’on reconnaît au premier regard.</p>
+          <p>Nous commençons par comprendre votre métier, puis nous le traduisons en une image qui n’appartient qu’à vous.</p>
+        </div>
+      </div>
+      <ul class="expertise-card__words" role="list">
+        <li style="--x: 30%; --y: 9%; --i: 0">Plateforme de marque</li>
+        <li style="--x: 74%; --y: 14%; --i: 1">Logo</li>
+        <li style="--x: 56%; --y: 22%; --i: 2">Identité graphique et verbale</li>
+        <li style="--x: 24%; --y: 30%; --i: 3">Charte graphique</li>
+        <li style="--x: 72%; --y: 72%; --i: 4">Cartes de visite</li>
+        <li style="--x: 32%; --y: 82%; --i: 5">Kit réseaux sociaux</li>
+        <li style="--x: 62%; --y: 92%; --i: 6">Mises en situation</li>
+      </ul>
+    </a>
+
+    <a class="expertise-card expertise-card--site" href="#" aria-labelledby="expertise-site-web" aria-describedby="expertise-site-web-text">
+      <span class="expertise-card__bg" aria-hidden="true"></span>
+      <div class="expertise-card__body">
+        <h3 class="expertise-card__title" id="expertise-site-web">Site web</h3>
+        <div class="expertise-card__text" id="expertise-site-web-text">
+          <p class="expertise-card__lead">Un site qui parle de vous comme vous le feriez.</p>
+          <p>Nous construisons chaque page comme votre meilleur rendez-vous client : les bonnes réponses, dans le bon ordre.</p>
+        </div>
+      </div>
+      <ul class="expertise-card__words" role="list">
+        <li style="--x: 32%; --y: 9%; --i: 0">Maquettes PC et mobile</li>
+        <li style="--x: 50%; --y: 19%; --i: 1">Pensé pour être trouvé par Google et les IA</li>
+        <li style="--x: 38%; --y: 29%; --i: 2">Modifiable par vous et avec l’IA</li>
+        <li style="--x: 66%; --y: 71%; --i: 3">Outils d’analyse connectés</li>
+        <li style="--x: 34%; --y: 81%; --i: 4">Formation à la prise en main</li>
+        <li style="--x: 62%; --y: 91%; --i: 5">2 mois d’évolution inclus</li>
+      </ul>
+    </a>
+  </div>
+</section>

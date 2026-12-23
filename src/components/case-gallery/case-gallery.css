@@ -1,0 +1,21 @@
+/* Visuels d'un cas client (Figma « Frame 38728 ») : grand visuel (1620 × 1095), puis deux carrés */
+.case-gallery {
+  --placeholder: var(--light); /* Figma : cadres vides en typography/primary */
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--case-padding);
+}
+
+.case-gallery .media {
+  border-radius: 0;
+}
+
+.case-gallery__wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 1620 / 1095;
+}
+
+.case-gallery__square {
+  aspect-ratio: 1;
+}

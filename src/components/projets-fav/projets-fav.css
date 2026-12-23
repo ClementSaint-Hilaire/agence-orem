@@ -1,0 +1,261 @@
+/*
+  Section « projets favoris » (Figma « projets-fav ») : en-tête sur 3 colonnes
+  (titre · affichage · filtres), puis les cartes (components/project-card).
+
+  Mode sombre, comme le hero : --ink et --muted sont redéfinis pour la section,
+  les cartes s'en servent. Pour le mode clair de la maquette :
+  --ink: var(--black), --muted: var(--dark-muted), --placeholder: var(--light),
+  fond var(--light), et retirer le filtre des icônes (plus bas).
+*/
+.projets-fav {
+  --ink: var(--light); /* Figma : typography/primary */
+  --muted: var(--light-muted); /* Figma : typography/secondary */
+  --placeholder: #121212; /* fond d'une image pas encore chargée */
+  --thumb-w: 220px; /* images de la vue liste (Figma : 220 × 135,19) */
+
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 128px 32px;
+  background: var(--dark);
+  color: var(--ink);
+}
+
+.projets-fav__head,
+.projets-fav[data-view='grid'] .projets-fav__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+}
+
+.projets-fav__head {
+  align-items: center;
+}
+
+.projets-fav__title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Boutons (affichage et filtres) ────────────────────────────────────── */
+
+.projets-fav__view,
+.projets-fav__filter {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.projets-fav__view:focus-visible,
+.projets-fav__filter:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.projets-fav__views {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 22px;
+}
+
+.projets-fav__view {
+  display: block;
+  transition: opacity 0.4s;
+}
+
+.projets-fav__view[aria-pressed='false'] {
+  opacity: 0.5;
+}
+
+/* Icônes exportées en #000012 : ramenées au #f2f2f2 du texte (même filtre que le logo, scripts/views/home.js). */
+.projets-fav__view > img {
+  filter: brightness(0) invert(0.95);
+}
+
+.projets-fav__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 27.5em; /* retour à la ligne après « Médias et agences, », comme dans la maquette */
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.projets-fav__filter {
+  transition: color 0.4s;
+}
+
+.projets-fav__filter[aria-pressed='false'] {
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .projets-fav__view:hover {
+    opacity: 1;
+  }
+
+  .projets-fav__filter:hover {
+    color: inherit;
+  }
+}
+
+/* ─── Projets ───────────────────────────────────────────────────────────── */
+
+/* Les images passent au-dessus des textes quand ils se croisent (changement d'affichage). */
+.projets-fav .project-card__media {
+  z-index: 1;
+}
+
+.projets-fav__list {
+  position: relative; /* repère des cartes qui sortent pendant un filtrage (Flip) */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projets-fav[data-view='grid'] .projets-fav__list {
+  row-gap: 32px;
+  align-items: start;
+  align-content: start; /* rangées collées en haut quand la hauteur est figée (changement d'affichage) */
+}
+
+/*
+  Affichage en liste (Figma « projets-fav — liste ») : nom et résumé dans la 1re colonne,
+  puis la vignette du projet suivie de ses autres images, rognées au bord droit.
+  Un trait sépare les lignes : --line (0 → 1) le dessine, projets-fav.js l'anime.
+*/
+.projets-fav[data-view='list'] .projets-fav__item {
+  position: relative;
+}
+
+.projets-fav[data-view='list'] .projets-fav__list::before,
+.projets-fav[data-view='list'] .projets-fav__item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  transform: scaleX(var(--line, 1));
+  transform-origin: var(--line-origin, left);
+}
+
+.projets-fav[data-view='list'] .projets-fav__list::before {
+  top: 0;
+}
+
+.projets-fav[data-view='list'] .projets-fav__item::after {
+  bottom: 0;
+}
+
+.projets-fav[data-view='list'] .project-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+  align-items: start;
+  padding: 16px 0;
+}
+
+.projets-fav[data-view='list'] .project-card__meta {
+  grid-area: 1 / 1;
+}
+
+.projets-fav[data-view='list'] .project-card__media {
+  grid-area: 1 / 2; /* au-dessus des autres images, qui sortent de derrière elle */
+  width: var(--thumb-w);
+  aspect-ratio: 220 / 135.1855;
+}
+
+/* Autres images du projet (ajoutées par projets-fav.js), seulement en liste */
+.projets-fav__more {
+  display: none;
+}
+
+.projets-fav[data-view='list'] .projets-fav__more {
+  grid-area: 1 / 2 / 2 / 4;
+  position: relative; /* repère des images, pour les ranger derrière la vignette */
+  display: flex;
+  gap: 12px;
+  padding-left: calc(var(--thumb-w) + 12px);
+  overflow: hidden;
+}
+
+.projets-fav__shot {
+  position: relative;
+  flex: none;
+  width: var(--thumb-w);
+  aspect-ratio: 220 / 135.1855;
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.projets-fav__shot > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ─── Responsive (pas de tablette ni de mobile dans la maquette) ───────── */
+
+@media (max-width: 1024px) {
+  .projets-fav[data-view='grid'] .projets-fav__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .projets-fav {
+    --thumb-w: 140px;
+
+    gap: 48px;
+    padding: 96px var(--gutter);
+  }
+
+  /* Titre en haut ; filtres et boutons d'affichage côte à côte en dessous */
+  .projets-fav__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .projets-fav__title {
+    grid-column: 1 / -1;
+  }
+
+  .projets-fav__filters {
+    grid-area: 2 / 1;
+  }
+
+  .projets-fav__views {
+    grid-area: 2 / 2;
+  }
+
+  .projets-fav[data-view='grid'] .projets-fav__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Liste : nom et résumé, puis la vignette et les autres images en dessous */
+  .projets-fav[data-view='list'] .project-card {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+  }
+
+  .projets-fav[data-view='list'] .project-card__media,
+  .projets-fav[data-view='list'] .projets-fav__more {
+    grid-area: 2 / 1;
+  }
+}

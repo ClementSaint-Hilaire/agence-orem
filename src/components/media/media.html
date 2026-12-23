@@ -1,0 +1,11 @@
+<!--
+  Visuel. Props : src, alt, class, shared, loading, priority.
+  shared="x" en fait un élément partagé : il se transforme en l'élément
+  shared="x" de la page suivante (scripts/transitions/shared-element.js).
+  loading="lazy" pour un visuel sous la ligne de flottaison (sinon : chargé tout de suite).
+  priority="high" pour le visuel principal du haut de page : chargé en premier, et la page
+  attend qu'il soit prêt avant d'apparaître (scripts/core/images.js).
+-->
+<div class="media {{ class }}" data-shared="{{ shared }}">
+  <img src="{{ src }}" alt="{{ alt }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async" />
+</div>

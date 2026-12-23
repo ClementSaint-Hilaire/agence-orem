@@ -1,0 +1,161 @@
+# agence-orem
+
+Site statique multi-pages avec transitions de page continues :
+**Vite** (dev et build), **Barba.js** (navigation sans rechargement) et **GSAP** (Flip, SplitText, ScrollTrigger).
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # → dist/ (HTML statique, à héberger n'importe où)
+npm run preview   # sert dist/ en local
+```
+
+## Arborescence
+
+```
+agence-orem/
+├── public/                        copié tel quel à la racine du site
+│   ├── images/projets/alpha/…     → /images/projets/alpha/cover.jpg
+│   ├── images/home/…              visuels et fragments du logo de l'accueil
+│   ├── fonts/                     → /fonts/…
+│   └── favicon.svg
+│
+├── src/
+│   ├── pages/                     1 fichier = 1 URL
+│   │   ├── index.html             → /
+│   │   ├── a-propos.html          → /a-propos.html
+│   │   ├── projets/alpha.html     → /projets/alpha.html
+│   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
+│   │
+│   ├── components/                HTML réutilisable, avec son CSS (et son JS si besoin)
+│   │   ├── head/                  <meta>, CSS et JS du site
+│   │   ├── header/                navbar (trait du lien actif, masquage au scroll : header.js)
+│   │   ├── transition-layers/     rideau + calque du morphing
+│   │   ├── media/                 visuel (image), élément partagé possible
+│   │   ├── project-card/          carte de projet : visuel, nom, résumé (utilise media)
+│   │   ├── projets-fav/           section « projets favoris » : filtres, grille / liste (avec son JS)
+│   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
+│   │   ├── hero-visual/           visuel de l'accueil + son fragment du logo
+│   │   ├── next-project/          lien « Projet suivant » (utilise media)
+│   │   └── case-*/                blocs d'un cas client : case-head, case-section, case-gallery, case-quote, case-next
+│   │
+│   ├── styles/
+│   │   ├── main.css               point d'entrée : importe tout le reste
+│   │   ├── base/                  variables, polices, reset, typo, layout
+│   │   └── views/                 styles propres à un type de page
+│   │
+│   └── scripts/
+│       ├── main.js                point d'entrée : Barba + cycle de vie des pages
+│       ├── core/                  montage des pages, réglages d'animation, fond des modales
+│       ├── transitions/           modal, shared-element, curtain, fade
+│       └── views/                 JS propre à un type de page
+│
+├── plugins/                       plugins Vite du projet (composants HTML, alias @/)
+└── vite.config.js
+```
+
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `projet`, `travaux`, `about`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+
+## Composants HTML
+
+Dans une page ou dans un autre composant :
+
+```html
+<!-- @include project-card slug="alpha" href="/projets/alpha.html" src="/images/projets/alpha/cover.jpg" title="Alpha" description="Identité · Site web" -->
+```
+
+Cette ligne insère `src/components/project-card/project-card.html`. Chaque `{{ slug }}`, `{{ title }}`, etc. y est remplacé par la valeur passée. Une prop absente devient une chaîne vide.
+
+- Un composant peut en inclure un autre : `project-card` inclut `media`, par exemple.
+- L'inclusion peut s'écrire sur plusieurs lignes.
+- Les commentaires HTML d'un composant servent à le documenter. Ils ne sont pas recopiés dans la page.
+
+**Créer un composant `xxx` :**
+1. Créez `src/components/xxx/xxx.html`.
+2. Si besoin, créez `xxx.css` et ajoutez son `@import` dans `src/styles/main.css`.
+3. Si besoin, créez `xxx.js` et importez-le depuis `src/scripts/main.js` ou depuis une vue.
+
+## Ajouter une page
+
+Créez un `.html` dans `src/pages/`. Le build le prend en compte automatiquement.
+
+```html
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Delta — Orem" description="…" -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+    <main data-barba="container" data-barba-namespace="projet" data-title="Delta">
+      …
+    </main>
+    <!-- @include transition-layers -->
+  </body>
+</html>
+```
+
+- `data-barba-namespace` choisit la vue (JS et CSS) et le lien actif du menu (`data-nav` dans le header).
+- `data-title` est le texte affiché sur le rideau.
+
+Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` (ex. `cover.webp`). Ajoutez ensuite sa carte (`project-card`) sur la page qui liste les projets. Sur l'accueil, les cartes sont dans `src/components/projets-fav/projets-fav.html` : chaque `<li data-category="…">` porte le ou les secteurs qui le font apparaître avec les filtres. En affichage liste, la vignette est suivie des autres images du projet : listez-les dans `data-gallery="/images/projets/<slug>/1.webp /images/projets/<slug>/2.webp …"` sur le même `<li>` (sans cet attribut, la vignette est répétée, comme dans la maquette).
+
+## Accueil
+
+`index.html` reprend la maquette Figma « / » : le symbole Orem apparaît au centre, éclate en 10 fragments qui se posent chacun au coin d'un visuel, puis les visuels s'ouvrent depuis ces points. Une fois l'intro finie, la composition suit la souris (parallaxe). Le code est dans `scripts/views/home.js` ; le rythme se règle avec les constantes en tête du fichier.
+
+- Chaque visuel est un `<!-- @include hero-visual … -->`. `x`, `y`, `w`, `h` sont les valeurs de la maquette (1500 × 800, comptées depuis le centre). Le CSS les met à l'échelle de l'écran.
+- `corner` : coin où se pose le fragment (`tl`, `tr`, `bl`, `br`). Le visuel s'ouvre depuis ce coin, et grandit depuis ce coin au survol (×1,03, variable `--hover-scale`).
+- `href` : URL du cas d'étude. `label` : nom du projet, qui sert de texte alternatif à l'image et donc de nom au lien.
+- Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol.
+- `data-depth` : intensité de la parallaxe (1 = référence). On peut le mettre aussi sur le titre et les légendes.
+- Avec « Réduire les animations » activé ou sans JS, la composition finale s'affiche directement.
+
+## Cas clients (`/travaux/<slug>.html`)
+
+Maquette Figma « /travaux/{travaux} ». Un cas client s'affiche comme une **modale** : un cadre arrondi à 32 px des bords de l'écran sur les côtés et à 128 px au-dessus et au-dessous, qui monte du bas de l'écran et se pose sur la page d'où l'on vient, floutée. On fait défiler la modale ; le fond reste fixe. Le bouton fermer (en haut à droite, il reste à l'écran pendant le scroll) et la touche Échap ramènent à cette page, au même endroit et dans le même état (filtres, scroll). En bas, après 128 px, le haut de la modale suivante dépasse : « Voir le cas client suivant ».
+
+Chaque carte de l'accueil (`projets-fav`) ouvre son cas. Il y a une page par projet de l'accueil, avec les textes et cadres vides de la maquette.
+
+**Ajouter un cas client :** copiez une page de `src/pages/travaux/`, puis changez :
+- `case-head` : `title`, `src` (visuel d'en-tête, au format de la carte, 358,5 × 242,32) ;
+- les `case-section` (`title`, `text`) et les `case-gallery` (`wide`, `left`, `right` : chemins des images ; `wide-alt`… : textes alternatifs). Une image non fournie laisse son cadre vide ;
+- `case-quote` (`quote`, `name`, `role`) ;
+- `case-next` : le cas suivant (`slug`, `title`). Mettez aussi à jour le `case-next` du cas précédent.
+
+Comment ça marche : la page quittée n'est pas détruite, elle est « garée » derrière la modale (`scripts/core/modal-backdrop.js`) puis remise en place à la fermeture. En arrivée directe sur un cas client, le fond est son visuel d'en-tête, flouté. Le flou et l'assombrissement se règlent avec `--backdrop-blur` et `--backdrop-shade` (`transition-layers.css`).
+
+## Images, polices, chemins
+
+- **Images et polices** : dans `public/`, appelées par des chemins absolus (`/images/…`, `/fonts/…`). Ces chemins restent valables dans les pages chargées par Barba. Les polices se déclarent dans `src/styles/base/fonts.css`.
+- **Code** : l'alias `@/` pointe vers `src/`. Il fonctionne dans le JS (`import … from '@/scripts/core/motion.js'`) et dans les `src`/`href` du HTML (`@/styles/main.css`).
+
+## Transitions
+
+| Navigation | Transition |
+| --- | --- |
+| Vers, entre ou depuis un cas client (vue `travaux`) | **modal** : comme une vraie modale, elle monte du bas de l'écran pendant que la page se floute, et redescend à la fermeture (la page revient telle quelle). L'aperçu du cas suivant monte jusqu'à son en-tête, qui apparaît en fondu. Aussi avec « Réduire les animations », en fondus |
+| Premier chargement du site | **first-load** : écran noir, puis entrée de la page sans glissement (d'un coup sur l'accueil, qui démarre sur le logo ; en fondu ailleurs). La navbar arrive une fois l'animation d'entrée terminée |
+| Un même `data-shared="x"` est présent sur la page quittée **et** sur la suivante | **shared-element** : le visuel se transforme en sa version sur la page suivante |
+| Tout le reste | **curtain** : rideau avec le nom de la page |
+| « Réduire les animations » activé dans le système | **fade** : fondu court |
+
+Pour un visuel, le composant `media` pose `data-shared` à votre place : `<!-- @include media shared="alpha" src="…" -->`.
+
+| Attribut | Effet |
+| --- | --- |
+| `data-shared="id"` | Élément partagé entre deux pages (même id des deux côtés) |
+| `data-split` | Titre découpé en lignes, qui montent à l'arrivée |
+| `data-reveal` | Apparaît (fondu + montée) à l'arrivée |
+| `data-scroll-reveal` | Apparaît au scroll (vue projet) |
+| `data-barba-prevent` | Lien qui recharge la page normalement |
+
+**JS d'une vue.** Créez `src/scripts/views/xxx.js`, puis déclarez-le dans `views` de `src/scripts/core/page.js`. Il s'exécute dans le `gsap.context()` de la page. Ses tweens, ScrollTriggers et SplitText sont donc annulés automatiquement quand on quitte la page. Renvoyez une fonction pour retirer vos propres écouteurs d'événements.
+
+**JS d'un composant.** Même principe pour un composant placé dans une page (ex. `projets-fav`) : son élément racine porte `data-component="xxx"`, et sa fonction est déclarée dans `components` de `src/scripts/core/page.js`. Elle reçoit l'élément du composant.
+
+## À savoir
+
+- Les `<script>` placés dans le container ne s'exécutent pas lors d'une navigation Barba. Le JS d'une page va dans `src/scripts/views/`.
+- N'utilisez pas `data-flip-id` pour les éléments partagés : GSAP Flip pose lui-même cet attribut sur les éléments qu'il anime.
+- Barba (2.10) n'est plus mis à jour depuis 2024. Il reste stable et c'est la référence avec GSAP. Si besoin, Swup ou Taxi.js prennent la même place.

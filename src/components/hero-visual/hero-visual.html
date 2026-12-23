@@ -1,0 +1,26 @@
+<!--
+  Visuel de la composition d'accueil (Figma « hero partie 2 »), avec son fragment du logo.
+  C'est un lien vers le cas d'étude : au survol, l'image grandit depuis le coin de son fragment.
+  Positions en unités de la maquette (1500 × 800), comptées depuis le centre : le CSS les
+  met à l'échelle de l'écran (styles/views/home.css).
+
+  Props :
+  - href           URL du cas d'étude
+  - label          nom du projet (texte alternatif de l'image, donc nom du lien)
+  - src            image du visuel
+  - x, y           centre du visuel par rapport au centre de la composition
+  - w, h           taille du visuel
+  - corner         coin où se pose le fragment : tl, tr, bl ou br. Le visuel s'ouvre, puis grandit au survol, depuis ce coin.
+  - dot            fichier du fragment (/images/home/dot-N.svg)
+  - flip           orientation du fragment : is-flip-x, is-flip-y, is-rot-180, ou rien
+  - depth          intensité de la parallaxe à la souris (1 = référence)
+  - class          variante : hero-visual--bubbles, --build, --top, --bottom, --luminosity
+-->
+<a class="hero-visual {{ class }}" href="{{ href }}" data-corner="{{ corner }}" style="--x: {{ x }}; --y: {{ y }}; --w: {{ w }}; --h: {{ h }}" data-depth="{{ depth }}">
+  <div class="hero-visual__frame">
+    <img src="{{ src }}" alt="{{ label }}" decoding="async" />
+  </div>
+  <span class="hero-visual__dot" aria-hidden="true">
+    <img class="{{ flip }}" src="{{ dot }}" alt="" />
+  </span>
+</a>

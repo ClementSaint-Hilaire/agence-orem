@@ -1,0 +1,91 @@
+/* Navbar (Figma « navbar ») — hors du container Barba */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  color: var(--light);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  mix-blend-mode: difference; /* lisible sur la page claire comme sur le rideau sombre */
+}
+
+/* Premier chargement : cachée jusqu'à la fin de l'entrée de la page (header.js) */
+.is-loading .site-header {
+  visibility: hidden;
+}
+
+/* Cas client (modale) : la navbar s'efface avec la page de fond (scripts/transitions/modal.js) */
+.site-header {
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+
+.is-modal .site-header {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.site-header__menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 40px;
+}
+
+/* ─── Liens ─────────────────────────────────────────────────────────────── */
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* .nav-link porte aussi .link-line (styles/base/links.css) : trait au survol. */
+
+/* Trait persistant sous le lien de la page en cours : header.js le place dans le lien actif */
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+}
+
+.nav-indicator.is-hidden {
+  opacity: 0;
+}
+
+/* ─── Séparateur et CTA ─────────────────────────────────────────────────── */
+
+.nav-divider {
+  user-select: none;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 16px;
+  background: var(--white);
+  color: var(--black);
+}
+
+/* Pas de version mobile dans la maquette : on garde le logo et le CTA. */
+@media (max-width: 720px) {
+  .site-header {
+    padding-inline: var(--gutter);
+  }
+
+  .nav {
+    display: none;
+  }
+}

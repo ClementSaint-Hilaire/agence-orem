@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Alpha — Orem" description="Projet Alpha : Identité · Site web." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <main data-barba="container" data-barba-namespace="projet" data-title="Alpha">
+      <article class="project">
+        <header class="project__head">
+          <p class="eyebrow" data-reveal>Projet 01 — Identité · Site web</p>
+          <h1 class="display" data-split>Alpha</h1>
+        </header>
+
+        <!-- Même « shared » que la carte de l'accueil : c'est elle qui se transforme en ce visuel -->
+        <!-- @include media shared="alpha" src="/images/projets/alpha/cover.jpg" alt="Projet Alpha" class="project__hero" -->
+
+        <div class="prose">
+          <p data-reveal>
+            Le visuel ci-dessus est arrivé depuis la grille de l'accueil. Pendant la transition,
+            une copie de la carte est figée à l'écran puis amenée à la place et à la taille de ce bloc.
+          </p>
+          <p data-scroll-reveal>
+            Ce paragraphe apparaît au scroll avec ScrollTrigger. Les animations de la page sont créées
+            dans un gsap.context(), annulé quand on quitte la page : aucun ScrollTrigger ne reste actif.
+          </p>
+          <p data-scroll-reveal>
+            En bas, « Projet suivant » est lui aussi un élément partagé : son visuel devient
+            l'en-tête du projet suivant. Le bouton retour du navigateur fait le chemin inverse.
+          </p>
+        </div>
+
+        <!-- @include next-project slug="beta" title="Beta" -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+  </body>
+</html>

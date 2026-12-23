@@ -1,0 +1,42 @@
+/*
+  Haut de la modale suivante (« Voir le cas client suivant ») : la forme de la modale,
+  en aplat noir, avec son texte. La page s'arrête à son bas : en fin de scroll, il est
+  coupé par le bas de l'écran.
+
+  Il est noir comme le fond du site (body, styles/base/reset.css) et assez haut pour que
+  le rebond en fin de page (overscroll) le prolonge sans rupture.
+*/
+.case-next {
+  display: grid;
+  place-items: center;
+  height: clamp(320px, 50vh, 560px);
+  margin-top: var(--case-gap); /* 128 px sous la modale */
+  border-radius: var(--case-radius) var(--case-radius) 0 0;
+  background: var(--dark); /* Figma : background/primary */
+  color: var(--light);
+}
+
+.case-next__label {
+  font-family: var(--font-primary);
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Survol (ou focus clavier) de tout l'aperçu : le texte se souligne (styles/base/links.css). */
+.case-next:focus-visible {
+  outline: none;
+}
+
+.case-next:focus-visible .link-line::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (hover: hover) {
+  .case-next:hover .link-line::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}

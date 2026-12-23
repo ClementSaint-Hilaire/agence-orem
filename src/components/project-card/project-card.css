@@ -1,0 +1,61 @@
+/* Carte de projet (Figma « projets-fav ») : visuel, puis nom et résumé */
+.project-card {
+  --hover-scale: 1.03; /* agrandissement de l'image au survol */
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-card__media {
+  aspect-ratio: 358.5 / 242.32;
+  border-radius: 0;
+}
+
+/* Survol : propriété « scale » et non « transform », que GSAP utilise pour l'apparition. */
+.project-card__media > img {
+  transition: scale 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out, comme les visuels de l'accueil */
+}
+
+.project-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.project-card__title,
+.project-card__description {
+  margin: 0;
+  font: inherit;
+}
+
+/* Le nom prend la couleur du texte ; le résumé, --muted (redéfini par la section qui contient la carte). */
+.project-card__description {
+  color: var(--muted);
+}
+
+.project-card:focus-visible {
+  outline: none;
+}
+
+.project-card:focus-visible .project-card__media {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-card__media > img {
+    scale: var(--hover-scale);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__media > img {
+    transition: none;
+  }
+}

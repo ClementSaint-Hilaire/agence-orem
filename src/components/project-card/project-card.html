@@ -1,0 +1,21 @@
+<!--
+  Carte de projet (Figma « projets-fav ») : visuel, nom et résumé du projet.
+  Le visuel est un élément partagé (shared = slug) : si la page du projet contient le même
+  [data-shared], il se transforme en son en-tête (scripts/transitions/shared-element.js).
+  Exception : un cas client (/travaux/…) s'ouvre en modale, qui monte du bas de l'écran
+  sans transformer la carte (scripts/transitions/modal.js).
+
+  Props :
+  - slug         identifiant du projet (élément partagé, ancres internes)
+  - href         URL du cas d'étude
+  - src          visuel (/images/projets/<slug>/cover.webp)
+  - title        nom du projet
+  - description  résumé du projet
+-->
+<a class="project-card" href="{{ href }}" aria-labelledby="project-card-{{ slug }}" aria-describedby="project-card-{{ slug }}-text">
+  <!-- @include media shared="{{ slug }}" src="{{ src }}" alt="" loading="lazy" class="project-card__media" -->
+  <div class="project-card__meta">
+    <h3 class="project-card__title" id="project-card-{{ slug }}">{{ title }}</h3>
+    <p class="project-card__description" id="project-card-{{ slug }}-text">{{ description }}</p>
+  </div>
+</a>

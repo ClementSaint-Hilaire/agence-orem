@@ -1,0 +1,24 @@
+<!--
+  Navbar (Figma « navbar »). Hors du container Barba : elle reste en place pendant la navigation.
+  - data-nav : namespace(s) de la page où le lien est actif → trait persistant (header.js).
+    Sur l'accueil (namespace home), aucun lien n'est souligné.
+  - Offres, Ressources et Contact pointent vers des pages à créer (namespaces offres, ressources, contact).
+-->
+<header class="site-header">
+  <a href="/" class="site-header__logo">
+    <img src="/images/logo-orem.svg" alt="Orem" />
+  </a>
+
+  <div class="site-header__menu">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="/" class="nav-link link-line" data-nav="projet">Réalisations</a>
+      <a href="/offres.html" class="nav-link link-line" data-nav="offres">Offres</a>
+      <a href="/a-propos.html" class="nav-link link-line" data-nav="about">Équipes</a>
+      <a href="/ressources.html" class="nav-link link-line" data-nav="ressources">Ressources</a>
+      <span class="nav-divider" aria-hidden="true">—</span>
+      <span class="nav-indicator" aria-hidden="true"></span>
+    </nav>
+
+    <a href="/contact.html" class="nav-cta">Contact</a>
+  </div>
+</header>

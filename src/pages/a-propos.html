@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="À propos — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <main data-barba="container" data-barba-namespace="about" data-title="À propos">
+      <section class="intro">
+        <p class="eyebrow" data-reveal>À propos</p>
+        <h1 class="display" data-split>Cette page n'a pas d'élément partagé : elle arrive par le rideau.</h1>
+      </section>
+
+      <section class="prose">
+        <p data-reveal>
+          Le header ne bouge pas pendant la navigation : il est hors du container Barba.
+          Seul le trait sous le lien actif glisse d'une entrée à l'autre (GSAP Flip).
+        </p>
+        <p data-reveal>
+          Retournez sur un projet, puis revenez ici ou cliquez sur « Réalisations » :
+          tant que le visuel du projet est à l'écran, il reprend sa place dans la grille.
+        </p>
+      </section>
+    </main>
+
+    <!-- @include transition-layers -->
+  </body>
+</html>

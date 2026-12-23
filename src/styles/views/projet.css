@@ -1,0 +1,12 @@
+/* Vue « projet » (src/pages/projets/*.html) */
+
+.project__head {
+  margin-bottom: 8vh;
+}
+
+.project__hero {
+  /* pleine largeur : déborde du padding du container */
+  margin-inline: calc(var(--gutter) * -1);
+  height: min(78vh, 62vw);
+  border-radius: 0;
+}

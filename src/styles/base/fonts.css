@@ -1,0 +1,30 @@
+/*
+  Polices : déposez les fichiers dans public/fonts/ puis déclarez-les ici, ex. :
+
+  @font-face {
+    font-family: 'Ma Police';
+    src: url('/fonts/ma-police.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+  }
+
+  et mettez à jour --font dans variables.css.
+*/
+
+/* Trykker (Google Fonts, licence OFL) : sous-ensemble latin, accents français compris */
+@font-face {
+  font-family: 'Trykker';
+  src: url('/fonts/trykker-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Lexend Deca Light (Google Fonts, licence OFL) : sous-ensemble latin, accents français compris */
+@font-face {
+  font-family: 'Lexend Deca';
+  src: url('/fonts/lexend-deca-light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
