@@ -16,7 +16,7 @@
 }
 
 /* La bande transparente entre le logo et les liens laisse passer les clics vers la page
-   (ex. les barres du carrousel « annonces »). */
+   (ex. les barres du carrousel « temoignages »). */
 .site-header {
   pointer-events: none;
 }
@@ -60,6 +60,26 @@
   height: 40px;
 }
 
+/* ─── Logo ──────────────────────────────────────────────────────────────── */
+/* Au survol, le symbole remplace le mot « Orem » et suit la souris sur sa largeur (header.js).
+   Superposé à lui, à la même hauteur : la place occupée par le logo ne change pas. */
+.site-header__symbol {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  aspect-ratio: 65.6921 / 64;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Bulles cachées tant que le logo n'est pas survolé (et sans JS) */
+.site-header__symbol .logo-symbol__bubble {
+  opacity: 0;
+  visibility: hidden;
+}
+
 /* ─── Liens ─────────────────────────────────────────────────────────────── */
 
 .nav {
@@ -69,7 +89,11 @@
   gap: 24px;
 }
 
-/* .nav-link porte aussi .link-line (styles/base/links.css) : trait au survol. */
+/* .nav-link porte aussi .link-line (styles/base/links.css) : trait au survol.
+   Celui que dessine le curseur du site est orange (components/cursor). */
+.nav-link {
+  --cursor-line: var(--accent);
+}
 
 /* Trait persistant sous le lien de la page en cours : header.js le place dans le lien actif */
 .nav-indicator {
@@ -85,8 +109,8 @@
   opacity: 0;
 }
 
-/* Survolé à la souris, le lien actif reçoit déjà ce trait du curseur du site (components/cursor),
-   au même endroit : en mix-blend-mode: difference, les deux traits superposés s'annuleraient. */
+/* Survolé à la souris, le lien actif reçoit le trait du curseur du site (components/cursor), au
+   même endroit : il remplace celui-ci, qui ne doit pas dépasser autour. */
 .has-cursor .nav-link:hover > .nav-indicator {
   visibility: hidden;
 }

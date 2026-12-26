@@ -1,0 +1,69 @@
+<!--
+  Pied de page (Figma « 124:368 »). Dans le container Barba, en dernier enfant de <main>.
+  En haut, la vidéo en boucle, son coupé : toute sa surface est un bouton qui met / coupe le
+  son. À la souris, le curseur du site devient ce bouton « son » (data-cursor) ; au toucher et
+  au clavier, la pastille .footer__toggle le remplace.
+  En dessous, le texte : il ne passe jamais sur la vidéo.
+  Les href="#" attendent les vraies URL.
+-->
+<footer class="footer" data-component="footer">
+  <button type="button" class="footer__media" aria-label="Son de la vidéo" aria-pressed="false" data-cursor="son" data-cursor-icon="sound-off">
+    <video class="footer__video" src="https://res.cloudinary.com/fh41f4df/video/upload/v1798297604/orem-reveal.mp4" data-autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+    <span class="footer__toggle" aria-hidden="true">son</span>
+  </button>
+
+  <div class="footer__content">
+    <div class="footer__intro">
+      <p class="footer__title"><span>Devenez l’évidence,</span> <span>pas le choix par défaut.</span></p>
+
+      <div class="footer__ctas">
+        <a href="/a-propos.html" class="nav-cta footer__cta footer__cta--outline">À propos</a>
+        <a href="/contact.html" class="nav-cta footer__cta">Prendre contact</a>
+      </div>
+    </div>
+
+    <div class="footer__columns">
+      <div class="footer__column">
+        <h2 class="footer__label">Contact</h2>
+        <ul class="footer__links">
+          <li><a class="link-line" href="#">LinkedIn Louis</a></li>
+          <li><a class="link-line" href="#">LinkedIn Théo</a></li>
+          <li><a class="link-line" href="#">LinkedIn Clément</a></li>
+          <li><a class="link-line" href="#">Instagram</a></li>
+          <li><a class="link-line" href="#">Mail</a></li>
+          <li><a class="link-line" href="#">Rendez-vous</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h2 class="footer__label">Orem</h2>
+        <ul class="footer__links">
+          <li><a class="link-line" href="/a-propos.html">À propos</a></li>
+          <li><a class="link-line" href="#">Guide de marque</a></li>
+          <li><a class="link-line" href="/realisations.html">Réalisations</a></li>
+          <li><a class="link-line" href="#">Newsroom</a></li>
+          <li><a class="link-line" href="/contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h2 class="footer__label">Services</h2>
+        <ul class="footer__links">
+          <li><a class="link-line" href="#">Branding</a></li>
+          <li><a class="link-line" href="#">Développement web</a></li>
+          <li><a class="link-line" href="#">Conception Rédaction</a></li>
+          <li><a class="link-line" href="#">SEO</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__column">
+        <h2 class="footer__label">Legal</h2>
+        <ul class="footer__links">
+          <li>© 2026 Orem</li>
+          <li><a class="link-line" href="#">Conditions générales</a></li>
+          <li><a class="link-line" href="#">Mentions légales</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

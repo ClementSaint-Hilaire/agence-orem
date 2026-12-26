@@ -7,11 +7,13 @@ import { reducedMotion } from '@/scripts/core/motion.js'
  * À la souris, il remplace le pointeur natif et prend trois formes :
  * - la flèche, qui colle à la souris ;
  * - au-dessus d'un élément [data-cursor], une étiquette portant le texte de l'attribut,
- *   qui suit la souris avec un léger retard ;
+ *   qui suit la souris avec un léger retard. Avec data-cursor-icon en plus (ex. le son du
+ *   footer), l'icône précède le texte ;
  * - au-dessus d'un lien souligné (.link-line, styles/base/links.css), le trait de ce lien :
  *   le curseur se pose dessous, à sa place, de sa largeur et de sa couleur. Si le lien se fond
- *   dans la page (navbar, en mix-blend-mode: difference), le trait aussi : la forme passe
- *   alors sur le second calque, réglé dans le même mode.
+ *   dans la page (mix-blend-mode), le trait aussi : la forme passe alors sur le second calque,
+ *   réglé dans le même mode. Un lien peut imposer la couleur du trait avec --cursor-line
+ *   (cursor.css), qui s'affiche alors sans fusion : l'orange dans la navbar.
  *
  * C'est une seule forme, tracée en 4 coins : de l'une à l'autre, chaque coin glisse vers son
  * équivalent (pointe de la flèche → haut gauche, coin droit → haut droit, encoche → bas droit,
@@ -145,7 +147,10 @@ export function initCursor() {
 
     // data-cursor="" : la flèche, même sur un lien souligné.
     const zone = el.closest('[data-cursor]')
-    if (zone) return zone.dataset.cursor ? { kind: 'label', text: zone.dataset.cursor, hover } : arrow
+    if (zone) {
+      const { cursor: text, cursorIcon: icon = '' } = zone.dataset
+      return text ? { kind: 'label', text, icon, hover } : arrow
+    }
 
     // Le lien souligné, ou le lien qui en contient un (ex. tout l'aperçu « Voir le cas client suivant »).
     const link = el.closest('a, button')
@@ -153,7 +158,7 @@ export function initCursor() {
     return line ? { kind: 'line', el: line } : arrow
   }
 
-  const same = (a, b) => a.kind === b.kind && a.text === b.text && a.el === b.el && a.hover === b.hover
+  const same = (a, b) => a.kind === b.kind && a.text === b.text && a.icon === b.icon && a.el === b.el && a.hover === b.hover
 
   /** La forme visée, à cet instant (la souris, l'étiquette et le lien bougent). */
   function shapeOf(target) {
@@ -198,13 +203,15 @@ export function initCursor() {
     }
 
     if (same(target, current)) return
-    if (target.kind === 'label') target.width = setText(target.text)
+    if (target.kind === 'label') target.width = setText(target.text, target.icon)
     if (target.kind === 'line') {
-      // Le trait de .link-line (::after) : son épaisseur et sa couleur.
+      // Le trait de .link-line (::after) : son épaisseur et sa couleur. --cursor-line
+      // (cursor.css) impose la sienne, sans fusion avec la page.
       const after = getComputedStyle(target.el, '::after')
+      const own = rgba(getComputedStyle(target.el).getPropertyValue('--cursor-line'))
       target.height = parseFloat(after.height) || 1
-      target.color = rgba(after.backgroundColor)
-      target.mode = blendModeOf(target.el)
+      target.color = own[3] ? own : rgba(after.backgroundColor)
+      target.mode = own[3] ? 'normal' : blendModeOf(target.el)
       // Le calque garde son mode en s'effaçant, si le lien suivant n'en a pas.
       if (target.mode !== 'normal') blendLayer.style.mixBlendMode = target.mode
     }
@@ -221,9 +228,11 @@ export function initCursor() {
     html.classList.remove('has-cursor')
   }
 
-  /** Écrit le texte de l'étiquette et renvoie sa largeur. */
-  function setText(value) {
+  /** Écrit le texte (et l'icône) de l'étiquette et renvoie sa largeur. */
+  function setText(value, icon) {
     label.textContent = value
+    if (icon) label.dataset.icon = icon
+    else delete label.dataset.icon
     // Largeur arrondie au nombre pair de pixels au-dessus : centrée, l'étiquette tombe pile
     // sur les pixels et son trait de 0,5 px reste net.
     label.style.width = ''
@@ -299,5 +308,10 @@ export function initCursor() {
  */
 export function lockCursor(on) {
   locked = on
+  refresh()
+}
+
+/** Un [data-cursor] a changé sous la souris immobile (ex. l'icône du son, au clic). */
+export function refreshCursor() {
   refresh()
 }

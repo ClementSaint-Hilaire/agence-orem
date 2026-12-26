@@ -14,3 +14,10 @@ export const appear = {
   from: { autoAlpha: 0, filter: 'blur(12px)' },
   to: { autoAlpha: 1, filter: 'blur(0px)', duration: 0.2, ease: 'sine.inOut' }, // ≈ ease-in-out CSS
 }
+
+// Apparition du symbole Orem, bulle après bulle, sans rotation ni rebond : intro de l'accueil
+// et survol du logo de la navbar.
+export const bubblePop = {
+  from: { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }, // chaque bulle grandit depuis son centre
+  to: { autoAlpha: 1, scale: 1, duration: 0.6, ease: ease.out, stagger: 0.18 },
+}

@@ -1,0 +1,160 @@
+/*
+  Section « faq » (Figma « 123:191 ») : onglets, puis questions dépliables, sur une colonne
+  de 600 px. Mode sombre, comme les autres sections de l'accueil.
+*/
+.faq {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px; /* + 24 px au-dessus de la 1re question = 56 px, comme la maquette */
+  padding: 128px 32px;
+  background: var(--dark);
+  color: var(--light);
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Onglets ───────────────────────────────────────────────────────────── */
+
+.faq__tabs {
+  display: flex;
+  padding: 3px;
+}
+
+.faq__tab {
+  width: 88px;
+  padding: 7px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.faq__tab[aria-selected='true'] {
+  background: var(--light);
+  color: var(--dark);
+}
+
+.faq__tab:focus-visible,
+.faq-item__question:focus-visible {
+  outline: 1px solid var(--light);
+  outline-offset: 2px;
+}
+
+/* ─── Questions ─────────────────────────────────────────────────────────── */
+
+.faq__panel {
+  width: 100%;
+  max-width: 600px;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.faq-item__heading {
+  margin: 0;
+  font: inherit;
+}
+
+.faq-item__question {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.6s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+}
+
+/* Dépliée : 16 px entre la question et sa réponse. */
+.faq-item__question[aria-expanded='true'] {
+  padding-bottom: 16px;
+}
+
+.faq-item__label {
+  flex: 1;
+}
+
+/* Le « + » de la maquette, en masque pour pouvoir changer sa couleur. Tourné de 45° autour
+   du centre de la croix, il donne exactement le « × » de la question dépliée. */
+.faq-item__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background-color: currentColor;
+  mask: url('/images/icons/plus.svg') center / 100% 100% no-repeat;
+  transform-origin: 12px 11.5px;
+  transition:
+    rotate 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.3s;
+}
+
+.faq-item__question[aria-expanded='true'] > .faq-item__icon {
+  rotate: 45deg;
+}
+
+.faq-item__question:focus-visible > .faq-item__icon {
+  background-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .faq-item__question:hover > .faq-item__icon {
+    background-color: var(--accent);
+  }
+}
+
+/* Hauteur animée de 0 à celle du texte. Au-dessus de la zone de clic élargie de la
+   question (base/links.css), pour que le texte reste sélectionnable. */
+.faq-item__answer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    visibility 0.6s;
+}
+
+.faq-item__heading:has([aria-expanded='true']) + .faq-item__answer {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-item__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.faq-item__content {
+  padding-bottom: 16px;
+  color: var(--light-muted);
+}
+
+.faq-item__content > p {
+  margin: 0;
+}
+
+.faq-item__content > p + p {
+  margin-top: 1.2em; /* une ligne vide, comme la maquette */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__question,
+  .faq-item__icon,
+  .faq-item__answer {
+    transition: none;
+  }
+}

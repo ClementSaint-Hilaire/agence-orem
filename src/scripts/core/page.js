@@ -6,8 +6,10 @@ import projet from '../views/projet.js'
 import travaux from '../views/travaux.js'
 import projetsFav from '@/components/projets-fav/projets-fav.js'
 import expertises from '@/components/expertises/expertises.js'
-import annonces from '@/components/annonces/annonces.js'
+import temoignages from '@/components/temoignages/temoignages.js'
 import quiz from '@/components/quiz/quiz.js'
+import faq from '@/components/faq/faq.js'
+import footer from '@/components/footer/footer.js'
 
 // JS propre à chaque type de page (« vue »), indexé par data-barba-namespace.
 // Nouvelle vue : créez scripts/views/xxx.js puis ajoutez-la ici.
@@ -16,7 +18,7 @@ const views = { home, projet, travaux }
 // JS des composants placés dans une page, indexé par leur data-component
 // (ex. <section data-component="projets-fav">). Même contrat qu'une vue : la fonction
 // reçoit l'élément du composant et peut renvoyer une fonction de démontage.
-const components = { 'projets-fav': projetsFav, expertises, annonces, quiz }
+const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer }
 
 // container → { ctx, intro }
 const pages = new WeakMap()

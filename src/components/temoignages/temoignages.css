@@ -1,10 +1,10 @@
 /*
-  Carrousel « annonces » (Figma « add section », 1480 × 897) : les diapositives sont
+  Carrousel « temoignages » (Figma « add section », 1480 × 897) : les diapositives sont
   superposées, chacune sur 2 colonnes (texte · visuel). Les barres sont communes.
 */
-.annonces {
+.temoignages {
   --inset: 64px; /* retrait de la colonne de texte : les barres passent à droite du logo */
-  --duration: 6s; /* temps d'affichage d'une diapositive */
+  --duration: 14s; /* temps d'affichage d'une diapositive */
 
   position: relative;
   display: grid;
@@ -18,7 +18,7 @@
 
 /* ─── Diapositives ──────────────────────────────────────────────────────── */
 /* Passage net d'une diapositive à l'autre : ni fondu ni transition. */
-.annonces__slide {
+.temoignages__slide {
   --ink: var(--light);
   --muted: var(--light-muted);
 
@@ -33,21 +33,21 @@
   visibility: hidden;
 }
 
-.annonces__slide.is-active {
+.temoignages__slide.is-active {
   visibility: visible;
 }
 
-.annonces__slide--creme { background: #f0e9d7; }
-.annonces__slide--bordeaux { background: #4b0a05; }
-.annonces__slide--nuit { background: #10172a; }
-.annonces__slide--brun { background: #190800; }
+.temoignages__slide--creme { background: #f0e9d7; }
+.temoignages__slide--bordeaux { background: #4b0a05; }
+.temoignages__slide--nuit { background: #10172a; }
+.temoignages__slide--brun { background: #190800; }
 
-.annonces__slide--clair {
+.temoignages__slide--clair {
   --ink: var(--black);
   --muted: var(--dark-muted);
 }
 
-.annonces__content {
+.temoignages__content {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -56,24 +56,24 @@
   padding-inline: var(--inset);
 }
 
-.annonces__spacer {
+.temoignages__spacer {
   height: 5px; /* place des barres */
 }
 
-.annonces__text {
+.temoignages__text {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 32px;
 }
 
-.annonces__heading {
+.temoignages__heading {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.annonces__category {
+.temoignages__category {
   margin: 0;
   color: var(--muted);
   font-family: var(--font-secondary);
@@ -82,15 +82,31 @@
   line-height: 1.2;
 }
 
-.annonces__title {
+.temoignages__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
   margin: 0;
-  font-family: var(--font-primary);
-  font-size: clamp(22px, 2.6vw, 32px);
-  font-weight: 400;
-  line-height: 1.1;
 }
 
-.annonces__cta {
+/* Taille réglée aussi sur la hauteur : le plus long témoignage doit tenir à l’écran. */
+.temoignages__quote {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(16px, min(1.7vw, 2.8svh), 24px);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.temoignages__author {
+  color: var(--muted);
+  font-family: var(--font-secondary);
+  font-size: 12.5px;
+  font-weight: 300;
+}
+
+.temoignages__cta {
   display: flex;
   align-items: center;
   height: 27px;
@@ -102,7 +118,7 @@
   line-height: 1.2;
 }
 
-.annonces__quiz {
+.temoignages__quiz {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -112,26 +128,26 @@
   line-height: 1.2;
 }
 
-.annonces__slide--clair .annonces__cta {
+.temoignages__slide--clair .temoignages__cta {
   background: var(--white);
   color: #140700;
 }
 
-.annonces__slide--clair .annonces__quiz {
+.temoignages__slide--clair .temoignages__quiz {
   background: #f8f8f7;
 }
 
-.annonces__question,
-.annonces__hint {
+.temoignages__question,
+.temoignages__hint {
   display: block;
 }
 
-.annonces__question {
+.temoignages__question {
   font-family: var(--font-primary);
   font-size: 13px;
 }
 
-.annonces__hint {
+.temoignages__hint {
   margin-top: 2px;
   color: var(--muted);
   font-family: var(--font-secondary);
@@ -140,21 +156,21 @@
 }
 
 /* Au survol, la flèche s'élève en diagonale. */
-.annonces__quiz img {
+.temoignages__quiz img {
   transition: translate 0.6s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
 }
 
-.annonces__quiz:focus-visible img {
+.temoignages__quiz:focus-visible img {
   translate: 3px -3px;
 }
 
 @media (hover: hover) {
-  .annonces__quiz:hover img {
+  .temoignages__quiz:hover img {
     translate: 3px -3px;
   }
 }
 
-.annonces__visual {
+.temoignages__visual {
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -162,13 +178,13 @@
 }
 
 /* Comme dans la maquette : le dessin est étiré pour tenir en entier (tour Eiffel comprise). */
-.annonces__slide--nuit .annonces__visual {
+.temoignages__slide--nuit .temoignages__visual {
   object-fit: fill;
 }
 
 /* ─── Barres de progression ─────────────────────────────────────────────── */
 
-.annonces__bars {
+.temoignages__bars {
   position: absolute;
   z-index: 2;
   top: 32px;
@@ -179,7 +195,7 @@
 }
 
 /* Pas d'overflow sur le bouton : il rognerait sa zone de clic élargie. */
-.annonces__bar {
+.temoignages__bar {
   flex: 1;
   height: 5px;
   padding: 0;
@@ -188,7 +204,7 @@
   cursor: pointer;
 }
 
-.annonces__track {
+.temoignages__track {
   display: block;
   height: 100%;
   overflow: hidden;
@@ -197,7 +213,7 @@
   backdrop-filter: blur(2px);
 }
 
-.annonces__fill {
+.temoignages__fill {
   display: block;
   height: 100%;
   background: var(--light);
@@ -205,41 +221,41 @@
   transform-origin: left;
 }
 
-.annonces__bar.is-done .annonces__fill,
-.annonces__bar.is-active .annonces__fill {
+.temoignages__bar.is-done .temoignages__fill,
+.temoignages__bar.is-active .temoignages__fill {
   transform: none;
 }
 
-.annonces.is-auto .annonces__bar.is-active .annonces__fill {
-  animation: annonces-fill var(--duration) linear both paused;
+.temoignages.is-auto .temoignages__bar.is-active .temoignages__fill {
+  animation: temoignages-fill var(--duration) linear both paused;
 }
 
-.annonces.is-auto.is-visible .annonces__bar.is-active .annonces__fill {
+.temoignages.is-auto.is-visible .temoignages__bar.is-active .temoignages__fill {
   animation-play-state: running;
 }
 
-.annonces.is-auto:has(:focus-visible) .annonces__bar.is-active .annonces__fill {
+.temoignages.is-auto:has(:focus-visible) .temoignages__bar.is-active .temoignages__fill {
   animation-play-state: paused;
 }
 
 @media (hover: hover) {
-  .annonces.is-auto:has(a:hover, button:hover) .annonces__bar.is-active .annonces__fill {
+  .temoignages.is-auto:has(a:hover, button:hover) .temoignages__bar.is-active .temoignages__fill {
     animation-play-state: paused;
   }
 }
 
 /* Page gardée derrière une modale : le carrousel s'arrête. */
-.modal-backdrop .annonces.is-auto .annonces__bar.is-active .annonces__fill {
+.modal-backdrop .temoignages.is-auto .temoignages__bar.is-active .temoignages__fill {
   animation-play-state: paused;
 }
 
-@keyframes annonces-fill {
+@keyframes temoignages-fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .annonces__quiz img {
+  .temoignages__quiz img {
     transition: none;
   }
 }
@@ -247,34 +263,34 @@
 /* ─── Mobile (absent de la maquette) : visuel au-dessus du texte ────────── */
 
 @media (max-width: 720px) {
-  .annonces {
+  .temoignages {
     min-height: 680px;
   }
 
-  .annonces__slide {
+  .temoignages__slide {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     row-gap: 32px;
     padding: 96px var(--space) var(--space); /* sous la navbar et les barres */
   }
 
-  .annonces__visual {
+  .temoignages__visual {
     order: -1;
   }
 
-  .annonces__content {
+  .temoignages__content {
     padding: 0;
   }
 
-  .annonces__title {
-    font-size: 28px;
+  .temoignages__quote {
+    font-size: 16px;
   }
 
-  .annonces__spacer {
+  .temoignages__spacer {
     display: none;
   }
 
-  .annonces__bars {
+  .temoignages__bars {
     top: 72px; /* sous la navbar */
     left: var(--space);
     right: var(--space);

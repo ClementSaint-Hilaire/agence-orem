@@ -1,6 +1,6 @@
 import { gsap } from 'gsap'
 import { Flip } from 'gsap/Flip'
-import { ease, reducedMotion } from '@/scripts/core/motion.js'
+import { bubblePop, ease, reducedMotion } from '@/scripts/core/motion.js'
 
 /**
  * Le header est hors du container Barba : il reste en place pendant la navigation.
@@ -28,6 +28,68 @@ export function updateNav(namespace, { animate = true } = {}) {
   indicator.classList.toggle('is-hidden', !active)
 
   if (animate) Flip.from(state, { duration: 0.8, ease: ease.curtain })
+}
+
+// ─── Logo ────────────────────────────────────────────────────────────────────
+// Au survol à la souris (ou au focus clavier), le mot « Orem » laisse place au symbole, qui
+// apparaît comme dans l'intro de l'accueil et suit la souris sur la largeur du mot ; quand on
+// quitte le logo, le mot revient d'un coup.
+
+export function initLogoHover() {
+  const logo = document.querySelector('.site-header__logo')
+  if (!logo) return
+
+  const word = logo.querySelector('img')
+  const symbol = logo.querySelector('.site-header__symbol')
+  const bubbles = logo.querySelectorAll('.logo-symbol__bubble')
+  const instant = reducedMotion ? { duration: 0, delay: 0, stagger: 0 } : {}
+
+  // Copies de bubblePop.from : GSAP écrit dans l'objet qu'on lui passe.
+  const reset = () => gsap.set(bubbles, { ...bubblePop.from })
+  reset()
+
+  // Centre du symbole sous la souris, sans dépasser du mot.
+  const slide = gsap.quickTo(symbol, 'x', { duration: reducedMotion ? 0 : 0.3, ease: 'power3' })
+  const under = (e) => {
+    const box = logo.getBoundingClientRect()
+    const { width } = symbol.getBoundingClientRect()
+    return gsap.utils.clamp(0, box.width - width, e.clientX - box.left - width / 2)
+  }
+
+  // On garde les tweens pour les arrêter eux-mêmes : killTweensOf laisserait finir une apparition
+  // décalée (stagger).
+  let tweens = []
+  const stop = () => tweens.forEach((tween) => tween.kill())
+
+  // Le mot s'efface par son opacité seule : son alt reste le nom du lien.
+  const show = () => {
+    stop()
+    tweens = [
+      gsap.to(word, { opacity: 0, duration: 0.2, ease: 'power2.out', ...instant }),
+      gsap.to(bubbles, { ...bubblePop.to, ...instant }),
+    ]
+  }
+  const hide = () => {
+    stop() // quitté en pleine apparition : elle s'arrête là
+    reset()
+    gsap.set(word, { opacity: 1 })
+  }
+  const keyboardFocus = () => logo.matches(':focus-visible')
+
+  logo.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse') return
+    const x = under(e)
+    slide(x, x) // il apparaît directement sous la souris
+    show()
+  })
+  logo.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && slide(under(e)))
+  logo.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !keyboardFocus() && hide())
+  logo.addEventListener('focus', () => {
+    if (!keyboardFocus()) return
+    slide(0, 0)
+    show()
+  })
+  logo.addEventListener('blur', hide)
 }
 
 // ─── Masquage au scroll ──────────────────────────────────────────────────────

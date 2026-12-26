@@ -1,0 +1,102 @@
+<!--
+  Section « faq » (Figma « 123:191 ») : trois onglets, puis des questions dépliables
+  (composant faq-item). Réutilisable sur toute page avec @include faq.
+  Comportement : faq.js.
+
+  Props :
+  - id   préfixe des identifiants, « faq » par défaut (à changer si la section est deux fois
+         sur la même page).
+-->
+<section class="faq" data-component="faq" aria-labelledby="{{ id ?? faq }}-title">
+  <h2 class="visually-hidden" id="{{ id ?? faq }}-title">Questions fréquentes</h2>
+
+  <div class="faq__tabs" role="tablist" aria-label="Thèmes des questions">
+    <button class="faq__tab" type="button" role="tab" id="{{ id ?? faq }}-tab-fit" aria-controls="{{ id ?? faq }}-fit" aria-selected="true">Fit</button>
+    <button class="faq__tab" type="button" role="tab" id="{{ id ?? faq }}-tab-approche" aria-controls="{{ id ?? faq }}-approche" aria-selected="false" tabindex="-1">Approche</button>
+    <button class="faq__tab" type="button" role="tab" id="{{ id ?? faq }}-tab-deroule" aria-controls="{{ id ?? faq }}-deroule" aria-selected="false" tabindex="-1">Déroulé</button>
+  </div>
+
+  <div class="faq__panel" role="tabpanel" id="{{ id ?? faq }}-fit" aria-labelledby="{{ id ?? faq }}-tab-fit">
+    <!-- @include faq-item open="true" question="À quel type d’entreprise Orem s’adresse-t-il&nbsp;?" answer="
+      <p>Orem s’adresse aux entreprises B2B, en lancement comme en croissance, qui ont besoin de clarifier ce qu’elles doivent dire, montrer et revendiquer pour être mieux comprises et mieux choisies.</p>
+      <p>Nous intervenons le plus souvent auprès d’entreprises qui ont déjà une vraie expertise, une vraie légitimité ou un vrai niveau de service, mais dont la marque, le site ou le discours ne permettent pas encore de le percevoir clairement. Autrement dit&nbsp;: des entreprises solides, desservies par une présence trop floue, trop générique ou trop en retrait par rapport à leur niveau réel.</p>
+      <p>Nous sommes particulièrement utiles lorsque l’enjeu n’est pas seulement de «&nbsp;faire plus beau&nbsp;», mais de rendre l’entreprise plus lisible, plus crédible et plus facile à choisir.</p>
+    " -->
+    <!-- @include faq-item question="À quel moment faut-il faire appel à Orem&nbsp;?" answer="
+      <p>Le bon moment arrive souvent quand quelque chose ne suit plus.</p>
+      <p>Une offre devient difficile à expliquer. Le site ne reflète plus le niveau réel de l’entreprise. L’image est restée en arrière alors que la structure, l’équipe ou l’ambition ont évolué. Ou bien les demandes entrantes existent, mais elles ne sont pas assez qualifiées, pas assez nombreuses, ou pas alignées avec le positionnement visé.</p>
+      <p>En général, nos clients nous contactent quand ils sentent qu’ils ont dépassé leur vitrine actuelle. Ce décalage n’est pas toujours visible dans un KPI isolé, mais il se ressent dans les échanges commerciaux, dans la perception de la marque et dans la difficulté à être choisi pour les bonnes raisons.</p>
+    " -->
+    <!-- @include faq-item question="Est-ce pertinent si nous avons déjà un site&nbsp;?" answer="
+      <p>Oui, très souvent.</p>
+      <p>Le sujet n’est pas d’avoir déjà un site, mais de savoir ce que ce site fait réellement pour l’entreprise. Est-ce qu’il rend l’offre plus claire&nbsp;? Est-ce qu’il reflète bien votre niveau réel&nbsp;? Est-ce qu’il rassure, oriente et soutient la décision&nbsp;? Ou bien est-ce qu’il se contente d’exister, sans vraiment porter votre positionnement&nbsp;?</p>
+      <p>Beaucoup d’entreprises ont un site en ligne depuis plusieurs années, parfois «&nbsp;correct&nbsp;» sur le plan technique, mais qui ne joue plus son rôle. Quand le fond n’est pas clair, ou que la perception ne suit plus, refaire uniquement la surface ne change pas grand-chose.</p>
+    " -->
+    <!-- @include faq-item question="Est-ce adapté si notre offre est complexe à expliquer&nbsp;?" answer="
+      <p>Oui. C’est même souvent dans ce type de contexte que notre travail a le plus d’impact.</p>
+      <p>Quand une offre est complexe, la clarté ne consiste pas à simplifier à outrance ou à vider le propos de sa substance. Elle consiste à structurer le message, hiérarchiser les informations et rendre la compréhension plus rapide sans trahir la réalité de l’offre.</p>
+      <p>Le problème, dans beaucoup d’entreprises B2B, ce n’est pas que l’offre manque de valeur. C’est qu’elle demande trop d’effort pour être comprise. Et ce surplus d’effort ralentit la décision, brouille la perception et affaiblit la marque. Notre rôle est précisément d’enlever cette friction.</p>
+    " -->
+    <!-- @include faq-item question="Orem est-il fait pour une entreprise qui veut seulement «&nbsp;refaire son site&nbsp;»&nbsp;?" answer="
+      <p>Pas forcément.</p>
+      <p>Si l’objectif est uniquement de refaire une interface à l’identique, sans reposer les bonnes questions de fond, nous ne sommes probablement pas la bonne option. Il existe d’autres prestataires très compétents pour exécuter un site à partir d’un cadre déjà tranché.</p>
+      <p>Orem intervient quand le sujet va plus loin&nbsp;: clarifier le message, mieux représenter le niveau réel de l’entreprise, structurer la perception, puis traduire cela dans un site cohérent. Le site fait partie de la réponse, mais il n’est presque jamais la seule question à traiter.</p>
+    " -->
+  </div>
+
+  <div class="faq__panel" role="tabpanel" id="{{ id ?? faq }}-approche" aria-labelledby="{{ id ?? faq }}-tab-approche" hidden>
+    <!-- @include faq-item open="true" question="En quoi Orem est différent d’une agence web classique&nbsp;?" answer="
+      <p>Une agence web classique part souvent d’un brief existant pour produire un site. Orem commence plus en amont.</p>
+      <p>Nous cherchons d’abord à comprendre ce que l’entreprise doit réellement dire, montrer et assumer pour être mieux perçue. Ce travail de clarification permet ensuite de donner une direction cohérente à l’image, aux contenus et à l’exécution. Le site n’est donc pas le point de départ du projet&nbsp;: il est la conséquence de décisions prises avant.</p>
+      <p>Cette différence change beaucoup de choses. Elle évite de produire un site propre sur un message flou. Et elle permet de construire une présence plus cohérente, plus crédible et plus utile commercialement.</p>
+    " -->
+    <!-- @include faq-item question="Quelle différence entre Orem et un freelance Webflow&nbsp;?" answer="
+      <p>Un freelance Webflow peut être un excellent choix lorsqu’un cadre stratégique clair existe déjà et qu’il faut surtout bien exécuter.</p>
+      <p>Orem intervient à un autre niveau. Nous réunissons dans une seule équipe interne la clarté stratégique, la direction artistique, le copywriting et l’exécution web. Cela permet de traiter ensemble ce qui, dans beaucoup de projets, est fragmenté entre plusieurs profils, plusieurs logiques et parfois plusieurs niveaux d’exigence.</p>
+      <p>Cette continuité évite les ruptures entre le fond et la forme. Elle permet aussi d’avoir un seul cap, une seule méthode et une seule responsabilité sur le résultat final.</p>
+    " -->
+    <!-- @include faq-item question="Pourquoi commencer par le positionnement avant le site&nbsp;?" answer="
+      <p>Parce qu’un site ne corrige pas un manque de clarté. Il le met en page.</p>
+      <p>Si ce que l’entreprise doit dire n’est pas tranché, le design peut embellir l’incertitude, mais il ne la résout pas. On se retrouve alors avec un site plus propre, parfois plus moderne, mais pas forcément plus juste ni plus convaincant.</p>
+      <p>Commencer par le positionnement, ce n’est pas retarder le projet. C’est éviter de construire vite sur une base fragile. Une bonne exécution repose sur des décisions claires. Sans ça, le risque est simplement de mieux présenter quelque chose qui reste difficile à comprendre ou à choisir.</p>
+    " -->
+    <!-- @include faq-item question="Pourquoi ne pas simplement le faire en interne&nbsp;?" answer="
+      <p>C’est possible, bien sûr. Mais dans beaucoup d’entreprises, le blocage ne vient pas d’un manque d’outils ou de compétences de production. Il vient d’un manque d’arbitrage.</p>
+      <p>En interne, il est souvent plus difficile de prendre du recul, de trancher les priorités, d’objectiver ce qui manque vraiment et de mettre tout le monde d’accord sur le même niveau de clarté. Le résultat est alors souvent correct, mais rarement net.</p>
+      <p>Notre rôle est d’apporter ce recul, cette méthode et cette capacité à décider. Pas pour remplacer l’interne, mais pour aider l’entreprise à sortir d’un entre-deux&nbsp;: suffisamment bonne pour avancer, pas assez claire pour être choisie aussi facilement qu’elle le devrait.</p>
+    " -->
+    <!-- @include faq-item question="Qu’est-ce que votre méthode change vraiment&nbsp;?" answer="
+      <p>Elle change d’abord l’ordre des décisions.</p>
+      <p>Beaucoup de projets commencent par produire&nbsp;: une maquette, une arborescence, un nouveau design, un site. Nous faisons l’inverse. Nous commençons par clarifier, puis nous représentons, nous exécutons et nous mesurons. Cela peut sembler simple, mais cet ordre change profondément la qualité du résultat.</p>
+      <p>Cette méthode réduit les approximations, aligne mieux le fond et la forme, et évite les refontes purement cosmétiques. Elle permet surtout de construire quelque chose de plus cohérent, de plus lisible et de plus durable qu’une simple remise à neuf.</p>
+    " -->
+  </div>
+
+  <div class="faq__panel" role="tabpanel" id="{{ id ?? faq }}-deroule" aria-labelledby="{{ id ?? faq }}-tab-deroule" hidden>
+    <!-- @include faq-item open="true" question="Comment se déroule un projet avec Orem&nbsp;?" answer="
+      <p>Chaque projet suit la méthode O.R.E.M.&nbsp;: orienter, représenter, exécuter, mesurer.</p>
+      <p>Nous commençons par clarifier les enjeux, les priorités et les décisions de fond. Cette première étape sert à poser un cadre clair avant toute production. Nous traduisons ensuite ce cadre dans l’image, les contenus et la structure du site, puis nous passons à l’exécution. Enfin, nous suivons ce que le site produit dans le temps pour ajuster ce qui doit l’être.</p>
+      <p>L’intérêt de ce déroulé est simple&nbsp;: éviter qu’un projet avance vite, mais dans le mauvais ordre.</p>
+    " -->
+    <!-- @include faq-item question="Combien de temps faut-il prévoir&nbsp;?" answer="
+      <p>Pour un site vitrine, comptez environ quatre semaines. Cela dépend du périmètre du projet, du niveau de clarification nécessaire au départ et du nombre d’allers-retours impliqués côté client.</p>
+      <p>Ce que nous cadrons systématiquement, en revanche, c’est l’ordre des étapes, les responsabilités de chacun et les points de validation. L’objectif n’est pas d’aller vite pour aller vite, mais de prendre les bonnes décisions au bon moment pour éviter les retours en arrière.</p>
+      <p>Un projet bien mené n’est pas seulement un projet rapide. C’est un projet dont les décisions tiennent.</p>
+    " -->
+    <!-- @include faq-item question="Qui est impliqué côté client&nbsp;?" answer="
+      <p>Nous travaillons en général avec les personnes qui portent la vision de l’entreprise et peuvent arbitrer rapidement&nbsp;: direction, fondateur, associé, ou responsables directement concernés par le positionnement et la commercialisation.</p>
+      <p>Plus les décisions sont portées au bon niveau, plus le projet gagne en clarté, en vitesse et en cohérence. Quand trop d’avis entrent sans cap clair, le risque est de produire un consensus faible plutôt qu’une direction forte.</p>
+      <p>Notre méthode fonctionne mieux quand les échanges sont fluides, les responsabilités claires et les arbitrages assumés.</p>
+    " -->
+    <!-- @include faq-item question="Que se passe-t-il après la mise en ligne&nbsp;?" answer="
+      <p>La mise en ligne n’est pas la fin du sujet. C’est le moment où le travail commence à rencontrer le réel.</p>
+      <p>À partir de là, nous pouvons observer ce que le site confirme, ce qu’il freine, ce qu’il faut faire évoluer et ce qui mérite d’être renforcé. Selon les besoins, cela peut concerner les contenus, certaines pages, la structure, la visibilité organique ou l’évolution de la marque dans le temps.</p>
+      <p>L’idée n’est pas de considérer le site comme un livrable figé, mais comme un outil vivant, qui doit continuer à soutenir l’entreprise après sa mise en ligne. Les deux premiers mois d’Évolution sont compris, et votre site vous appartient.</p>
+    " -->
+    <!-- @include faq-item question="Comment mesurez-vous les résultats&nbsp;?" answer="
+      <p>Nous regardons des signaux concrets.</p>
+      <p>Cela peut inclure la qualité des demandes entrantes, la compréhension de l’offre, la capacité du site à soutenir la décision, la visibilité organique, certaines performances clés, ou encore la cohérence perçue entre le niveau réel de l’entreprise et ce qu’elle montre.</p>
+      <p>Nous ne réduisons pas le résultat à un indicateur isolé. Ce qui compte, c’est de savoir si la marque est devenue plus lisible, si le site aide mieux à choisir, et si l’ensemble produit un effet tangible sur la perception et sur le business.</p>
+    " -->
+  </div>
+</section>

@@ -17,7 +17,9 @@
 @import '../components/project-card/project-card.css';
 @import '../components/projets-fav/projets-fav.css';
 @import '../components/expertises/expertises.css';
-@import '../components/annonces/annonces.css';
+@import '../components/temoignages/temoignages.css';
+@import '../components/faq/faq.css';
+@import '../components/footer/footer.css';
 @import '../components/quiz/quiz.css';
 @import '../components/next-project/next-project.css';
 @import '../components/hero-visual/hero-visual.css';

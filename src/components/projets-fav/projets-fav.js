@@ -26,7 +26,8 @@ export default function projetsFav(section) {
   const items = [...section.querySelectorAll('.projets-fav__item')]
   const filters = [...section.querySelectorAll('.projets-fav__filter')]
   const views = [...section.querySelectorAll('.projets-fav__view')]
-  const list = section.querySelector('.projets-fav__list')
+  const lists = [...section.querySelectorAll('.projets-fav__list')] // deux sur l'accueil : avant et après les témoignages
+  const heights = () => lists.map((list) => list.offsetHeight)
   const cards = items.map((item) => {
     const media = item.querySelector('.project-card__media')
     return { item, media, img: media.querySelector('img'), meta: item.querySelector('.project-card__meta'), shots: addGallery(item, media) }
@@ -86,9 +87,9 @@ export default function projetsFav(section) {
   // Grille → liste
   function toList(shown) {
     const state = Flip.getState(shown.flatMap((card) => [card.media, card.meta]))
-    const from = list.offsetHeight
+    const from = heights()
     section.dataset.view = 'list'
-    const to = list.offsetHeight
+    const to = heights()
     // Chaque ligne repart du début ; seules les images à l'écran sont animées.
     for (const { shots } of shown) if (shots.length) shots[0].parentElement.scrollLeft = 0
     const visible = shown.map(({ shots }) => shots.filter(onScreen))
@@ -96,7 +97,7 @@ export default function projetsFav(section) {
 
     const tl = gsap
       .timeline({ onComplete: refresh })
-      .add(resize(list, from, to), 0)
+      .add(resize(lists, from, to), 0)
       .add(Flip.from(state, { duration: 1.1, ease: ease.morph, absolute: true }), 0)
       .fromTo(section, { '--line': 0 }, { '--line': 1, duration: 1.2, ease: ease.out, clearProps: '--line' }, 0.45)
 
@@ -117,14 +118,14 @@ export default function projetsFav(section) {
     const tl = gsap.timeline({
       onComplete: () =>
         ctx.add(() => {
-          const from = list.offsetHeight
+          const from = heights()
           section.dataset.view = 'grid'
-          const to = list.offsetHeight
+          const to = heights()
           gsap.set(section, { clearProps: '--line,--line-origin' })
           gsap.set(shots, { clearProps: 'all' })
           running = gsap
             .timeline({ onComplete: refresh })
-            .add(resize(list, from, to), 0)
+            .add(resize(lists, from, to), 0)
             .add(Flip.from(state, { duration: 1.1, ease: ease.morph, absolute: true }), 0)
         }),
     })
@@ -162,9 +163,13 @@ function refresh() {
 // grille, le texte suit l'image dans la carte, et l'image qui change de taille le
 // repousserait pendant le trajet. Sorties du flux, elles ne donnent plus sa hauteur à la
 // liste : on la fait passer en douceur de l'ancienne à la nouvelle (mesurées avant Flip),
-// et la section suivante ne saute pas.
-function resize(el, from, to) {
-  return gsap.fromTo(el, { height: from }, { height: to, duration: 1.1, ease: ease.morph, clearProps: 'height' })
+// et ce qui suit ne saute pas.
+function resize(lists, from, to) {
+  return gsap.fromTo(
+    lists,
+    { height: (i) => from[i] },
+    { height: (i) => to[i], duration: 1.1, ease: ease.morph, clearProps: 'height' },
+  )
 }
 
 // Décalage qui range une image de la liste hors de sa rangée, côté vignette.

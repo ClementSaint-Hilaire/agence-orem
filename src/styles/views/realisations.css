@@ -1,5 +1,5 @@
-/* Vue « realisations » (src/pages/realisations.html) : la section projets-fav seule,
-   avec son fond sombre et ses marges, sans celles du container.
+/* Vue « realisations » (src/pages/realisations.html) : les sections projets-fav puis faq,
+   sur fond sombre, avec leurs marges, sans celles du container.
 
    Un seul espacement, --space (styles/base/variables.css), pour la marge de la page, celle
    de la navbar et l'écart entre les projets. La grille reste à 3 projets par rangée : ce
@@ -13,7 +13,8 @@
 }
 
 .site-header[data-page='realisations'],
-[data-barba-namespace='realisations'] .projets-fav {
+[data-barba-namespace='realisations'] .projets-fav,
+[data-barba-namespace='realisations'] .faq {
   padding-inline: var(--space);
 }
 
