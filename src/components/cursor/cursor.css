@@ -28,7 +28,7 @@ html {
   visibility: visible;
 }
 
-/* Au-dessus de tout : cartes, rideau des transitions (20), morphing (25), navbar (30).
+/* Au-dessus de tout : cartes, écran de chargement (20), morphing (25), navbar (30).
    cursor.js les place sur la souris (transform) et trace la forme autour. */
 .cursor__layer {
   position: fixed;

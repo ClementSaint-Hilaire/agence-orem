@@ -4,7 +4,7 @@ export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 export const ease = {
   morph: 'expo.inOut', // visuel partagé qui se transforme
-  curtain: 'power4.inOut', // rideau
+  curtain: 'power4.inOut', // mouvements amples : marges du header, projets favoris
   slide: 'power3.inOut', // cas client suivant qui monte à la place du précédent, comme un défilement
   out: 'expo.out', // apparition des contenus
 }

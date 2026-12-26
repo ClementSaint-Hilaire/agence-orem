@@ -12,7 +12,7 @@
   font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  mix-blend-mode: difference; /* lisible sur la page claire comme sur le rideau sombre */
+  mix-blend-mode: difference; /* lisible sur la page claire comme sur les fonds sombres */
 }
 
 /* La bande transparente entre le logo et les liens laisse passer les clics vers la page
@@ -38,7 +38,7 @@
 }
 
 /* Une page peut changer la marge de la navbar (data-page, posé par header.js) : elle glisse
-   jusqu'à la nouvelle marge au rythme du rideau (power4.inOut, scripts/core/motion.js). */
+   jusqu'à la nouvelle marge en douceur (power4.inOut, scripts/core/motion.js). */
 @media (prefers-reduced-motion: no-preference) {
   .site-header {
     transition:

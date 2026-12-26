@@ -37,7 +37,7 @@ function hideCover(duration) {
     duration,
     ease: 'power2.out',
     onComplete() {
-      // L'écran noir redevient le rideau des transitions, rangé sous l'écran.
+      // L'écran noir ne resservira plus : il est rangé sous l'écran.
       // yPercent est posé avant de retirer la classe : GSAP part de « transform: none ».
       gsap.set(cover, { yPercent: 100, clearProps: 'opacity,visibility' })
       document.documentElement.classList.remove('is-loading')

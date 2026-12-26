@@ -16,7 +16,7 @@ import { backdropLayer, discard, hide, park, parkedFor, unpark, veil } from '../
  * - Fermeture (cas client → page) : la modale redescend sous l'écran et le flou se lève.
  *   La page de départ reprend sa place telle qu'on l'avait laissée.
  *
- * Règles « from » + « to » : elles passent avant shared-element et curtain. Elles servent
+ * Règles « from » + « to » : elles passent avant shared-element et instant. Elles servent
  * aussi avec « Réduire les animations », en fondus courts : la page gardée derrière la
  * modale en dépend.
  */

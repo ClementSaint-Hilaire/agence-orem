@@ -1,26 +1,16 @@
-/* Rideau : transition par défaut (scripts/transitions/curtain.js) */
+/* Écran noir du premier chargement (scripts/transitions/first-load.js), rangé sous l'écran ensuite */
 .curtain {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--bg);
   transform: translateY(100%);
   pointer-events: none;
 }
 
-/* Premier chargement (JS actif) : écran noir sur la page jusqu'à son entrée (scripts/transitions/first-load.js). */
+/* Premier chargement (JS actif) : écran noir sur la page jusqu'à son entrée. */
 .is-loading .curtain {
   transform: none;
   background: var(--dark);
-}
-
-.curtain__label {
-  font-size: clamp(36px, 6vw, 96px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
 }
 
 /* Reçoit la copie de l'élément partagé pendant le morphing (scripts/transitions/shared-element.js) */

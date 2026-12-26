@@ -33,7 +33,7 @@ agence-orem/
 │   ├── components/                HTML réutilisable, avec son CSS (et son JS si besoin)
 │   │   ├── head/                  <meta>, CSS et JS du site
 │   │   ├── header/                navbar (trait du lien actif, masquage au scroll : header.js)
-│   │   ├── transition-layers/     rideau + calque du morphing
+│   │   ├── transition-layers/     écran de chargement + calques du morphing et des modales
 │   │   ├── cursor/                curseur du site : flèche, étiquette au-dessus d'un [data-cursor] (avec son JS)
 │   │   ├── media/                 visuel (image), élément partagé possible
 │   │   ├── media-video/           vidéo muette en boucle, jouée à l'écran seulement (même cadre que media)
@@ -53,7 +53,7 @@ agence-orem/
 │   └── scripts/
 │       ├── main.js                point d'entrée : Barba + cycle de vie des pages
 │       ├── core/                  montage des pages, réglages d'animation, fond des modales
-│       ├── transitions/           modal, shared-element, curtain, fade
+│       ├── transitions/           modal, shared-element, instant, fade
 │       └── views/                 JS propre à un type de page
 │
 ├── plugins/                       plugins Vite du projet (composants HTML, alias @/)
@@ -95,7 +95,7 @@ Créez un `.html` dans `src/pages/`. Le build le prend en compte automatiquement
   </head>
   <body data-barba="wrapper">
     <!-- @include header -->
-    <main data-barba="container" data-barba-namespace="projet" data-title="Delta">
+    <main data-barba="container" data-barba-namespace="projet">
       …
     </main>
     <!-- @include transition-layers -->
@@ -105,7 +105,6 @@ Créez un `.html` dans `src/pages/`. Le build le prend en compte automatiquement
 ```
 
 - `data-barba-namespace` choisit la vue (JS et CSS) et le lien actif du menu (`data-nav` dans le header).
-- `data-title` est le texte affiché sur le rideau.
 
 Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` (ex. `cover.webp`). Ajoutez ensuite sa carte (`project-card`) sur la page qui liste les projets. Les cartes de l'accueil et de la page Réalisations sont dans `src/components/projets-fav/projets-fav.html` : chaque `<li data-category="…">` porte le ou les secteurs qui le font apparaître avec les filtres. La page Réalisations (`<!-- @include projets-fav heading="h1" archives="true" -->`) ajoute le filtre « Archives » : un projet archivé porte `archives` dans `data-category` et se place dans le bloc `@if archives` de la liste, pour ne pas apparaître sur l'accueil. En affichage liste, la vignette est suivie des images de la galerie de son cas (un cas sans galerie ne montre que sa vignette) et le survol ne fait rien. En grille, au survol d'une carte, les images de la galerie de son cas (`.case-gallery` de `src/pages/travaux/<slug>.html`, lues au premier survol) défilent dans le visuel, une toutes les 0,5 s (`INTERVAL` dans `src/components/project-card/project-card.js`) : rien à renseigner, et un cas sans galerie garde sa couverture.
 
@@ -162,7 +161,7 @@ Comment ça marche : la page quittée n'est pas détruite, elle est « garée »
 | Vers, entre ou depuis un cas client (vue `travaux`) | **modal** : comme une vraie modale, elle monte du bas de l'écran pendant que la page se floute, et redescend à la fermeture (la page revient telle quelle). L'aperçu du cas suivant monte en haut, comme un défilement, et s'efface sur son en-tête. Aussi avec « Réduire les animations », en fondus |
 | Premier chargement du site | **first-load** : écran noir, puis entrée de la page sans glissement (d'un coup sur l'accueil, qui démarre sur le logo ; en fondu ailleurs). La navbar arrive une fois l'animation d'entrée terminée |
 | Un même `data-shared="x"` est présent sur la page quittée **et** sur la suivante | **shared-element** : le visuel se transforme en sa version sur la page suivante |
-| Tout le reste | **curtain** : rideau avec le nom de la page |
+| Tout le reste | **instant** : la page s'affiche directement, puis joue son entrée |
 | « Réduire les animations » activé dans le système | **fade** : fondu court |
 
 Pour un visuel, le composant `media` pose `data-shared` à votre place : `<!-- @include media shared="alpha" src="…" -->`.

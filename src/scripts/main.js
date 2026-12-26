@@ -11,7 +11,7 @@ import { initCursor, lockCursor } from '@/components/cursor/cursor.js'
 import { initHitAreas, updateHitAreas } from './core/hit-areas.js'
 import { firstLoadTransition } from './transitions/first-load.js'
 import { sharedElementTransition } from './transitions/shared-element.js'
-import { curtainTransition } from './transitions/curtain.js'
+import { instantTransition } from './transitions/instant.js'
 import { fadeTransition } from './transitions/fade.js'
 import { modalTransitions } from './transitions/modal.js'
 import './debug-close.js' // TEMPORAIRE : diagnostic du saut à la fermeture d'un cas client
@@ -68,13 +68,13 @@ barba.hooks.afterEnter(() => {
 // Ensuite, Barba prend la première transition dont les règles correspondent :
 // 1. modal          : vers, entre ou depuis un cas client (vue travaux) → modale sur la page floutée
 // 2. shared-element : un même [data-shared] existe sur les deux pages → morphing
-// 3. curtain        : tout le reste → rideau
+// 3. instant        : tout le reste → changement de page direct
 
 barba.init({
   preventRunning: true, // ignore les clics pendant une transition
   transitions: [
     firstLoadTransition,
     ...modalTransitions, // aussi avec « Réduire les animations » (fondus courts)
-    ...(reducedMotion ? [fadeTransition] : [sharedElementTransition, curtainTransition]),
+    ...(reducedMotion ? [fadeTransition] : [sharedElementTransition, instantTransition]),
   ],
 })

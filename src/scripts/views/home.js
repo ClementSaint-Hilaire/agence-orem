@@ -16,7 +16,7 @@ import { appear, ease, reducedMotion } from '../core/motion.js'
  * arrive depuis une autre page, la composition finale est affichée directement.
  *
  * L'intro est ajoutée à l'animation d'entrée de la page : la transition la lance au bon
- * moment (rideau levé). Tout est créé dans le gsap.context() de la page et annulé quand
+ * moment (page affichée). Tout est créé dans le gsap.context() de la page et annulé quand
  * on la quitte ; la fonction renvoyée retire les écouteurs.
  */
 
