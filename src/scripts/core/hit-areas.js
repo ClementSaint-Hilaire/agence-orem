@@ -6,7 +6,7 @@
   Écrit --hit-t / --hit-r / --hit-b / --hit-l sur chaque bouton.
 */
 export const HIT_SELECTOR =
-  "button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .temoignages__cta, .temoignages__quiz, .quiz__option, .quiz__cta, .modale__cta"
+  "button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .temoignages__cta, .temoignages__quiz, .quiz__option, .quiz__cta, .modale__cta, .branding-btn"
 
 const SIDES = ['t', 'r', 'b', 'l']
 let frame = 0

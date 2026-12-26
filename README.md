@@ -28,6 +28,8 @@ agence-orem/
 │   │   ├── a-propos.html          → /a-propos.html : la page Agence, une composition d'éléments cliquables
 │   │   ├── agence/<slug>.html     → /agence/<slug>.html : les modales de la page Agence (les trois profils, la FAQ, le manifeste et la méthodologie ; « Nos réalisations » est vide)
 │   │   ├── realisations.html      → /realisations.html : la section projets-fav seule, avec le filtre « Archives »
+│   │   ├── branding.html          → /branding.html : l’offre Branding
+│   │   ├── branding/<slug>.html   → /branding/<slug>.html : les modales de la page Branding (niveaux de prestation)
 │   │   ├── contact.html           → /contact.html : témoignage, logos clients et formulaire (composant contact)
 │   │   ├── projets/alpha.html     → /projets/alpha.html
 │   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
@@ -46,6 +48,9 @@ agence-orem/
 │   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
 │   │   ├── faq/                   section « questions fréquentes » : onglets et questions dépliables (avec son JS)
 │   │   ├── faq-item/              une question dépliable (utilisé par faq)
+│   │   ├── livrables/             section « livrables » : liste dépliable et visuel associé (avec son JS)
+│   │   ├── prestations/           modale « Nos niveaux de prestation » : deux offres et leur comparatif (avec son JS)
+│   │   ├── prestation-*/          une ligne et les en-têtes de ce comparatif
 │   │   ├── contact/               page Contact : témoignage, logos, formulaire / rendez-vous (avec son JS)
 │   │   ├── contact-logos/         un jeu de logos clients (utilisé deux fois par contact)
 │   │   ├── agence-item/           visuel légendé de la page Agence, qui ouvre une modale
@@ -71,7 +76,7 @@ agence-orem/
 └── vite.config.js
 ```
 
-Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `branding`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
 
 ## Composants HTML
 
@@ -129,6 +134,10 @@ Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` 
 - Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol : à la souris, c'est le curseur du site qui se transforme en ce trait (`components/cursor`).
 - `data-depth` : intensité de la parallaxe (1 = référence). On peut le mettre aussi sur le titre et les légendes.
 - Avec « Réduire les animations » activé ou sans JS, la composition finale s'affiche directement.
+
+## Branding (`/branding.html`)
+
+Maquette Figma « /branding ». Des visuels flottent autour du titre et se déplacent au scroll selon leur profondeur (`data-speed` sur chaque visuel ; positions et flou : voir le commentaire de la page). Puis les constats s'allument un à un (`scripts/views/branding.js`), et la section `projets-fav` affiche les cas d'étude en liste, avec un lien vers les réalisations à la place des filtres (`titre`, `lien` et `vue`). Puis la section `livrables` liste ce qui est livré : un clic déplie une ligne (les mêmes que la FAQ) et affiche son visuel. Vient ensuite un texte qui passe du gris au blanc lettre après lettre au scroll (`branding-manifesto`, dans la même vue). La page finit sur les six étapes du processus (`branding-process`), avec un lien qui ouvre en modale la méthodologie complète (`pages/agence/methodologie.html`). Les images sont dans `public/images/branding/`. Le bouton « Nos niveaux de prestation » ouvre en modale le comparatif des deux offres (`pages/branding/niveaux-de-prestation.html`, composant `prestations`) : une ligne du comparatif = un `prestation-row`.
 
 ## Agence (`/a-propos.html`)
 

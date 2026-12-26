@@ -22,7 +22,7 @@ export default function cardPreview(card, { enabled = () => true } = {}) {
   const cover = media.querySelector('img')
 
   let slides // <img> de chaque image : la couverture, puis celles du cas (créées au premier survol)
-  let urls // adresses des images du cas : lues une seule fois
+  let urls // images du cas (caseImages) : lues une seule fois
   let current = 0
   let hover = 0 // numéro du survol en cours : un survol terminé n'agit plus
 
@@ -51,7 +51,7 @@ export default function cardPreview(card, { enabled = () => true } = {}) {
     const list = await urls
     if (!list.length || id !== hover || !enabled()) return
 
-    slides ??= [cover, ...list.map((src) => addSlide(media, src))]
+    slides ??= [cover, ...list.map(([src]) => addSlide(media, src))]
     for (let k = 1; k <= LOOKAHEAD; k++) load(k % slides.length)
 
     while (true) {
@@ -102,14 +102,17 @@ function addSlide(media, src) {
   return img
 }
 
-// Adresses des images de la galerie du cas, dans l'ordre de la page.
+// Images de la galerie du cas, dans l'ordre de la page : [adresse, proportions de son cadre].
 export async function caseImages(href) {
   try {
     const response = await fetch(href)
     if (!response.ok) return []
     const page = new DOMParser().parseFromString(await response.text(), 'text/html')
-    const sources = [...page.querySelectorAll('.case-gallery .media > img')].map((img) => img.getAttribute('src'))
-    return [...new Set(sources.filter(Boolean))]
+    const images = [...page.querySelectorAll('.case-gallery .media > img')].map((img) => [
+      img.getAttribute('src'),
+      img.parentElement.classList.contains('case-gallery__square') ? '1' : '1620 / 1095', // case-gallery.css
+    ])
+    return [...new Map(images.filter(([src]) => src))] // chaque image une seule fois
   } catch {
     return []
   }

@@ -1,0 +1,18 @@
+<!--
+  Une ligne du comparatif des offres (styles : prestations/prestations.css).
+  Props :
+  - nom       ce qui est comparé
+  - essentiel valeur dans la colonne « essentiel » : « Inclus », ou un détail affiché sous le
+              nom (« PDF et PPTX », « 10 mockups », « En option »). Absente : non inclus, « — ».
+  - etendue   la même chose pour la colonne « étendue »
+-->
+<tr>
+  <td class="prestations__cell" data-value="{{ essentiel ?? non }}">
+    <span class="prestations__name">{{ nom }}</span>
+    <span class="prestations__value">{{ essentiel ?? Non inclus }}</span>
+  </td>
+  <td class="prestations__cell" data-value="{{ etendue ?? non }}">
+    <span class="prestations__name">{{ nom }}</span>
+    <span class="prestations__value">{{ etendue ?? Non inclus }}</span>
+  </td>
+</tr>

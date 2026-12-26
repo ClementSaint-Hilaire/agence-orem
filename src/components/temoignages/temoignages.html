@@ -2,7 +2,8 @@
   Section « temoignages » (Figma « add section ») : carrousel plein écran de 5 témoignages clients.
   Comportement : temoignages.js (défilement automatique, barres de progression).
   Ne pas renommer en « ad » : les bloqueurs de publicité masqueraient la section.
-  Liens « Découvrir » : href="#" en attendant les vraies pages. Le bouton « Mon image… »
+  Liens « Découvrir » et visuels : href="#" en attendant les vraies pages (le visuel double
+  le lien « Découvrir » : hors clavier et lecteurs d'écran). Le bouton « Mon image… »
   ouvre le questionnaire (pages/diagnostic.html) en modale.
 -->
 <section class="temoignages" data-component="temoignages" aria-roledescription="carrousel" aria-label="Témoignages">
@@ -35,7 +36,9 @@
         <img src="/images/home/temoignages/arrow-dark.svg" alt="" width="24" height="24" />
       </a>
     </div>
-    <img class="temoignages__visual" src="/images/home/temoignages/slide-1.webp" alt="" loading="lazy" decoding="async" />
+    <a class="temoignages__media" href="#" data-cursor="Découvrir le cas client" tabindex="-1" aria-hidden="true">
+      <img class="temoignages__visual" src="/images/home/temoignages/slide-1.webp" alt="" loading="lazy" decoding="async" />
+    </a>
   </div>
 
   <div class="temoignages__slide temoignages__slide--bordeaux temoignages__slide--sombre" role="group" aria-roledescription="diapositive" aria-label="2 sur 5">
@@ -59,7 +62,9 @@
         <img src="/images/home/temoignages/arrow-light.svg" alt="" width="24" height="24" />
       </a>
     </div>
-    <img class="temoignages__visual" src="/images/home/temoignages/slide-2.webp" alt="" loading="lazy" decoding="async" />
+    <a class="temoignages__media" href="#" data-cursor="Découvrir le cas client" tabindex="-1" aria-hidden="true">
+      <img class="temoignages__visual" src="/images/home/temoignages/slide-2.webp" alt="" loading="lazy" decoding="async" />
+    </a>
   </div>
 
   <div class="temoignages__slide temoignages__slide--nuit temoignages__slide--sombre" role="group" aria-roledescription="diapositive" aria-label="3 sur 5">
@@ -83,7 +88,9 @@
         <img src="/images/home/temoignages/arrow-light.svg" alt="" width="24" height="24" />
       </a>
     </div>
-    <img class="temoignages__visual" src="/images/home/temoignages/slide-3.webp" alt="" loading="lazy" decoding="async" />
+    <a class="temoignages__media" href="#" data-cursor="Découvrir le cas client" tabindex="-1" aria-hidden="true">
+      <img class="temoignages__visual" src="/images/home/temoignages/slide-3.webp" alt="" loading="lazy" decoding="async" />
+    </a>
   </div>
 
   <div class="temoignages__slide temoignages__slide--brun temoignages__slide--sombre" role="group" aria-roledescription="diapositive" aria-label="4 sur 5">
@@ -107,7 +114,9 @@
         <img src="/images/home/temoignages/arrow-light.svg" alt="" width="24" height="24" />
       </a>
     </div>
-    <img class="temoignages__visual" src="/images/home/temoignages/slide-4.webp" alt="" loading="lazy" decoding="async" />
+    <a class="temoignages__media" href="#" data-cursor="Découvrir le cas client" tabindex="-1" aria-hidden="true">
+      <img class="temoignages__visual" src="/images/home/temoignages/slide-4.webp" alt="" loading="lazy" decoding="async" />
+    </a>
   </div>
 
   <div class="temoignages__slide temoignages__slide--bordeaux temoignages__slide--sombre" role="group" aria-roledescription="diapositive" aria-label="5 sur 5">
@@ -131,6 +140,8 @@
         <img src="/images/home/temoignages/arrow-light.svg" alt="" width="24" height="24" />
       </a>
     </div>
-    <img class="temoignages__visual" src="/images/home/temoignages/slide-2.webp" alt="" loading="lazy" decoding="async" />
+    <a class="temoignages__media" href="#" data-cursor="Découvrir le cas client" tabindex="-1" aria-hidden="true">
+      <img class="temoignages__visual" src="/images/home/temoignages/slide-2.webp" alt="" loading="lazy" decoding="async" />
+    </a>
   </div>
 </section>

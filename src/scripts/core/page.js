@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { ease, reducedMotion } from './motion.js'
 import about from '../views/about.js'
+import branding from '../views/branding.js'
 import home from '../views/home.js'
 import projet from '../views/projet.js'
 import travaux from '../views/travaux.js'
@@ -12,15 +13,17 @@ import quiz from '@/components/quiz/quiz.js'
 import faq from '@/components/faq/faq.js'
 import footer from '@/components/footer/footer.js'
 import contact from '@/components/contact/contact.js'
+import livrables from '@/components/livrables/livrables.js'
+import prestations from '@/components/prestations/prestations.js'
 
 // JS propre à chaque type de page (« vue »), indexé par data-barba-namespace.
 // Nouvelle vue : créez scripts/views/xxx.js puis ajoutez-la ici.
-const views = { about, home, projet, travaux }
+const views = { about, branding, home, projet, travaux }
 
 // JS des composants placés dans une page, indexé par leur data-component
 // (ex. <section data-component="projets-fav">). Même contrat qu'une vue : la fonction
 // reçoit l'élément du composant et peut renvoyer une fonction de démontage.
-const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer, contact }
+const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer, contact, livrables, prestations }
 
 // container → { ctx, intro }
 const pages = new WeakMap()

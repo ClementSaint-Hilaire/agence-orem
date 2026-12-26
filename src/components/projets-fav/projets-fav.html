@@ -15,10 +15,14 @@
               pour qu'il réponde aussi à son secteur), placé dans le bloc @if archives … @endif de la liste.
   - temoignages « true » (accueil) : le carrousel de témoignages coupe les projets en deux blocs
               de 9 cartes (Figma « layout »). Les filtres et l'affichage agissent sur les deux.
+  - repeter   « true » : complète à 9 cartes (voir projets-liste)
+  - titre     titre de la section, « La valeur, rendue visible. » par défaut
+  - vue       « list » : en liste à l'arrivée (page Branding) ; en grille par défaut
+  - lien      URL : remplace les filtres par le lien « Voir toutes nos réalisations » (page Branding)
 -->
-<section class="projets-fav" data-component="projets-fav" data-view="grid" aria-labelledby="projets-fav-title">
+<section class="projets-fav" data-component="projets-fav" data-view="{{ vue ?? grid }}" aria-labelledby="projets-fav-title">
   <div class="projets-fav__head">
-    <{{ heading ?? h2 }} class="projets-fav__title" id="projets-fav-title">La valeur, rendue visible.</{{ heading ?? h2 }}>
+    <{{ heading ?? h2 }} class="projets-fav__title" id="projets-fav-title">{{ titre ?? La valeur, rendue visible. }}</{{ heading ?? h2 }}>
 
     <div class="projets-fav__views" role="group" aria-label="Affichage des projets">
       <button class="projets-fav__view" type="button" value="grid" aria-pressed="true" aria-label="En grille">
@@ -28,6 +32,11 @@
         <img src="/images/icons/view-list.svg" alt="" width="24" height="24" />
       </button>
     </div>
+
+    <!-- @if lien -->
+    <!-- Page Branding : ce lien prend la place des filtres (masqués par le CSS). -->
+    <a class="projets-fav__all link-line" href="{{ lien }}">Voir toutes nos réalisations</a>
+    <!-- @endif -->
 
     <!-- Ponctuation (virgules, point final) ajoutée par le CSS : elle suit le dernier filtre affiché. -->
     <div class="projets-fav__filters" role="group" aria-label="Filtrer par secteur">
@@ -43,7 +52,7 @@
   </div>
 
   <ul class="projets-fav__list" role="list">
-    <!-- @include projets-liste repeter="{{ temoignages }}" -->
+    <!-- @include projets-liste repeter="{{ repeter }}" -->
     <!-- @if archives -->
     <!-- Projets archivés (page Réalisations seulement) : <li class="projets-fav__item" data-category="archives">…</li> -->
     <!-- @endif -->
