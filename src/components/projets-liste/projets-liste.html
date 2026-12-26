@@ -1,0 +1,60 @@
+<!--
+  Les cartes de la section projets-fav, une <li> par projet : chaque projet n'est écrit
+  qu'ici, même quand la section affiche la liste deux fois (accueil).
+
+  data-category : une ou plusieurs catégories séparées par des espaces, parmi les value des
+  filtres (projets-fav.html). Chaque carte ouvre son cas client (src/pages/travaux/<slug>.html),
+  en modale.
+
+  Props :
+  - copie    suffixe des identifiants, pour qu'ils restent uniques quand la liste est répétée
+  - repeter  non vide : répète les deux premiers projets pour faire 9 (3 rangées de 3, comme
+             la maquette de l'accueil). À retirer quand il y aura assez de projets.
+-->
+<li class="projets-fav__item" data-category="hotellerie">
+  <!-- @include project-card copie="{{ copie }}" slug="eiffel-segur" href="/travaux/eiffel-segur.html" src="/images/projets/eiffel-segur/cover.webp"
+       title="Hôtel Eiffel Segur"
+       description="L'hôtel parisien Eiffel Segur souhaitait assumer sa différence de concon en alignant son identité visuelle et son site internet pour mieux attirer les voyageurs en quête d'authenticité et de charme parisien." -->
+</li>
+<li class="projets-fav__item" data-category="hotellerie">
+  <!-- @include project-card copie="{{ copie }}" slug="casa-zanoni" href="/travaux/casa-zanoni.html" src="/images/projets/casa-zanoni/cover.webp"
+       title="Club Casa Zanoni"
+       description="Club Casa Zanoni venait avec une ambition mais un frein majeur : transformer un intérêt réel pour l’offre en une mécanique d’acquisition et de conversion qui performe vite, sans sacrifier son image de marque." -->
+</li>
+<li class="projets-fav__item" data-category="medias">
+  <!-- @include project-card copie="{{ copie }}" slug="maison-cinema" href="/travaux/maison-cinema.html" src="/images/projets/maison-cinema/cover.webp"
+       title="Maison &amp; Cinéma"
+       description="L'hôtel parisien Eiffel Segur souhaitait assumer sa différence de concon en alignant son identité visuelle et son site internet pour mieux attirer les voyageurs en quête d'authenticité et de charme parisien." -->
+</li>
+<li class="projets-fav__item" data-category="medias">
+  <!-- @include project-card copie="{{ copie }}" slug="bund" href="/travaux/bund.html" src="/images/projets/bund/cover.webp"
+       title="Bund Médias"
+       description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+</li>
+<li class="projets-fav__item" data-category="conseil">
+  <!-- @include project-card copie="{{ copie }}" slug="huchet-demorge" href="/travaux/huchet-demorge.html" src="/images/projets/huchet-demorge/cover.webp"
+       title="Huchet-Demorge"
+       description="Dans le cadre de son repositionnement stratégique, ce cabinet spécialisé dans l’accompagnement à l’acquisition et à la cession de fonds de commerce d’hôtels et de boulangeries, souhaitait redéfinir son identité verbale, visuelle ainsi que l’ensemble de son site internet." -->
+</li>
+<li class="projets-fav__item" data-category="marques">
+  <!-- @include project-card copie="{{ copie }}" slug="la-parenthese" href="/travaux/la-parenthese.html" src="/images/projets/la-parenthese/cover.webp"
+       title="La Parenthèse"
+       description="Institut de bien-être et d’expertise capillaire niché au cœur des Flandres, à l’expérience profondément humaine, son identité ne parvenait jusqu’alors ni à retranscrire cette singularité ni la richesse de ses prestations." -->
+</li>
+<li class="projets-fav__item" data-category="marques">
+  <!-- @include project-card copie="{{ copie }}" slug="verdon" href="/travaux/verdon.html" src="/images/projets/verdon/cover.webp"
+       title="Verdon"
+       description="Dans un contexte de forte croissance du marché européen des data centers, le groupe industriel belge disposait d’un site internet qui ne reflétait plus ni l’étendue de son expertise, ni l’envergure de ses ambitions." -->
+</li>
+<!-- @if repeter -->
+<li class="projets-fav__item" data-category="hotellerie">
+  <!-- @include project-card copie="{{ copie }}-bis" slug="eiffel-segur" href="/travaux/eiffel-segur.html" src="/images/projets/eiffel-segur/cover.webp"
+       title="Hôtel Eiffel Segur"
+       description="L'hôtel parisien Eiffel Segur souhaitait assumer sa différence de concon en alignant son identité visuelle et son site internet pour mieux attirer les voyageurs en quête d'authenticité et de charme parisien." -->
+</li>
+<li class="projets-fav__item" data-category="hotellerie">
+  <!-- @include project-card copie="{{ copie }}-bis" slug="casa-zanoni" href="/travaux/casa-zanoni.html" src="/images/projets/casa-zanoni/cover.webp"
+       title="Club Casa Zanoni"
+       description="Club Casa Zanoni venait avec une ambition mais un frein majeur : transformer un intérêt réel pour l’offre en une mécanique d’acquisition et de conversion qui performe vite, sans sacrifier son image de marque." -->
+</li>
+<!-- @endif -->

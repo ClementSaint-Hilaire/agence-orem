@@ -47,11 +47,11 @@
   --hit-extend: 20px;
 }
 
-:where(button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .annonces__cta, .annonces__quiz, .quiz__option, .quiz__cta) {
+:where(button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .temoignages__cta, .temoignages__quiz, .quiz__option, .quiz__cta) {
   position: relative;
 }
 
-:where(button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .annonces__cta, .annonces__quiz, .quiz__option, .quiz__cta)::before {
+:where(button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .temoignages__cta, .temoignages__quiz, .quiz__option, .quiz__cta)::before {
   content: '';
   position: absolute;
   /* --hit-t/r/b/l : posés par core/hit-areas.js, réduits entre deux boutons voisins */

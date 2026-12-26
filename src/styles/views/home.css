@@ -9,7 +9,8 @@
    La navbar est hors du container : header.js lui pose data-page="<namespace>". */
 .site-header[data-page='home'],
 [data-barba-namespace='home'] .projets-fav,
-[data-barba-namespace='home'] .expertises {
+[data-barba-namespace='home'] .expertises,
+[data-barba-namespace='home'] .faq {
   padding-inline: var(--space);
 }
 
@@ -19,6 +20,11 @@
 [data-barba-namespace='home'] .expertises__head,
 [data-barba-namespace='home'] .expertises__list {
   column-gap: var(--space);
+}
+
+/* Les témoignages, placés entre les projets, vont d'un bord à l'autre de l'écran. */
+[data-barba-namespace='home'] .projets-fav > .temoignages {
+  margin-inline: calc(var(--space) * -1);
 }
 
 /* Cartes empilées (encadrées sur écran tactile) : même écart qu'avec les bords. */

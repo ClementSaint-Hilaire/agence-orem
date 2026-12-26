@@ -1,0 +1,18 @@
+<!--
+  Une question dépliable de la section « faq » (styles : faq/faq.css).
+  Props : question, answer (un ou plusieurs <p>, sans guillemet droit), open (« true » :
+  dépliée à l'arrivée).
+-->
+<div class="faq-item">
+  <h3 class="faq-item__heading">
+    <button class="faq-item__question" type="button" aria-expanded="{{ open ?? false }}">
+      <span class="faq-item__label">{{ question }}</span>
+      <span class="faq-item__icon" aria-hidden="true"></span>
+    </button>
+  </h3>
+  <div class="faq-item__answer">
+    <div class="faq-item__clip">
+      <div class="faq-item__content">{{ answer }}</div>
+    </div>
+  </div>
+</div>

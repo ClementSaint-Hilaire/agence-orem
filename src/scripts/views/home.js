@@ -1,5 +1,5 @@
 import { gsap } from 'gsap'
-import { appear, ease, reducedMotion } from '../core/motion.js'
+import { appear, bubblePop, ease, reducedMotion } from '../core/motion.js'
 
 /**
  * Vue « home » : intro de l'accueil (Figma « hero partie 1 » → « hero partie 2 »).
@@ -35,8 +35,6 @@ const LOGO_TINT = 'brightness(0) invert(0.95)' // ≈ #f2f2f2
 const OWN_COLOR = 'brightness(1) invert(0)'
 
 // Rythme de l'intro (secondes)
-const BUBBLE = 0.6 // apparition d'une bulle du logo
-const BUBBLE_STAGGER = 0.18 // décalage entre deux bulles
 const BURST = 1.6 // le logo éclate
 const SPLIT = 0.45 // les bulles se divisent avant de partir
 const FLIGHT = 1.5 // vol d'un fragment
@@ -53,7 +51,7 @@ export default function home(container, { intro, firstLoad } = {}) {
   if (!stage) return
 
   const logo = stage.querySelector('.hero__logo')
-  const bubbles = [...logo.querySelectorAll('.hero__logo-bubble')]
+  const bubbles = [...logo.querySelectorAll('.logo-symbol__bubble')]
   const title = stage.querySelector('.hero__title')
   const titleLines = [...title.children] // « Ayez une image à la hauteur, » puis « de ce que vous faites. »
   const captions = [...stage.querySelectorAll('.hero__caption')]
@@ -80,7 +78,7 @@ export default function home(container, { intro, firstLoad } = {}) {
   }
 
   // ─── État de départ (« hero partie 1 ») : le logo seul, bulles cachées ─────
-  gsap.set(bubbles, { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' }) // chaque bulle grandit depuis son centre
+  gsap.set(bubbles, { ...bubblePop.from })
   gsap.set(titleLines, { autoAlpha: 0 })
   gsap.set(captions, { autoAlpha: 0 })
   for (const v of visuals) {
@@ -100,7 +98,7 @@ function heroIntro({ logo, bubbles, visuals, titleLines, captions, onSettled }) 
 
   // 1. Les bulles apparaissent l'une après l'autre (ordre du SVG), sans rebond, puis
   //    une courte tension avant l'éclatement.
-  tl.to(bubbles, { autoAlpha: 1, scale: 1, duration: BUBBLE, ease: ease.out, stagger: BUBBLE_STAGGER }, 0).to(
+  tl.to(bubbles, { ...bubblePop.to }, 0).to(
     logo,
     { scale: 0.9, duration: 0.4, ease: 'power2.in' },
     BURST - 0.4,

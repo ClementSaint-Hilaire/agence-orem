@@ -6,7 +6,7 @@ import { SplitText } from 'gsap/SplitText'
 
 import { isMounted, mountPage, unmountPage } from './core/page.js'
 import { reducedMotion } from './core/motion.js'
-import { initHeaderScroll, pauseHeaderScroll, updateNav } from '@/components/header/header.js'
+import { initHeaderScroll, initLogoHover, pauseHeaderScroll, updateNav } from '@/components/header/header.js'
 import { initCursor, lockCursor } from '@/components/cursor/cursor.js'
 import { initHitAreas, updateHitAreas } from './core/hit-areas.js'
 import { firstLoadTransition } from './transitions/first-load.js'
@@ -23,6 +23,9 @@ history.scrollRestoration = 'manual'
 
 // Le header se masque en descendant, revient en remontant.
 initHeaderScroll()
+
+// Au survol, le logo de la navbar devient le symbole.
+initLogoHover()
 
 // Le curseur du site, à la souris : flèche, ou étiquette au-dessus d'un [data-cursor].
 initCursor()

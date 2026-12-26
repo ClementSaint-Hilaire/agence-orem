@@ -1,19 +1,20 @@
 <!--
   Section « projets favoris » (Figma « projets-fav ») : titre, choix de l'affichage
-  (grille ou liste), filtres par secteur, puis les cartes de projet (composant project-card).
+  (grille ou liste), filtres par secteur, puis les cartes de projet (composant projets-liste).
   Comportement : projets-fav.js (filtres et affichage animés avec GSAP Flip, apparition au scroll).
 
-  Chaque projet est un <li data-category="…"> : une ou plusieurs catégories séparées par
-  des espaces, parmi les value des filtres. Le filtre « tous » affiche tout.
+  Les projets sont écrits dans projets-liste.html. Chacun est un <li data-category="…">, et
+  le filtre « tous » affiche tout.
   En liste, la vignette est suivie des images de la galerie du cas d'étude (rien à renseigner),
   et le défilement au survol est coupé.
-  Chaque carte ouvre son cas client (src/pages/travaux/<slug>.html), en modale.
 
   Props :
   - heading   balise du titre : h2 par défaut (accueil), h1 quand la section fait la page (Réalisations)
   - archives  « true » : ajoute le filtre « Archives » et les projets archivés (page Réalisations
               seulement). Un projet archivé est un <li data-category="archives"> (ou « marques archives »
               pour qu'il réponde aussi à son secteur), placé dans le bloc @if archives … @endif de la liste.
+  - temoignages « true » (accueil) : le carrousel de témoignages coupe les projets en deux blocs
+              de 9 cartes (Figma « layout »). Les filtres et l'affichage agissent sur les deux.
 -->
 <section class="projets-fav" data-component="projets-fav" data-view="grid" aria-labelledby="projets-fav-title">
   <div class="projets-fav__head">
@@ -42,43 +43,17 @@
   </div>
 
   <ul class="projets-fav__list" role="list">
-    <li class="projets-fav__item" data-category="hotellerie">
-      <!-- @include project-card slug="eiffel-segur" href="/travaux/eiffel-segur.html" src="/images/projets/eiffel-segur/cover.webp"
-           title="Hôtel Eiffel Segur"
-           description="L'hôtel parisien Eiffel Segur souhaitait assumer sa différence de concon en alignant son identité visuelle et son site internet pour mieux attirer les voyageurs en quête d'authenticité et de charme parisien." -->
-    </li>
-    <li class="projets-fav__item" data-category="hotellerie">
-      <!-- @include project-card slug="casa-zanoni" href="/travaux/casa-zanoni.html" src="/images/projets/casa-zanoni/cover.webp"
-           title="Club Casa Zanoni"
-           description="Club Casa Zanoni venait avec une ambition mais un frein majeur : transformer un intérêt réel pour l’offre en une mécanique d’acquisition et de conversion qui performe vite, sans sacrifier son image de marque." -->
-    </li>
-    <li class="projets-fav__item" data-category="medias">
-      <!-- @include project-card slug="maison-cinema" href="/travaux/maison-cinema.html" src="/images/projets/maison-cinema/cover.webp"
-           title="Maison &amp; Cinéma"
-           description="L'hôtel parisien Eiffel Segur souhaitait assumer sa différence de concon en alignant son identité visuelle et son site internet pour mieux attirer les voyageurs en quête d'authenticité et de charme parisien." -->
-    </li>
-    <li class="projets-fav__item" data-category="medias">
-      <!-- @include project-card slug="bund" href="/travaux/bund.html" src="/images/projets/bund/cover.webp"
-           title="Bund Médias"
-           description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
-    </li>
-    <li class="projets-fav__item" data-category="conseil">
-      <!-- @include project-card slug="huchet-demorge" href="/travaux/huchet-demorge.html" src="/images/projets/huchet-demorge/cover.webp"
-           title="Huchet-Demorge"
-           description="Dans le cadre de son repositionnement stratégique, ce cabinet spécialisé dans l’accompagnement à l’acquisition et à la cession de fonds de commerce d’hôtels et de boulangeries, souhaitait redéfinir son identité verbale, visuelle ainsi que l’ensemble de son site internet." -->
-    </li>
-    <li class="projets-fav__item" data-category="marques">
-      <!-- @include project-card slug="la-parenthese" href="/travaux/la-parenthese.html" src="/images/projets/la-parenthese/cover.webp"
-           title="La Parenthèse"
-           description="Institut de bien-être et d’expertise capillaire niché au cœur des Flandres, à l’expérience profondément humaine, son identité ne parvenait jusqu’alors ni à retranscrire cette singularité ni la richesse de ses prestations." -->
-    </li>
-    <li class="projets-fav__item" data-category="marques">
-      <!-- @include project-card slug="verdon" href="/travaux/verdon.html" src="/images/projets/verdon/cover.webp"
-           title="Verdon"
-           description="Dans un contexte de forte croissance du marché européen des data centers, le groupe industriel belge disposait d’un site internet qui ne reflétait plus ni l’étendue de son expertise, ni l’envergure de ses ambitions." -->
-    </li>
+    <!-- @include projets-liste repeter="{{ temoignages }}" -->
     <!-- @if archives -->
     <!-- Projets archivés (page Réalisations seulement) : <li class="projets-fav__item" data-category="archives">…</li> -->
     <!-- @endif -->
   </ul>
+  <!-- @if temoignages -->
+
+  <!-- @include temoignages -->
+
+  <ul class="projets-fav__list" role="list">
+    <!-- @include projets-liste copie="-suite" repeter="true" -->
+  </ul>
+  <!-- @endif -->
 </section>

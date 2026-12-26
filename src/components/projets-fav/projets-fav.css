@@ -12,10 +12,11 @@
   --muted: var(--light-muted); /* Figma : typography/secondary */
   --placeholder: #121212; /* fond d'une image pas encore chargée */
   --thumb-w: 220px; /* images de la vue liste (Figma : 220 × 135,19) */
+  --gap: 64px; /* entre l'en-tête et les projets */
 
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: var(--gap);
   padding: 128px 32px;
   background: var(--dark);
   color: var(--ink);
@@ -224,6 +225,13 @@
   object-fit: cover;
 }
 
+/* Accueil : les témoignages coupent les projets en deux, avec une rangée d'écart (32 px)
+   au-dessus et la marge de la page (--space, 20 px) en dessous. Leur pleine largeur :
+   styles/views/home.css. */
+.projets-fav > .temoignages {
+  margin-block: calc(32px - var(--gap)) calc(var(--space) - var(--gap));
+}
+
 /* ─── Responsive (pas de tablette ni de mobile dans la maquette) ───────── */
 
 @media (max-width: 1024px) {
@@ -236,7 +244,8 @@
   .projets-fav {
     --thumb-w: 140px;
 
-    gap: 48px;
+    --gap: 48px;
+
     padding: 96px var(--gutter);
   }
 

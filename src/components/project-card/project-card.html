@@ -11,11 +11,12 @@
   - src          visuel (/images/projets/<slug>/cover.webp)
   - title        nom du projet
   - description  résumé du projet
+  - copie        suffixe des identifiants, si la carte est répétée dans la page
 -->
-<a class="project-card" href="{{ href }}" aria-labelledby="project-card-{{ slug }}" aria-describedby="project-card-{{ slug }}-text">
+<a class="project-card" href="{{ href }}" aria-labelledby="project-card-{{ slug }}{{ copie }}" aria-describedby="project-card-{{ slug }}{{ copie }}-text">
   <!-- @include media shared="{{ slug }}" src="{{ src }}" alt="" loading="lazy" class="project-card__media" -->
   <div class="project-card__meta">
-    <h3 class="project-card__title" id="project-card-{{ slug }}">{{ title }}</h3>
-    <p class="project-card__description" id="project-card-{{ slug }}-text">{{ description }}</p>
+    <h3 class="project-card__title" id="project-card-{{ slug }}{{ copie }}">{{ title }}</h3>
+    <p class="project-card__description" id="project-card-{{ slug }}{{ copie }}-text">{{ description }}</p>
   </div>
 </a>

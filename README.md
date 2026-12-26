@@ -40,7 +40,10 @@ agence-orem/
 │   │   ├── media-embed/           page HTML intégrée (iframe) : maquette interactive, scène 3D…
 │   │   ├── project-card/          carte de projet : visuel, nom, résumé (utilise media)
 │   │   ├── projets-fav/           section « projets favoris » : filtres, grille / liste (avec son JS)
+│   │   ├── projets-liste/         les cartes de cette section, une par projet (utilise project-card)
 │   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
+│   │   ├── faq/                   section « questions fréquentes » : onglets et questions dépliables (avec son JS)
+│   │   ├── faq-item/              une question dépliable (utilisé par faq)
 │   │   ├── hero-visual/           visuel de l'accueil + son fragment du logo
 │   │   ├── next-project/          lien « Projet suivant » (utilise media)
 │   │   └── case-*/                blocs d'un cas client : case-head, case-section, case-gallery, case-quote, case-next

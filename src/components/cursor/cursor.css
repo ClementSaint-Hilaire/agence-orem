@@ -38,6 +38,15 @@ html {
   will-change: transform;
 }
 
+/* Couleur propre du trait sous un lien souligné, à poser sur ce lien. Il s'affiche alors tel
+   quel, sans se fondre dans la page (en difference, l'orange virerait au bleu sur fond clair).
+   Sans elle : la couleur et le mode de fusion du lien. */
+@property --cursor-line {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+
 /* Ombre portée au-dessus d'un élément cliquable : --shadow de 0 à 1, posée par cursor.js. */
 .cursor__layer:not(.cursor__layer--blend) {
   filter: drop-shadow(0 2px 4px rgb(0 0 0 / calc(var(--shadow, 0) * 0.3)));
@@ -87,4 +96,26 @@ html {
   white-space: nowrap;
   translate: -50% -50%;
   opacity: 0;
+}
+
+/* data-cursor-icon (ex. « son » sur la vidéo du footer) : la même étiquette, une icône de
+   16 px avant le texte. En masque, elle prend la couleur du texte (ses fichiers sont noirs). */
+.cursor__label[data-icon] {
+  gap: 4px;
+}
+
+.cursor__label[data-icon]::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: center / 16px 16px no-repeat;
+}
+
+.cursor__label[data-icon='sound-off']::before {
+  mask-image: url('/images/icons/sound-off.svg');
+}
+
+.cursor__label[data-icon='sound-on']::before {
+  mask-image: url('/images/icons/sound-on.svg');
 }
