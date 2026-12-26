@@ -25,9 +25,10 @@
   margin: 14vh calc(var(--gutter) * -1) 0;
 }
 
-/* Accueil et Réalisations : container sans marge, et marges latérales de --space. */
+/* Accueil, Réalisations et Branding : container sans marge, et marges latérales de --space. */
 [data-barba-namespace='home'] > .footer,
-[data-barba-namespace='realisations'] > .footer {
+[data-barba-namespace='realisations'] > .footer,
+[data-barba-namespace='branding'] > .footer {
   --footer-x: var(--space);
 
   margin: 0;

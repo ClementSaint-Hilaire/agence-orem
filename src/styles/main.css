@@ -8,6 +8,7 @@
 @import './base/reset.css';
 @import './base/typography.css';
 @import './base/links.css';
+@import './base/cta.css';
 @import './base/layout.css';
 
 @import '../components/header/header.css';
@@ -19,6 +20,8 @@
 @import '../components/expertises/expertises.css';
 @import '../components/temoignages/temoignages.css';
 @import '../components/faq/faq.css';
+@import '../components/livrables/livrables.css';
+@import '../components/prestations/prestations.css';
 @import '../components/footer/footer.css';
 @import '../components/quiz/quiz.css';
 @import '../components/modale/modale.css';
@@ -40,3 +43,4 @@
 @import './views/travaux.css';
 @import './views/contact.css';
 @import './views/about.css';
+@import './views/branding.css';

@@ -66,6 +66,7 @@
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  transition: translate 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* suit le visuel qui grandit au scroll */
 }
 
 .agence-item--left .agence-item__caption {
@@ -77,15 +78,6 @@
 }
 
 /* ─── Survol : le visuel grandit, comme sur la hero de l'accueil (hero-visual.css) ── */
-
-/* Même effet pour l'élément désigné par le scroll (scripts/views/about.js). */
-.agence-item.is-active {
-  z-index: 1;
-}
-
-.agence-item.is-active .agence-item__frame {
-  transform: scale(1.03);
-}
 
 .agence-item:focus-visible {
   z-index: 1;
@@ -107,8 +99,27 @@
   }
 }
 
+/*
+  ─── Scroll : l'élément désigné grandit davantage (scripts/views/about.js) ──
+  Après le survol, pour qu'il ne rétrécisse pas quand la souris passe dessus.
+*/
+.agence-item.is-active {
+  --scroll-scale: 1.2;
+  z-index: 1;
+}
+
+.agence-item.is-active .agence-item__frame {
+  transform: scale(var(--scroll-scale));
+}
+
+/* La légende descend d'autant que le bas du visuel. */
+.agence-item.is-active .agence-item__caption {
+  translate: 0 calc(var(--h) * var(--u) * (var(--scroll-scale) - 1) / 2);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .agence-item__frame {
+  .agence-item__frame,
+  .agence-item__caption {
     transition: none;
   }
 }

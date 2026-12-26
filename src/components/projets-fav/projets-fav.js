@@ -13,7 +13,8 @@ import cardPreview, { caseImages } from '@/components/project-card/project-card.
  * - Grille → liste : textes et visuels glissent à leur place de liste (Flip), le visuel
  *   devient la vignette ; puis les autres images du projet sortent de derrière elle et
  *   défilent vers la droite. Liste → grille : le chemin inverse.
- * - Au scroll : le titre monte mot à mot, puis les cartes apparaissent, rangée par rangée.
+ * - Au scroll : le titre monte mot à mot, puis les cartes apparaissent, rangée par rangée. Les
+ *   visuels ne passent du flou au net que si la section arrive en liste, pas en grille.
  *
  * Montée par scripts/core/page.js dans le gsap.context() de la page ; la fonction
  * renvoyée retire l'écouteur et annule les animations lancées par les clics.
@@ -30,7 +31,8 @@ export default function projetsFav(section) {
   const heights = () => lists.map((list) => list.offsetHeight)
   const cards = items.map((item) => {
     const media = item.querySelector('.project-card__media')
-    return { item, media, img: media.querySelector('img'), meta: item.querySelector('.project-card__meta'), shots: addGallery(item, media) }
+    const shots = addGallery(item, media) // pose aussi le bandeau autour de la vignette
+    return { item, media, img: media.querySelector('img'), meta: item.querySelector('.project-card__meta'), strip: media.parentElement, shots }
   })
 
   // Survol, en grille seulement : les images du cas défilent dans le visuel (project-card.js).
@@ -41,6 +43,7 @@ export default function projetsFav(section) {
   const reveal = reducedMotion ? null : scrollReveal(section, cards, ctx)
   let running = null // filtrage ou changement d'affichage en cours
   let view = section.dataset.view // affichage demandé (data-view change en cours d'animation)
+  press(views, view) // la page peut arriver en liste (prop « vue »)
 
   // Chaque changement part d'une mise en page stable : on termine l'animation en cours
   // (et celle qu'elle enchaîne : liste → grille se fait en deux temps) et on affiche
@@ -91,7 +94,7 @@ export default function projetsFav(section) {
     section.dataset.view = 'list'
     const to = heights()
     // Chaque ligne repart du début ; seules les images à l'écran sont animées.
-    for (const { shots } of shown) if (shots.length) shots[0].parentElement.scrollLeft = 0
+    for (const { strip } of shown) strip.scrollLeft = 0
     const visible = shown.map(({ shots }) => shots.filter(onScreen))
     for (const shots of visible) gsap.set(shots, { x: behindThumb, autoAlpha: 0 })
 
@@ -99,7 +102,6 @@ export default function projetsFav(section) {
       .timeline({ onComplete: refresh })
       .add(resize(lists, from, to), 0)
       .add(Flip.from(state, { duration: 1.1, ease: ease.morph, absolute: true }), 0)
-      .fromTo(section, { '--line': 0 }, { '--line': 1, duration: 1.2, ease: ease.out, clearProps: '--line' }, 0.45)
 
     // La vignette s'est posée : ses images sortent de derrière elle, ligne après ligne.
     visible.forEach((shots, row) => {
@@ -109,19 +111,18 @@ export default function projetsFav(section) {
     return tl
   }
 
-  // Liste → grille : les images rentrent derrière la vignette et le trait repart vers
-  // la droite ; puis textes et visuels regagnent la grille (Flip).
+  // Liste → grille : chaque ligne revient à son début et les images rentrent derrière la
+  // vignette ; puis textes et visuels regagnent la grille (Flip).
   function toGrid(shown) {
-    const state = Flip.getState(shown.flatMap((card) => [card.media, card.meta])) // ne bougent pas avant le Flip
     const shots = shown.flatMap((card) => card.shots)
 
     const tl = gsap.timeline({
       onComplete: () =>
         ctx.add(() => {
+          const state = Flip.getState(shown.flatMap((card) => [card.media, card.meta])) // vignettes revenues à leur place
           const from = heights()
           section.dataset.view = 'grid'
           const to = heights()
-          gsap.set(section, { clearProps: '--line,--line-origin' })
           gsap.set(shots, { clearProps: 'all' })
           running = gsap
             .timeline({ onComplete: refresh })
@@ -130,9 +131,10 @@ export default function projetsFav(section) {
         }),
     })
 
-    tl.set(section, { '--line-origin': 'right' }, 0).fromTo(section, { '--line': 1 }, { '--line': 0, duration: 0.6, ease: 'power3.in' }, 0)
-    shown.forEach(({ shots }, row) => {
-      tl.to(shots.filter(onScreen), { x: behindThumb, duration: 0.6, ease: 'power3.in', stagger: { each: 0.04, from: 'end' } }, row * 0.03)
+    shown.forEach(({ strip, shots }, row) => {
+      const passing = shots.slice(0, shots.findLastIndex(onScreen) + 1) // à l'écran, ou qui y repasseront
+      tl.to(strip, { scrollLeft: 0, duration: 0.6, ease: 'power3.in' }, 0)
+      tl.to(passing, { x: behindThumb, duration: 0.6, ease: 'power3.in', stagger: { each: 0.04, from: 'end' } }, row * 0.03)
     })
     return tl.set(shots, { autoAlpha: 0 })
   }
@@ -174,13 +176,14 @@ function resize(lists, from, to) {
 
 // Décalage qui range une image de la liste hors de sa rangée, côté vignette.
 function behindThumb(index, shot) {
-  return -(shot.offsetLeft - shot.parentElement.scrollLeft + shot.offsetWidth + SHOT_GAP)
+  return -(shot.offsetLeft + shot.offsetWidth + SHOT_GAP)
 }
 
 // Image visible dans sa rangée, compte tenu du défilement horizontal.
 function onScreen(shot) {
-  const { scrollLeft, clientWidth } = shot.parentElement
-  return shot.offsetLeft + shot.offsetWidth > scrollLeft && shot.offsetLeft < scrollLeft + clientWidth
+  const box = shot.getBoundingClientRect()
+  const strip = shot.closest('.projets-fav__strip').getBoundingClientRect()
+  return box.right > strip.left && box.left < strip.right
 }
 
 /**
@@ -192,20 +195,30 @@ function onScreen(shot) {
 function addGallery(item, media) {
   item.querySelector('.projets-fav__more')?.remove() // page remontée (retour d'une modale)
 
+  // Bandeau qui fait défiler ensemble la vignette et les autres images, en liste.
+  if (!media.parentElement.matches('.projets-fav__strip')) {
+    const strip = Object.assign(document.createElement('div'), { className: 'projets-fav__strip' })
+    strip.tabIndex = -1 // zone défilante décorative : hors de la navigation au clavier
+    media.replaceWith(strip)
+    strip.append(media)
+  }
+
   const more = document.createElement('div')
   more.className = 'projets-fav__more'
   more.setAttribute('aria-hidden', 'true')
-  more.tabIndex = -1 // zone défilante décorative : hors de la navigation au clavier
   media.after(more)
 
   const cover = media.querySelector('img').getAttribute('src')
   const shots = []
-  caseImages(item.querySelector('.project-card').href).then((sources) => {
-    for (const src of sources.filter((url) => url !== cover)) {
+  caseImages(item.querySelector('.project-card').href).then((images) => {
+    for (const [src, ratio] of images.filter(([url]) => url !== cover)) {
       const shot = document.createElement('div')
       shot.className = 'projets-fav__shot'
       // loading avant src : chargées seulement quand la liste s'affiche
-      shot.append(Object.assign(document.createElement('img'), { alt: '', loading: 'lazy', decoding: 'async', src }))
+      const img = Object.assign(document.createElement('img'), { alt: '', loading: 'lazy', decoding: 'async', src })
+      // Ses propres proportions ; celles du cadre du cas réservent sa place avant son arrivée.
+      img.style.aspectRatio = `auto ${ratio}`
+      shot.append(img)
       more.append(shot)
       shots.push(shot)
     }
@@ -217,7 +230,7 @@ function addGallery(item, media) {
 
 function scrollReveal(section, cards, ctx) {
   const title = section.querySelector('.projets-fav__title')
-  const controls = section.querySelectorAll('.projets-fav__views, .projets-fav__filters')
+  const controls = section.querySelectorAll('.projets-fav__views, .projets-fav__filters, .projets-fav__all')
   const words = SplitText.create(title, { type: 'words', mask: 'words' }).words
 
   // En-tête : le titre monte mot à mot (comme celui du hero), puis les boutons.
@@ -228,19 +241,20 @@ function scrollReveal(section, cards, ctx) {
     .to(words, { yPercent: 0, duration: 1.2, ease: ease.out, stagger: 0.04 })
     .to(controls, { autoAlpha: 1, duration: 0.8, ease: 'power2.out', stagger: 0.12 }, 0.3)
 
-  // Cartes : le visuel passe de flou à net, puis le texte monte.
+  // Cartes : le texte monte. En liste à l'arrivée, le visuel passe d'abord de flou à net ;
+  // en grille, il est là d'emblée.
+  const blur = section.dataset.view === 'list'
   for (const { media, meta } of cards) {
-    gsap.set(media, appear.from)
+    if (blur) gsap.set(media, appear.from)
     gsap.set(meta, { autoAlpha: 0, y: 16 })
   }
 
   const pending = new Set(cards)
   const open = (batch) => {
     for (const card of batch) pending.delete(card)
-    gsap
-      .timeline()
-      .to(batch.map((c) => c.media), { ...appear.to, stagger: 0.08, clearProps: 'filter,opacity,visibility' }, 0)
-      .to(batch.map((c) => c.meta), { autoAlpha: 1, y: 0, duration: 1, ease: ease.out, stagger: 0.08, clearProps: 'all' }, appear.to.duration)
+    const tl = gsap.timeline()
+    if (blur) tl.to(batch.map((c) => c.media), { ...appear.to, stagger: 0.08, clearProps: 'filter,opacity,visibility' }, 0)
+    tl.to(batch.map((c) => c.meta), { autoAlpha: 1, y: 0, duration: 1, ease: ease.out, stagger: 0.08, clearProps: 'all' }, blur ? appear.to.duration : 0)
   }
 
   const byItem = new Map(cards.map((card) => [card.item, card]))

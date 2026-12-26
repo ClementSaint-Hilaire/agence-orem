@@ -8,6 +8,15 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Barres de défilement masquées sur tout le site (le défilement reste actif). */
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
 body {
   margin: 0;
   background: #000; /* pas de bande claire au scroll élastique (overscroll) */

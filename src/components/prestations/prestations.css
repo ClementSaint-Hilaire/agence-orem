@@ -1,0 +1,257 @@
+/*
+  Modale « Nos niveaux de prestation » (Figma « modale niveaux de prestation », 138:1567) :
+  les deux offres, puis leur comparatif sur deux colonnes, ligne à ligne.
+  Cadre, voile flou et bouton fermer : modale.css, views/travaux.css et case-head.css.
+*/
+.prestations {
+  /* Maquette : 94 px et 74 px depuis le bord de la modale, filet de 1 px compris (travaux.css). */
+  padding: 93px calc(min(74px, 7.4vw) - 1px) 64px;
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 16px; /* 1,2 arrondi au pixel, comme Figma : les cotes tombent juste */
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.prestations h2,
+.prestations h3,
+.prestations p {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* ─── Les deux offres ───────────────────────────────────────────────────── */
+
+.prestations__offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 12px;
+  margin-bottom: 40px; /* jusqu'au filet */
+}
+
+.prestations__offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 44px 0;
+}
+
+.prestations__offer--accent h2,
+.prestations__columns span:last-child {
+  color: var(--accent);
+}
+
+.prestations__visual {
+  width: 100%;
+  max-width: 300px;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* Le visuel noir se détache du fond par un filet. */
+.prestations__offer--accent .prestations__visual {
+  border: 1px solid #ffffff1a;
+}
+
+.prestations__pitch {
+  align-self: stretch;
+  min-height: 48px;
+  text-wrap: balance;
+}
+
+.prestations__level {
+  display: block;
+  white-space: pre; /* comme Figma : l’espace après « : » compte dans le centrage */
+  color: var(--light-muted);
+}
+
+/* Bouton de la maquette : 8 px autour du texte, plus haut que ceux de la page. */
+.prestations .branding-btn {
+  justify-content: center;
+  min-width: 156px; /* largeur de la maquette */
+  height: auto;
+  padding: 7px;
+}
+
+/* Les deux boutons des offres restent alignés, quelle que soit la longueur du texte. */
+.prestations__offer .branding-btn {
+  margin-top: auto;
+}
+
+/* Au bas de la modale, centré. */
+.prestations__end {
+  width: max-content;
+  margin-inline: auto;
+}
+
+/* ─── Comparatif ────────────────────────────────────────────────────────── */
+
+/*
+  Noms des colonnes : absents de la maquette, ils n'apparaissent qu'une fois collés en haut
+  de l'écran (prestations.js). Leur hauteur est l'écart de la maquette entre filet et titre.
+*/
+.prestations__columns {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  align-items: end;
+  height: 40px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid transparent;
+  background: var(--dark);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prestations__columns.is-stuck {
+  border-bottom-color: #ffffff1a;
+  opacity: 1;
+}
+
+.prestations__rule {
+  border: 0;
+  border-top: 1px solid #ffffff1a;
+  margin: 0;
+}
+
+/* Comme dans la maquette, le filet ne prend pas de hauteur. */
+.prestations__offers + .prestations__rule {
+  margin-top: -1px;
+}
+
+/* Titre d'une partie. */
+.prestations .prestations__title {
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  line-height: 1.1;
+}
+
+/* Titre d'un groupe de caractéristiques. */
+.prestations .prestations__subtitle {
+  margin-top: 40px;
+  margin-bottom: 8px;
+  color: var(--light-muted);
+}
+
+.prestations__table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.prestations__table th {
+  padding: 0;
+}
+
+/* Lignes de la maquette : 32 px de contenu, 32 px entre elles. */
+.prestations__table {
+  --row-space: 16px;
+}
+
+.prestations__cell {
+  height: calc(32px + 2 * var(--row-space));
+  padding: var(--row-space) 6px;
+  vertical-align: middle;
+}
+
+.prestations__name,
+.prestations__value {
+  display: block;
+}
+
+.prestations__value {
+  color: var(--light-muted);
+}
+
+/* « Inclus » : le nom suffit. */
+.prestations__cell[data-value='Inclus'] .prestations__value,
+.prestations__cell[data-value='non'] :is(.prestations__name, .prestations__value) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Non inclus : un tiret, et « nom, non inclus » pour les lecteurs d'écran. */
+.prestations__cell[data-value='non']::after {
+  content: '—';
+  color: var(--light-muted);
+}
+
+/* Les livrables gardent le rythme de la maquette, les caractéristiques sont plus serrées. */
+.prestations__table--dense {
+  --row-space: 8px;
+}
+
+.prestations__table--dense .prestations__cell {
+  height: calc(16px + 2 * var(--row-space));
+}
+
+/* Les marges des lignes de bord ne s'ajoutent pas aux écarts entre les blocs. */
+.prestations__deliverables {
+  margin: 24px 0 48px;
+}
+
+.prestations__features {
+  margin-bottom: 56px;
+}
+
+.prestations__features + .prestations__rule,
+.prestations__deliverables + .prestations__rule {
+  margin-bottom: 40px;
+}
+
+.prestations__extensions-lead {
+  color: var(--light-muted);
+}
+
+.prestations .prestations__extensions-lead {
+  margin-top: 16px;
+}
+
+.prestations__extensions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 40px 0 64px;
+  padding: 0;
+  list-style: none;
+}
+
+/* ─── Écran étroit (pas de tablette ni de mobile dans la maquette) ──────── */
+
+@media (max-width: 720px) {
+  .prestations {
+    padding: 80px 16px 40px;
+  }
+
+  .prestations__offers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-bottom: 24px;
+  }
+
+  .prestations__offer {
+    padding: 24px 0;
+  }
+
+  /*
+    Les noms des colonnes se logent sous le bouton fermer, resté à l'écran. La marge négative
+    évite que cette hauteur creuse l'écart sous le filet tant qu'ils ne sont pas collés.
+  */
+  .prestations__columns {
+    height: 92px;
+    margin-top: -52px;
+  }
+
+  /* Les textes passent à la ligne : les noms d'une même ligne restent à la même hauteur. */
+  .prestations__cell {
+    vertical-align: top;
+  }
+}

@@ -11,7 +11,7 @@
   --ink: var(--light); /* Figma : typography/primary */
   --muted: var(--light-muted); /* Figma : typography/secondary */
   --placeholder: #121212; /* fond d'une image pas encore chargée */
-  --thumb-w: 220px; /* images de la vue liste (Figma : 220 × 135,19) */
+  --thumb-w: 230px; /* largeur des images de la vue liste ; leur hauteur suit leurs proportions */
   --gap: 64px; /* entre l'en-tête et les projets */
 
   display: flex;
@@ -122,6 +122,28 @@
   }
 }
 
+/* Lien à la place des filtres (prop lien) */
+.projets-fav__all {
+  justify-self: start;
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Seul le trait est orange : celui du curseur du site (--cursor-line), et celui du clavier. */
+.projets-fav__all {
+  --cursor-line: var(--accent);
+}
+
+.projets-fav__all::after {
+  background: var(--accent);
+}
+
+.projets-fav__all + .projets-fav__filters {
+  display: none;
+}
+
 /* ─── Projets ───────────────────────────────────────────────────────────── */
 
 /* Les images passent au-dessus des textes quand ils se croisent (changement d'affichage). */
@@ -145,30 +167,12 @@
 /*
   Affichage en liste (Figma « projets-fav — liste ») : nom et résumé dans la 1re colonne,
   puis la vignette du projet suivie des images de son cas, à faire défiler horizontalement.
-  Un trait sépare les lignes : --line (0 → 1) le dessine, projets-fav.js l'anime.
+  44 px entre deux cas, sans trait.
 */
-.projets-fav[data-view='list'] .projets-fav__item {
-  position: relative;
-}
-
-.projets-fav[data-view='list'] .projets-fav__list::before,
-.projets-fav[data-view='list'] .projets-fav__item::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: color-mix(in srgb, currentColor 12%, transparent);
-  transform: scaleX(var(--line, 1));
-  transform-origin: var(--line-origin, left);
-}
-
-.projets-fav[data-view='list'] .projets-fav__list::before {
-  top: 0;
-}
-
-.projets-fav[data-view='list'] .projets-fav__item::after {
-  bottom: 0;
+.projets-fav[data-view='list'] .projets-fav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
 }
 
 .projets-fav[data-view='list'] .project-card {
@@ -176,17 +180,48 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 12px;
   align-items: start;
-  padding: 16px 0;
 }
 
 .projets-fav[data-view='list'] .project-card__meta {
   grid-area: 1 / 1;
 }
 
+/*
+  Vignette et autres images du projet défilent ensemble, dans un bandeau posé par
+  projets-fav.js. En grille, il ne compte pas pour la mise en page.
+*/
+.projets-fav__strip {
+  display: contents;
+}
+
+.projets-fav[data-view='list'] .projets-fav__strip {
+  grid-area: 1 / 2 / 2 / 4;
+  display: grid;
+  grid-template-columns: var(--thumb-w) max-content; /* la place de la vignette reste réservée pendant son trajet (Flip) */
+  align-items: start;
+  column-gap: 12px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain; /* en bout de course, pas de « page précédente » au trackpad */
+}
+
 .projets-fav[data-view='list'] .project-card__media {
-  grid-area: 1 / 2; /* au-dessus des autres images, qui sortent de derrière elle */
+  grid-area: 1 / 1; /* au-dessus des autres images, qui sortent de derrière elle */
   width: var(--thumb-w);
-  aspect-ratio: 220 / 135.1855;
+  aspect-ratio: auto; /* la hauteur est celle de l'image */
+}
+
+/* En liste, l'image garde ses proportions au lieu de remplir un cadre (media.css). */
+.projets-fav[data-view='list'] .project-card__media > img,
+.projets-fav__shot > img {
+  position: static;
+  width: 100%;
+  height: auto;
+}
+
+.projets-fav[data-view='list'] .project-card__media > img {
+  aspect-ratio: auto 1620 / 1095; /* place réservée tant qu'elle n'est pas chargée */
 }
 
 /* Autres images du projet (ajoutées par projets-fav.js), seulement en liste */
@@ -195,34 +230,18 @@
 }
 
 .projets-fav[data-view='list'] .projets-fav__more {
-  grid-area: 1 / 2 / 2 / 4;
+  grid-area: 1 / 2;
   position: relative; /* repère des images, pour les ranger derrière la vignette */
   display: flex;
+  align-items: flex-start; /* les images n'ont pas toutes la même hauteur */
   gap: 12px;
-  margin-left: calc(var(--thumb-w) + 12px); /* la vignette reste en place, les images défilent à côté */
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain; /* en bout de course, pas de « page précédente » au trackpad */
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, currentColor 20%, transparent) transparent;
+  overflow: clip; /* une image rangée côté vignette (animation) ne dépasse pas */
 }
 
 .projets-fav__shot {
-  position: relative;
   flex: none;
   width: var(--thumb-w);
-  aspect-ratio: 220 / 135.1855;
-  overflow: hidden;
   background: var(--placeholder);
-}
-
-.projets-fav__shot > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 /* Accueil : les témoignages coupent les projets en deux, avec une rangée d'écart (32 px)
@@ -260,7 +279,8 @@
     grid-column: 1 / -1;
   }
 
-  .projets-fav__filters {
+  .projets-fav__filters,
+  .projets-fav__all {
     grid-area: 2 / 1;
   }
 
@@ -278,8 +298,7 @@
     row-gap: 16px;
   }
 
-  .projets-fav[data-view='list'] .project-card__media,
-  .projets-fav[data-view='list'] .projets-fav__more {
+  .projets-fav[data-view='list'] .projets-fav__strip {
     grid-area: 2 / 1;
   }
 }

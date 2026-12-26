@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Nos niveaux de prestation — Orem" description="Niveau essentiel ou étendu : comparez les livrables et les caractéristiques de nos deux offres de branding." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Branding (section « livrables »). namespace « travaux » :
+      elle s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+      Comparatif : une ligne = un prestation-row (voir ses props). Styles : components/prestations.
+      Aucune animation d'apparition dans la modale : ni data-reveal, ni data-split.
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Nos niveaux de prestation">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/branding.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <h1 class="visually-hidden" id="modale-title">Nos niveaux de prestation</h1>
+
+        <div class="prestations" data-component="prestations">
+          <!-- Figma 138:1569 « Form » : textes et cotes repris tels quels de la maquette. -->
+          <div class="prestations__offers">
+            <section class="prestations__offer" aria-labelledby="offre-essentiel">
+              <h2 id="offre-essentiel">essentiel</h2>
+              <img class="prestations__visual" src="/images/branding/prestations/essentiel.webp" alt="" width="900" height="900" decoding="sync" />
+              <p class="prestations__pitch"><span class="prestations__level">Niveau prestation essentiel : </span> L’essentiel pour exister en temps que marque.</p>
+              <a class="branding-btn branding-btn--solid" href="/contact.html">Identifions vos besoins</a>
+            </section>
+
+            <section class="prestations__offer prestations__offer--accent" aria-labelledby="offre-etendue">
+              <h2 id="offre-etendue">étendue</h2>
+              <img class="prestations__visual" src="/images/branding/prestations/etendue.webp" alt="" width="900" height="900" decoding="sync" />
+              <p class="prestations__pitch"><span class="prestations__level">Niveau prestation étendue : </span> La suite complète d’outils pour que votre marque prospère.</p>
+              <a class="branding-btn branding-btn--solid" href="/contact.html">Identifions vos besoins</a>
+            </section>
+          </div>
+
+          <hr class="prestations__rule" />
+
+          <div class="prestations__comparison">
+            <div class="prestations__columns" aria-hidden="true">
+              <span>essentiel</span>
+              <span>étendue</span>
+            </div>
+
+            <h2 class="prestations__title">Livrables</h2>
+            <div class="prestations__deliverables">
+              <table class="prestations__table">
+                <caption class="visually-hidden">Livrables</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Documentation de marque" essentiel="PDF et PPTX" etendue="PDF et PPTX ou version en ligne" -->
+                  <!-- @include prestation-row nom="Planche de direction artistique" essentiel="Moodboard" etendue="Stylescape" -->
+                  <!-- @include prestation-row nom="Charte stratégique" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Charte éditoriale" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Charte graphique" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Logo et déclinaisons" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Mises en situation" essentiel="10 mockups" etendue="20 mockups" -->
+                  <!-- @include prestation-row nom="Kit de marque partenaires" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Kit de composants UI" etendue="23 composants" -->
+                  <!-- @include prestation-row nom="Carte de visite" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Bannière LinkedIn" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Direction motion" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Accompagnement post-projet" essentiel="2 mois" etendue="2 mois" -->
+                </tbody>
+              </table>
+            </div>
+
+            <hr class="prestations__rule" />
+
+            <h2 class="prestations__title">Caractéristiques techniques</h2>
+            <div class="prestations__features">
+              <h3 class="prestations__subtitle">Stratégie de marque</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Stratégie de marque</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Définition des cibles" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Positionnement" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Vision" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Mission" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Valeurs" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Proposition de valeur" essentiel="Inclus" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Identité verbale</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Identité verbale</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Histoire de marque" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Principes linguistiques" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Slogans" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Ton de voix et style rédactionnel" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles rédactionnelles" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Univers lexical" essentiel="Inclus" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Système de logos</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Système de logos</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Logo primaire" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Logo secondaire" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Logo tertiaire et favicon" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Déclinaisons monochromes" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Déclinaisons chromatiques" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Zones de protection" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles d’utilisation" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Applications chromatiques" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Applications du favicon" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles de mise à l’échelle" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles de co-branding" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Système chromatique</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Système chromatique</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Palette principale" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Déclinaisons chromatiques" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Associations chromatiques" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles d’utilisation" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Architecture des design tokens" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Proportions chromatiques" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Système typographique</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Système typographique</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Sélection typographique" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Définition des graisses" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Traitement des chiffres" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Traitement des symboles" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles de ponctuation" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Échelle typographique Web" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Échelle typographique Print" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Échelle typographique Présentation" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Échelle typographique Document" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Système de composition</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Système de composition</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Grilles de composition Web" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Grilles de composition Print" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Grilles de composition Présentation" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Iconographie</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Iconographie</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Bibliothèque d’icônes" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles stylistiques" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Variantes iconographiques" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Règles de construction des terminaisons" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Illustration et photographie</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Illustration et photographie</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Direction illustrative" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Exemples d’illustrations" etendue="3" -->
+                  <!-- @include prestation-row nom="Direction photographique" etendue="En option" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Éléments stylistiques</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Éléments stylistiques</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Système d’ombres" essentiel="Inclus" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Système de contours" essentiel="Inclus" etendue="Inclus" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Accessibilité</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Accessibilité</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Directives d’accessibilité WCAG AA" etendue="En option" -->
+                  <!-- @include prestation-row nom="Directives d’accessibilité WCAG AAA" etendue="En option" -->
+                </tbody>
+              </table>
+
+              <h3 class="prestations__subtitle">Kit de marque partenaires</h3>
+              <table class="prestations__table prestations__table--dense">
+                <caption class="visually-hidden">Kit de marque partenaires</caption>
+                <!-- @include prestation-colonnes -->
+                <tbody>
+                  <!-- @include prestation-row nom="Bibliothèque de logos multiformats" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Templates de co-branding" etendue="Inclus" -->
+                  <!-- @include prestation-row nom="Guide d’utilisation partenaire" etendue="Inclus" -->
+                </tbody>
+              </table>
+            </div>
+
+            <hr class="prestations__rule" />
+
+            <h2 class="prestations__title">Extensions disponibles</h2>
+            <p class="prestations__extensions-lead">Accessibles en complément des deux offres.</p>
+            <ul class="prestations__extensions" role="list">
+              <li>Signature e-mail</li>
+              <li>Templates d’e-mails</li>
+              <li>Templates de documents administratifs</li>
+              <li>Templates de factures</li>
+              <li>Templates de correspondance</li>
+              <li>Kit réseaux sociaux</li>
+            </ul>
+          </div>
+
+          <a class="branding-btn branding-btn--solid prestations__end" href="/contact.html">Identifions vos besoins</a>
+        </div>
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

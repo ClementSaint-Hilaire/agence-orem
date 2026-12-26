@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Branding — Orem" description="De votre positionnement à vos supports de communication, nous créons une identité qui traduit votre métier et ne ressemble qu’à vous." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <main data-barba="container" data-barba-namespace="branding" data-title="Branding">
+      <!--
+        Figma « /branding » : les visuels flottent autour du titre, à plusieurs profondeurs.
+        --x, --y, --w, --h : px de la maquette (1502 × 1319) ; --blur : flou de profondeur ;
+        data-speed : parallaxe au scroll (négatif = premier plan, monte plus vite que la page ;
+        positif = arrière-plan, traîne). --mx, --my, --mw : place sur écran étroit (en %) ;
+        les visuels marqués is-wide n'y sont pas affichés. Styles : styles/views/branding.css.
+      -->
+      <section class="branding-hero" aria-labelledby="branding-title">
+        <div class="branding-hero__stage">
+          <div class="branding-hero__visual" style="--x: 377.7; --y: 2.93; --w: 249; --h: 311; --blur: 4; --mx: 26; --my: 1; --mw: 34" data-speed="0.12"><img src="/images/branding/hero-1.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual" style="--x: 315.39; --y: 696.71; --w: 187; --h: 233; --blur: 1; --mx: 5; --my: 76; --mw: 28" data-speed="-0.18"><img src="/images/branding/hero-2.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual is-wide" style="--x: 947.39; --y: 552.57; --w: 187; --h: 233; --blur: 4" data-speed="0.08"><img src="/images/branding/hero-3.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual" style="--x: 129.2; --y: 195.86; --w: 124; --h: 155; --blur: 10; --mx: 4; --my: 17; --mw: 18" data-speed="0.2"><img src="/images/branding/hero-4.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual is-wide" style="--x: 1248.79; --y: 295.62; --w: 124; --h: 155; --blur: 8" data-speed="0.18"><img src="/images/branding/hero-5.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual branding-hero__visual--veil" style="--x: 1061.8; --y: 850.87; --w: 187; --h: 233; --blur: 1; --mx: 68; --my: 77; --mw: 27" data-speed="-0.22"><img src="/images/branding/hero-6.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual" style="--x: 191.09; --y: 1004.89; --w: 249; --h: 311; --blur: 0; --mx: 36; --my: 74; --mw: 29" data-speed="-0.3"><img src="/images/branding/hero-7.webp" alt="" decoding="async" /></div>
+          <div class="branding-hero__visual is-wide" style="--x: 813.39; --y: 1082.21; --w: 124; --h: 155; --blur: 4" data-speed="0.06"><img src="/images/branding/hero-8.webp" alt="" decoding="async" style="object-position: 43% 50%" /></div>
+          <div class="branding-hero__visual" style="--x: 721; --y: 242.56; --w: 311; --h: 389; --blur: 0; --mx: 57; --my: 6; --mw: 38" data-speed="-0.18"><img src="/images/branding/hero-9.webp" alt="" decoding="async" fetchpriority="high" /></div>
+          <div class="branding-hero__visual is-wide" style="--x: 688.59; --y: 927.94; --w: 187; --h: 233; --blur: 2" data-speed="-0.1"><img src="/images/branding/hero-10.webp" alt="" decoding="async" /></div>
+
+          <div class="branding-hero__intro">
+            <p class="branding-hero__eyebrow" data-reveal>Service I - Branding</p>
+            <div class="branding-hero__row">
+              <div class="branding-hero__text">
+                <h1 class="branding-hero__title" id="branding-title" data-split>Donnez à votre entreprise <br />une identité à son niveau.</h1>
+                <p class="branding-hero__lead" data-reveal>De votre positionnement à vos supports de communication, <br />nous créons une identité qui traduit votre métier et ne ressemble qu’à vous.</p>
+              </div>
+              <div class="branding-hero__actions" data-reveal>
+                <a class="branding-btn branding-btn--solid" href="/contact.html">Parlons de votre identité</a>
+                <a class="branding-btn" href="/diagnostic.html">Mon identité est-elle à niveau ?</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Figma « Programs » : la phrase de gauche reste à l'écran pendant que les constats s'allument un à un (scripts/views/branding.js) -->
+      <section class="branding-pains" aria-label="Ce que nous résolvons">
+        <div class="branding-pains__aside">
+          <p class="branding-pains__lead" data-sticky>Votre métier est singulier. <br />Votre image doit l’être aussi.</p>
+        </div>
+        <ul class="branding-pains__list" role="list">
+          <li class="branding-pains__item is-active">Une identité qui ne traduit plus votre niveau.</li>
+          <li class="branding-pains__item">Une image difficile à distinguer de celle de vos concurrents.</li>
+          <li class="branding-pains__item">Des supports qui manquent de cohérence.</li>
+          <li class="branding-pains__item">Une équipe qui ne dispose pas des bons outils pour communiquer.</li>
+          <li class="branding-pains__item">Une identité qui ne reflète plus vos ambitions.</li>
+          <li class="branding-pains__item">Une image qui peine à inspirer confiance dès le premier regard.</li>
+        </ul>
+      </section>
+
+      <!-- Cas d'étude : la section projets-fav, en liste, avec un lien à la place des filtres -->
+      <!-- @include projets-fav titre="Parce qu’il faut le voir pour le croire" lien="/realisations.html" vue="list" repeter="true" -->
+
+      <!-- Figma « livrables branding » : la liste des livrables, et le visuel de celui qui est déplié -->
+      <!-- @include livrables -->
+
+      <!-- Figma « Brand Creation » : le texte s'allume lettre après lettre au scroll (scripts/views/branding.js) -->
+      <section class="branding-manifesto" aria-label="Notre approche">
+        <div class="branding-manifesto__main">
+          <p class="branding-manifesto__text">Une identité ne se résume pas à son esthétique. À travers nos réalisations, découvrez comment des choix stratégiques et créatifs se traduisent en univers cohérents, reconnaissables et capables de faire évoluer la perception d’une entreprise.</p>
+        </div>
+        <div class="branding-manifesto__aside">
+          <dl class="branding-manifesto__list">
+            <dt>Objectifs visés</dt>
+            <dd>Différenciation sur le marché</dd>
+            <dd>Pertinence culturelle</dd>
+            <dd>Pouvoir de fixation des prix</dd>
+            <dd>Croissance du chiffre d’affaires</dd>
+          </dl>
+          <dl class="branding-manifesto__list">
+            <dt>A bénéficié à</dt>
+            <!-- Au survol (ou au clavier) : la pastille grossit et son nom s'affiche dessous -->
+            <dd class="branding-manifesto__clients">
+              <span class="branding-manifesto__client" tabindex="0">
+                <img src="/images/branding/clients/bund.webp" alt="BUND medias" width="40" height="40" loading="lazy" />
+                <span class="branding-manifesto__tip" aria-hidden="true">BUND medias</span>
+              </span>
+              <span class="branding-manifesto__client" tabindex="0">
+                <img src="/images/branding/clients/huchet-demorge.webp" alt="Huchet-Demorge" width="40" height="40" loading="lazy" />
+                <span class="branding-manifesto__tip" aria-hidden="true">Huchet-Demorge</span>
+              </span>
+              <span class="branding-manifesto__client" tabindex="0">
+                <img src="/images/branding/clients/maison-cinema.webp" alt="Maison &amp; Cinéma" width="40" height="40" loading="lazy" />
+                <span class="branding-manifesto__tip" aria-hidden="true">Maison &amp; Cinéma</span>
+              </span>
+              <span class="branding-manifesto__client" tabindex="0">
+                <img src="/images/branding/clients/le-crayon.webp" alt="Le Crayon" width="40" height="40" loading="lazy" />
+                <span class="branding-manifesto__tip" aria-hidden="true">Le Crayon</span>
+              </span>
+            </dd>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Figma « Processus » : six étapes dans un cadre ; le lien ouvre en modale le processus complet -->
+      <section class="branding-process" aria-labelledby="branding-process-title">
+        <div class="branding-process__card">
+          <div class="branding-process__head">
+            <h2 class="branding-process__title" id="branding-process-title">Processus</h2>
+            <div class="branding-process__intro">
+              <p>Votre métier d’abord. Votre identité ensuite.</p>
+              <a class="link-line" href="/agence/methodologie.html">Découvrir le processus complet <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <ol class="branding-process__steps">
+            <li class="branding-process__step">
+              <h3>I. Comprendre</h3>
+              <p>Nous explorons votre métier, vos clients, vos enjeux et vos ambitions pour poser les fondations du projet.</p>
+            </li>
+            <li class="branding-process__step">
+              <h3>II. Définir</h3>
+              <p>Nous établissons votre positionnement, vos messages et votre territoire créatif pour donner un cap clair à votre identité.</p>
+            </li>
+            <li class="branding-process__step">
+              <h3>III. Créer</h3>
+              <p>Nous explorons plusieurs directions graphiques, puis développons l’identité retenue dans ses moindres détails.</p>
+            </li>
+            <li class="branding-process__step">
+              <h3>IV. Déployer</h3>
+              <p>Nous déclinons votre identité sur les supports définis et affinons chaque application pour garantir leur cohérence.</p>
+            </li>
+            <li class="branding-process__step">
+              <h3>V. Transmettre</h3>
+              <p>Nous vous remettons vos ressources, vos directives de marque et les outils nécessaires pour faire vivre votre identité en autonomie.</p>
+            </li>
+            <li class="branding-process__step">
+              <h3>VI. Faire évoluer</h3>
+              <p>Pendant deux mois, nous vous accompagnons dans l’appropriation de votre identité, et définissons les actions nécessaires à son évolution.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Figma « add section » : les témoignages clients, en carrousel plein écran -->
+      <!-- @include temoignages -->
+
+      <!-- Figma « faq » : questions fréquentes, par thème -->
+      <!-- @include faq -->
+
+      <!-- Figma « footer » : vidéo en boucle, puis liens -->
+      <!-- @include footer -->
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

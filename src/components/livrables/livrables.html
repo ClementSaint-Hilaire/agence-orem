@@ -1,0 +1,48 @@
+<!--
+  Section « livrables » (Figma « livrables branding ») : titre, puis le visuel du livrable
+  déplié à gauche et la liste des livrables à droite. Les lignes dépliables sont celles de la
+  FAQ (composant faq-item, styles de faq/faq.css). Comportement : livrables.js.
+
+  Un livrable = une image de .livrables__visual + un faq-item, dans le même ordre.
+-->
+<section class="livrables" data-component="livrables" aria-labelledby="livrables-title">
+  <div class="livrables__head">
+    <h2 class="livrables__title" id="livrables-title">Une identité qui vous ressemble. Des outils pour la faire vivre.</h2>
+    <a class="livrables__contact link-line" href="/contact.html">Parlons de votre identité.</a>
+  </div>
+
+  <div class="livrables__body">
+    <!-- Sur écran étroit, le visuel reste à l'écran au-dessus de la liste (data-sticky : core/modal-backdrop.js). -->
+    <div class="livrables__visual" data-sticky>
+      <img class="livrables__image is-active" src="/images/branding/livrables/charte-graphique.webp" alt="Charte graphique imprimée, ouverte sur ses pages typographiques" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/charte-editoriale.webp" alt="Planches d’une charte : typographies et couleurs" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/logo.webp" alt="Le logotype Maison &amp; Cinéma décliné en plusieurs tailles" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/carte-de-visite.webp" alt="Papeterie et cartes de visite Huchet-Demorge" loading="lazy" decoding="sync" style="object-position: 3% 50%" />
+      <img class="livrables__image" src="/images/branding/livrables/banniere-linkedin.webp" alt="Page LinkedIn d’Orem et sa bannière" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/signature-email.webp" alt="Monogramme HD imprimé sur du papier" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/kit-reseaux-sociaux.webp" alt="Modèles de publications aux couleurs d’Orem" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/mises-en-situation.webp" alt="Signalétique Concilium Le Recruteur devant un immeuble" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/branding/livrables/evolution.webp" alt="Pages du site Huchet-Demorge" loading="lazy" decoding="sync" style="object-position: 25% 50%" />
+    </div>
+
+    <div class="livrables__aside">
+      <div class="livrables__list">
+        <!-- @include faq-item open="true" question="Charte graphique" answer="<p>Le document de référence de votre identité visuelle. Couleurs, typographies, compositions, iconographie et règles d’usage y sont réunies pour garantir la cohérence de votre image et permettre à vos équipes de la déployer en toute autonomie.</p>" -->
+        <!-- @include faq-item question="Charte éditoriale &amp; stratégique" answer="<p>Un document de référence qui définit votre positionnement, vos messages clés, votre ton et votre personnalité. Il donne à vos équipes une direction commune pour communiquer avec justesse, affirmer votre différence et construire un discours reconnaissable.</p>" -->
+        <!-- @include faq-item question="Logo et déclinaisons" answer="<p>Un signe distinctif qui traduit la singularité de votre entreprise. Pensé comme un système à part entière, votre logo se décline pour s’adapter à vos différents supports de communication, tout en préservant sa lisibilité, sa cohérence et sa force de reconnaissance.</p>" -->
+        <!-- @include faq-item question="Carte de visite" answer="<p>Un support de première impression à la hauteur de votre entreprise. Nous concevons des cartes de visite qui prolongent votre identité jusque dans les moindres détails et donnent à chaque rencontre professionnelle une expression tangible de votre marque.</p>" -->
+        <!-- @include faq-item question="Bannière LinkedIn" answer="<p>Une présence professionnelle reconnaissable dès le premier regard. Nous transposons votre identité à votre profil LinkedIn pour affirmer votre positionnement, renforcer votre crédibilité et assurer la continuité de votre image dans votre environnement professionnel.</p>" -->
+        <!-- @include faq-item question="Signature e-mail" answer="<p>Chaque échange contribue à la perception de votre entreprise. Nous concevons une signature qui harmonise vos communications quotidiennes, valorise votre identité et structure clairement les informations essentielles de vos collaborateurs.</p>" -->
+        <!-- @include faq-item question="Kit réseaux sociaux" answer="<p>Un ensemble de modèles graphiques conçus pour faciliter la création de vos publications. Vos équipes disposent ainsi d’outils pour communiquer régulièrement, varier leurs contenus et préserver une identité cohérente sans repartir de zéro à chaque publication.</p>" -->
+        <!-- @include faq-item question="Mises en situation" answer="<p>Votre identité prend vie au-delà de la charte graphique. Nous la projetons dans des contextes d’utilisation concrets pour apprécier sa cohérence, sa pertinence et sa capacité à s’exprimer sur différents supports, imprimés comme numériques.</p>" -->
+        <!-- @include faq-item question="Deux mois d’évolution inclus" answer="<p>Votre identité ne s’arrête pas à sa livraison. Pendant deux mois, nous vous accompagnons dans son déploiement, son appropriation et ses ajustements afin qu’elle s’inscrive durablement dans votre quotidien et réponde aux réalités de votre entreprise.</p>" -->
+      </div>
+
+      <div class="livrables__actions">
+        <!-- Ouvre en modale le comparatif des offres (pages/branding/niveaux-de-prestation.html). -->
+        <a class="branding-btn branding-btn--solid" href="/branding/niveaux-de-prestation.html">Nos niveaux de prestation</a>
+        <a class="branding-btn" href="/diagnostic.html">Mon identité est-elle à niveau ?</a>
+      </div>
+    </div>
+  </div>
+</section>
