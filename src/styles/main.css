@@ -21,6 +21,11 @@
 @import '../components/faq/faq.css';
 @import '../components/footer/footer.css';
 @import '../components/quiz/quiz.css';
+@import '../components/modale/modale.css';
+@import '../components/methode/methode.css';
+@import '../components/profil/profil.css';
+@import '../components/agence-item/agence-item.css';
+@import '../components/contact/contact.css';
 @import '../components/next-project/next-project.css';
 @import '../components/hero-visual/hero-visual.css';
 @import '../components/case-head/case-head.css';
@@ -33,3 +38,5 @@
 @import './views/realisations.css';
 @import './views/projet.css';
 @import './views/travaux.css';
+@import './views/contact.css';
+@import './views/about.css';

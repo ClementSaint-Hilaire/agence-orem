@@ -1,0 +1,496 @@
+/*
+  Page Contact (contact.html) — Figma « /contact » (maquette 1500 × 1023) : deux colonnes.
+  Leurs bords extérieurs sont ceux de la navbar ; témoignage et logos vont du haut au bas de la
+  carte. L'ensemble est centré dans la hauteur de l'écran. Sur un écran bas, le champ Message,
+  puis les écarts et la marge de la carte se resserrent : la page tient sans défiler dès 660 px.
+*/
+.contact {
+  /* Hauteur qui manque à la carte (700 px + 2 × 64 px) : elle se resserre d'autant. */
+  --short: max(0px, 828px - 100svh);
+  --card-gap: clamp(28px, 54px - (var(--short) - 80px) / 2, 54px);
+  --side: 32px; /* marge latérale de la navbar (header.css) */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden; /* le fond déborde de tous les côtés */
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 64px 0; /* égales : le milieu du contenu est celui de l'écran */
+  color: var(--light);
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.contact p {
+  margin: 0;
+}
+
+.contact__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: calc(100% - 2 * var(--side));
+  margin-inline: auto;
+}
+
+/* Grande forme bleutée, centrée sur la grille : elle grandit avec elle (1608 px à 1500). */
+.contact__blob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(112%, 1100px);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  rotate: -67.52deg;
+  pointer-events: none;
+}
+
+.contact__aside,
+.contact__main {
+  position: relative;
+  z-index: 1; /* au-dessus du fond, même réordonnés (écrans étroits) */
+  min-width: 0;
+}
+
+/* ─── Témoignage et clients ─────────────────────────────────────────────── */
+
+.contact__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: max(32px, 64px - var(--short) / 4);
+  padding-right: clamp(24px, 2.67vw, 40px);
+}
+
+.contact__testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: max(32px, 64px - var(--short) / 4);
+  margin: 0;
+}
+
+.contact__quote {
+  max-width: 610px; /* 600 dans la maquette ; le navigateur compose Trykker un peu plus large */
+  margin: 0;
+  font-size: clamp(24px, min(2.14vw, 4svh), 32px); /* Figma : New web typeramp/Title */
+  line-height: 1.1;
+  hanging-punctuation: first; /* le guillemet ouvrant déborde : les lettres restent alignées */
+}
+
+.contact__quote p + p {
+  margin-top: 1lh;
+}
+
+/* Chrome et Firefox ignorent hanging-punctuation : on recule la première ligne de la largeur
+   du guillemet. */
+@supports not (hanging-punctuation: first) {
+  .contact__quote p:first-child {
+    text-indent: -0.4em;
+  }
+}
+
+.contact__author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contact__author > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact__role {
+  color: var(--light-muted);
+}
+
+.contact__clients {
+  max-width: 586px; /* largeur visible du bandeau dans la maquette */
+  /* Les logos (19 px) sont centrés dans un bandeau de 31 : on le descend de la différence pour
+     qu'ils posent sur le bas de la carte. */
+  margin-bottom: -6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact__caption {
+  color: var(--light-muted);
+  font-family: var(--font-secondary);
+  font-size: 11px; /* Figma : New web typeramp/Caption */
+  font-weight: 300;
+}
+
+.contact__caption--faint {
+  color: #f2f2f259; /* Figma : typography/tertiary */
+}
+
+/* Bandeau : deux jeux de logos identiques, on avance d'un jeu puis on recommence. */
+.contact__marquee {
+  overflow: hidden;
+  opacity: 0.6;
+}
+
+.contact__track {
+  display: flex;
+  width: max-content;
+  animation: contact-marquee 20s linear infinite; /* Figma : animation-marquee, deux fois plus lent */
+}
+
+@keyframes contact-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__track {
+    animation: none;
+  }
+}
+
+.contact-logos {
+  --logo-gap: 76px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--logo-gap);
+  margin: 0;
+  padding: 0 var(--logo-gap) 0 0; /* l'écart jusqu'au jeu suivant */
+  list-style: none;
+}
+
+.contact-logos__item {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  width: 76px;
+  height: 19px;
+}
+
+.contact-logos__item img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* Cadrages de la maquette : le pictogramme de certains logos est rogné. */
+.contact-logos__item--1 {
+  width: 96px;
+}
+
+.contact-logos__item--2 {
+  width: 93px;
+  height: 31px;
+}
+
+.contact-logos__item--2 img {
+  top: 2.47%;
+  left: -35.03%;
+  width: 135.03%;
+  height: 95.06%;
+  object-fit: fill;
+}
+
+.contact-logos__item--3 img {
+  top: -48.73%;
+  left: -50.11%;
+  width: 150.11%;
+  height: 164.56%;
+  object-fit: fill;
+}
+
+.contact-logos__item--4 img {
+  top: -21.21%;
+  left: -40.97%;
+  width: 140.97%;
+  height: 142.42%;
+  object-fit: fill;
+}
+
+.contact-logos__item--5 img {
+  top: 19.59%;
+  height: 60.81%;
+  object-fit: fill;
+}
+
+/* ─── Carte du formulaire ───────────────────────────────────────────────── */
+
+.contact__main {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* la carte s'arrête au bord droit de la navbar */
+  padding-left: clamp(24px, 17vw - 127px, 128px); /* 128 px à 1500, la carte reste large ensuite */
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  width: 100%;
+  max-width: 522px; /* largeur dans la maquette */
+  padding: clamp(20px, 39px - (var(--short) - 132px) / 2, 39px) 29px; /* 40 × 30 avec le liseré */
+  border: 1px solid #ffffff1a; /* Figma : stroke/tertiary */
+  background: #000000cc;
+}
+
+.contact__head {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.contact__headline {
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  line-height: 1.1;
+}
+
+.contact__headline .is-muted {
+  color: var(--light-muted);
+}
+
+/* ─── Choix : formulaire ou rendez-vous ─────────────────────────────────── */
+
+.contact-switch {
+  display: flex;
+  gap: 8px;
+  padding: 2px;
+  background: var(--dark-secondary);
+}
+
+.contact-switch__tab {
+  display: flex;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--light-muted);
+  cursor: pointer;
+}
+
+.contact-switch__tab:hover {
+  color: var(--light);
+}
+
+.contact-switch__tab[aria-selected='true'],
+.contact-switch__tab:focus-visible {
+  background: var(--dark);
+  color: var(--light);
+}
+
+.contact-switch__tab:focus-visible {
+  outline: 1px solid var(--light);
+}
+
+.contact-switch__icon {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: center / 20px 20px no-repeat;
+}
+
+.contact-switch__icon--mail {
+  mask-image: url('/images/contact/mail.svg');
+}
+
+.contact-switch__icon--calendar {
+  mask-image: url('/images/contact/calendar.svg');
+}
+
+/* Les deux panneaux occupent la même case : la carte garde sa hauteur en changeant d'onglet. */
+.contact__panels {
+  display: grid;
+}
+
+.contact__panels > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.contact__panels > .is-inactive {
+  visibility: hidden;
+}
+
+/* ─── Formulaire ────────────────────────────────────────────────────────── */
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+}
+
+.contact-form__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 10px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contact-field--wide {
+  grid-column: 1 / -1;
+}
+
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  height: 41px;
+  padding: 12px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--dark-secondary);
+  color: var(--light);
+  font-family: var(--font-secondary); /* Figma : Paragraph */
+  font-size: 14px;
+  font-weight: 400;
+  font-feature-settings: 'case' 1;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.contact-field textarea {
+  display: block;
+  height: max(80px, 160px - var(--short));
+  resize: none;
+}
+
+.contact-field ::placeholder {
+  color: #f2f2f233; /* Figma : typography/quaternary */
+}
+
+.contact-field input:focus-visible,
+.contact-field textarea:focus-visible {
+  outline: 1px solid var(--light-muted);
+  outline-offset: -1px;
+}
+
+.contact-field input:user-invalid,
+.contact-field textarea:user-invalid {
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.contact-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.contact-form__status {
+  margin-right: auto !important;
+  color: var(--light-muted);
+}
+
+.contact-form__submit {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 4px 0 7px;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.contact-form__submit:focus-visible {
+  outline: 1px solid var(--light);
+  outline-offset: 2px;
+}
+
+.contact-form__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Agenda en ligne à brancher (contact.html) */
+.contact-booking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--dark-secondary);
+  color: var(--light-muted);
+  text-align: center;
+}
+
+/* ─── Écrans étroits (pas de version mobile dans la maquette) ───────────── */
+
+/* Une colonne : le formulaire d'abord, puis le témoignage et les clients. */
+@media (max-width: 900px) {
+  .contact {
+    --short: 0px; /* la page défile : rien à resserrer */
+
+    justify-content: flex-start;
+    padding: 74px 0 48px;
+  }
+
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__main {
+    order: -1;
+    padding-left: 0;
+  }
+
+  .contact__card {
+    max-width: none;
+  }
+
+  .contact__aside {
+    padding: 64px 0 0;
+  }
+
+  .contact__clients {
+    margin-bottom: 0;
+  }
+}
+
+/* La navbar passe à la marge --gutter au même seuil (header.css). */
+@media (max-width: 720px) {
+  .contact {
+    --side: var(--gutter);
+  }
+}
+
+@media (max-width: 520px) {
+  .contact__card {
+    padding: 23px 15px;
+  }
+
+  .contact-form__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Au doigt : sous 16 px, iOS zoome sur le champ qui prend le focus. */
+@media (pointer: coarse) {
+  .contact-field input,
+  .contact-field textarea {
+    font-size: 16px;
+  }
+}

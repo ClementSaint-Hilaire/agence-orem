@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Notre manifeste — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Notre manifeste">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <div class="modale__inner">
+          <h1 class="modale__title" id="modale-title">Notre Manifeste</h1>
+
+          <div class="modale__text">
+            <p>Depuis trois ans, nous façonnons l’empreinte numérique des marques. Nous ne choisissons pas entre les algorithmes et les esprits&nbsp;: nous maîtrisons les premiers pour marquer les seconds.</p>
+            <p>À l’heure des contenus interchangeables et des interfaces tièdes, Orem remet la pensée, la beauté et l’engagement au cœur du digital. Nous ne concevons pas de simples identités&nbsp;: nous bâtissons des convictions.</p>
+            <p>Tout commence par le fond. L’efficacité brute, qu’il s’agisse de conversion ou de visibilité, ne vaut rien si le message est vide. Nous croyons à la précision des mots, à la force des récits et à l’autorité d’une idée forte. La technique amplifie la voix, elle ne la remplace jamais.</p>
+            <p>Vient ensuite la forme. Le design n’est pas un simple vernis, mais une discipline de clarté. C’est un travail d’exigence visuelle et d’ergonomie qui rend une intention désirable, juste et mémorable. La forme ne masque pas le fond, elle l’honore.</p>
+            <p>Enfin, l’humain donne la direction. Derrière chaque projet se trouve une ambition réelle, et nous nous battons pour vos enjeux comme s’il s’agissait des nôtres en alignant chaque expertise au bon endroit, au bon moment.</p>
+            <p>Ne vous fiez plus aux apparences&nbsp;:<br />construisez la vôtre.</p>
+          </div>
+        </div>
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

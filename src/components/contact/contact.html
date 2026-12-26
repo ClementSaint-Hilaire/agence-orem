@@ -1,0 +1,106 @@
+<!--
+  Page Contact (Figma « /contact », 126:479).
+  - Formulaire : l'attribut action du <form> reçoit l'URL du service d'envoi (POST FormData :
+    Formspree, Netlify, n8n…). Vide, rien n'est envoyé et le visiteur en est averti (contact.js).
+  - Onglet « rendez-vous » : la maquette ne le dessine pas. Remplacez .contact-booking par
+    l'agenda en ligne (iframe iClosed, Calendly, Cal.com…).
+-->
+<section class="contact" data-component="contact">
+  <h1 class="visually-hidden">Contact</h1>
+
+  <div class="contact__grid">
+    <!-- Forme de la maquette, figée en image (1,5×) : en SVG, son grain et ses flous prenaient
+         environ 1 s à chaque redessin et bloquaient la page. -->
+    <img class="contact__blob" src="/images/contact/blob.webp" alt="" width="2413" height="2174" decoding="async" />
+
+    <div class="contact__aside">
+      <figure class="contact__testimonial" data-reveal>
+        <blockquote class="contact__quote">
+          <p>"Nous avons confié la création de notre site à Orem, et le résultat est au-delà de nos attentes.</p>
+          <p>Un partenariat de confiance, professionnel et réactif, que nous recommandons vivement !"</p>
+        </blockquote>
+        <figcaption class="contact__author">
+          <img src="/images/contact/avatar.png" alt="" width="40" height="40" />
+          <span>
+            <span class="contact__name">Wallerand Moullé-Berteaux</span>
+            <span class="contact__role">CEO et Fondateur - Le Crayon Groupe</span>
+          </span>
+        </figcaption>
+      </figure>
+
+      <div class="contact__clients" data-reveal>
+        <p class="contact__caption">Ils nous ont fait confiance</p>
+        <div class="contact__marquee">
+          <div class="contact__track">
+            <!-- @include contact-logos -->
+            <!-- @include contact-logos hidden="true" -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact__main" data-reveal>
+      <div class="contact__card">
+        <div class="contact__head">
+          <div class="contact__bar">
+            <p class="contact__caption contact__caption--faint">Parlons de votre projet</p>
+
+            <div class="contact-switch" role="tablist" aria-label="Façon de nous contacter">
+              <button type="button" role="tab" class="contact-switch__tab" id="contact-tab-mail" aria-controls="contact-panel-mail" aria-selected="true" aria-label="Formulaire">
+                <span class="contact-switch__icon contact-switch__icon--mail" aria-hidden="true"></span>
+              </button>
+              <button type="button" role="tab" class="contact-switch__tab" id="contact-tab-booking" aria-controls="contact-panel-booking" aria-selected="false" aria-label="Prendre rendez-vous" tabindex="-1">
+                <span class="contact-switch__icon contact-switch__icon--calendar" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+
+          <p class="contact__headline">
+            <span class="is-muted">Un jour,</span> vous repenserez à ce formulaire de contact
+            <span class="is-muted">que vous vous apprêtez à remplir, en vous disant que</span> c'est à ce moment
+            <span class="is-muted">précis</span> qu'une belle collaboration est née.
+          </p>
+        </div>
+
+        <div class="contact__panels">
+          <form class="contact-form" id="contact-panel-mail" role="tabpanel" aria-labelledby="contact-tab-mail" action="" method="post">
+            <div class="contact-form__fields">
+              <label class="contact-field">
+                <span>Prénom &amp; Nom</span>
+                <input name="name" type="text" autocomplete="name" placeholder="Steve Travail" required />
+              </label>
+              <label class="contact-field">
+                <span>Entreprise</span>
+                <input name="company" type="text" autocomplete="organization" placeholder="Orem" />
+              </label>
+              <label class="contact-field">
+                <span>Numéro de téléphone</span>
+                <input name="phone" type="tel" autocomplete="tel" placeholder="+33 123 456 789" />
+              </label>
+              <label class="contact-field">
+                <span>email</span>
+                <input name="email" type="email" autocomplete="email" placeholder="exemple@domaine.com" required />
+              </label>
+              <label class="contact-field contact-field--wide">
+                <span>Message</span>
+                <textarea name="message" placeholder="Parlez-nous de votre projet" required></textarea>
+              </label>
+            </div>
+
+            <div class="contact-form__footer">
+              <p class="contact-form__status" role="status"></p>
+              <button type="submit" class="contact-form__submit">
+                Envoyer
+                <img src="/images/contact/send.svg" alt="" width="16" height="16" />
+              </button>
+            </div>
+          </form>
+
+          <div class="contact-booking is-inactive" id="contact-panel-booking" role="tabpanel" aria-labelledby="contact-tab-booking">
+            <p>La prise de rendez-vous en ligne arrive bientôt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

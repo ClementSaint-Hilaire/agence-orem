@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { ease, reducedMotion } from './motion.js'
+import about from '../views/about.js'
 import home from '../views/home.js'
 import projet from '../views/projet.js'
 import travaux from '../views/travaux.js'
@@ -10,15 +11,16 @@ import temoignages from '@/components/temoignages/temoignages.js'
 import quiz from '@/components/quiz/quiz.js'
 import faq from '@/components/faq/faq.js'
 import footer from '@/components/footer/footer.js'
+import contact from '@/components/contact/contact.js'
 
 // JS propre à chaque type de page (« vue »), indexé par data-barba-namespace.
 // Nouvelle vue : créez scripts/views/xxx.js puis ajoutez-la ici.
-const views = { home, projet, travaux }
+const views = { about, home, projet, travaux }
 
 // JS des composants placés dans une page, indexé par leur data-component
 // (ex. <section data-component="projets-fav">). Même contrat qu'une vue : la fonction
 // reçoit l'élément du composant et peut renvoyer une fonction de démontage.
-const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer }
+const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer, contact }
 
 // container → { ctx, intro }
 const pages = new WeakMap()
@@ -39,11 +41,13 @@ export function mountPage(container, { firstLoad = false } = {}) {
 
     if (!reducedMotion) {
       const lines = [...container.querySelectorAll('[data-split]')].flatMap(
-        (el) => SplitText.create(el, { type: 'lines', mask: 'lines' }).lines,
+        // linesClass : le masque de chaque ligne devient .split-line-mask (styles/base/typography.css).
+        (el) => SplitText.create(el, { type: 'lines', mask: 'lines', linesClass: 'split-line' }).lines,
       )
       const reveals = container.querySelectorAll('[data-reveal]')
       // Une page peut n'avoir ni l'un ni l'autre (ex. l'accueil) : GSAP avertit sur une cible vide.
-      if (lines.length) intro.from(lines, { yPercent: 110, duration: 1.2, ease: ease.out, stagger: 0.08 }, 0)
+      // 125 % : la ligne doit partir sous le masque, agrandi vers le bas pour les jambages.
+      if (lines.length) intro.from(lines, { yPercent: 125, duration: 1.2, ease: ease.out, stagger: 0.08 }, 0)
       if (reveals.length) {
         intro.from(reveals, { autoAlpha: 0, y: 30, duration: 1, ease: ease.out, stagger: 0.06 }, 0.15)
       }

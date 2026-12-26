@@ -25,8 +25,10 @@ agence-orem/
 ├── src/
 │   ├── pages/                     1 fichier = 1 URL
 │   │   ├── index.html             → /
-│   │   ├── a-propos.html          → /a-propos.html
+│   │   ├── a-propos.html          → /a-propos.html : la page Agence, une composition d'éléments cliquables
+│   │   ├── agence/<slug>.html     → /agence/<slug>.html : les modales de la page Agence (les trois profils, la FAQ, le manifeste et la méthodologie ; « Nos réalisations » est vide)
 │   │   ├── realisations.html      → /realisations.html : la section projets-fav seule, avec le filtre « Archives »
+│   │   ├── contact.html           → /contact.html : témoignage, logos clients et formulaire (composant contact)
 │   │   ├── projets/alpha.html     → /projets/alpha.html
 │   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
 │   │
@@ -44,6 +46,12 @@ agence-orem/
 │   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
 │   │   ├── faq/                   section « questions fréquentes » : onglets et questions dépliables (avec son JS)
 │   │   ├── faq-item/              une question dépliable (utilisé par faq)
+│   │   ├── contact/               page Contact : témoignage, logos, formulaire / rendez-vous (avec son JS)
+│   │   ├── contact-logos/         un jeu de logos clients (utilisé deux fois par contact)
+│   │   ├── agence-item/           visuel légendé de la page Agence, qui ouvre une modale
+│   │   ├── modale/                format des modales de la page Agence (CSS seul)
+│   │   ├── profil/                modales des membres de l’équipe (CSS seul ; leurs réalisations viennent de projets-liste)
+│   │   ├── methode/               modale « Notre méthodologie » : vidéo au centre, étapes au scroll (CSS seul)
 │   │   ├── hero-visual/           visuel de l'accueil + son fragment du logo
 │   │   ├── next-project/          lien « Projet suivant » (utilise media)
 │   │   └── case-*/                blocs d'un cas client : case-head, case-section, case-gallery, case-quote, case-next
@@ -63,7 +71,7 @@ agence-orem/
 └── vite.config.js
 ```
 
-Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
 
 ## Composants HTML
 
@@ -121,6 +129,10 @@ Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` 
 - Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol : à la souris, c'est le curseur du site qui se transforme en ce trait (`components/cursor`).
 - `data-depth` : intensité de la parallaxe (1 = référence). On peut le mettre aussi sur le titre et les légendes.
 - Avec « Réduire les animations » activé ou sans JS, la composition finale s'affiche directement.
+
+## Agence (`/a-propos.html`)
+
+Maquette Figma « /about ». Chaque visuel (`agence-item`) grandit au survol, comme sur l'accueil, et ouvre sa modale : une page de `src/pages/agence/`, affichée comme un cas client (même principe que le questionnaire). Pour remplir une modale, écrivez son contenu dans l'`<article>` de sa page. Les positions `x`, `y`, `w`, `h` sont celles de la maquette (1500 × 900). Sous 720 px, les éléments se rangent sur deux colonnes.
 
 ## Cas clients (`/travaux/<slug>.html`)
 

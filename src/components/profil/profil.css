@@ -1,0 +1,131 @@
+/*
+  Modales des membres de l'équipe (src/pages/agence/) — Figma « modale clément / théo / louis ».
+  Une colonne centrée : photo, nom, présentation, liens, expertises, puis les réalisations.
+*/
+.profil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 94px min(74px, 7.4vw) 64px;
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.profil__photo {
+  width: 280px;
+  height: 400px;
+  object-fit: cover;
+}
+
+.profil__body {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.profil h1,
+.profil h2,
+.profil p,
+.profil ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+.profil ul {
+  list-style: none;
+}
+
+.profil__name {
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  line-height: 1.1;
+}
+
+/* Sur mobile, le tiret passe à la ligne avec le rôle */
+.profil__role {
+  white-space: nowrap;
+}
+
+.profil__role,
+.profil__bio,
+.profil__label {
+  color: var(--light-muted); /* Figma : typography/secondary */
+}
+
+.profil__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em; /* une ligne vide entre les paragraphes */
+}
+
+/* Intitulé à gauche, contenu à droite */
+.profil__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.profil .profil__label {
+  font-size: inherit;
+}
+
+.profil__links,
+.profil__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.profil__tags {
+  column-gap: 9px;
+}
+
+.profil__links a {
+  display: block;
+  margin: -4px 0 -6px; /* le padding du trait (links.css) ne décale pas les lignes */
+}
+
+.profil__works {
+  --muted: var(--light-muted); /* résumé des cartes (project-card.css) */
+  --placeholder: var(--dark-secondary); /* le temps que le visuel arrive (media.css) */
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profil .profil__heading,
+.profil__grid .project-card__meta {
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  font-weight: 300;
+}
+
+/* Les cartes de la page Réalisations (project-card), en deux colonnes. Les visuels gardent leur format, pour ne pas rogner les logos. */
+.profil__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profil__grid .project-card {
+  gap: 8px;
+}
+
+.profil__grid .project-card__meta {
+  gap: 2px;
+}
+
+/* Résumé coupé à 4 lignes, comme dans la maquette */
+.profil__grid .project-card__description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font-weight: inherit;
+}

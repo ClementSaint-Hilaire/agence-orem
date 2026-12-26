@@ -14,7 +14,6 @@ import { sharedElementTransition } from './transitions/shared-element.js'
 import { instantTransition } from './transitions/instant.js'
 import { fadeTransition } from './transitions/fade.js'
 import { modalTransitions } from './transitions/modal.js'
-import './debug-close.js' // TEMPORAIRE : diagnostic du saut à la fermeture d'un cas client
 
 gsap.registerPlugin(Flip, ScrollTrigger, SplitText)
 

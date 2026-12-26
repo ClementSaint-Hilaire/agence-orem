@@ -21,7 +21,7 @@ export const backdropLayer = () => document.querySelector('.modal-backdrop')
 export const veil = () => document.querySelector('.modal-backdrop__veil')
 const slot = () => document.querySelector('.modal-backdrop__page')
 
-let parked = null // { container, scrollY, path, triggers }
+let parked = null // { container, scrollY, path, triggers, stuck }
 
 const pathOf = (href) => {
   const url = new URL(href, location.href)
@@ -38,11 +38,17 @@ export function park(container, href) {
   const triggers = ScrollTrigger.getAll().filter((st) => st.trigger && container.contains(st.trigger))
   for (const st of triggers) st.disable(false) // garde l'état atteint (ex. cartes déjà ouvertes)
 
+  // Un élément collant ([data-sticky]) retomberait à sa place d'origine une fois le scroll
+  // remis à 0 : on le fige là où il est (il doit être le premier enfant de son parent).
+  const stuck = [...container.querySelectorAll('[data-sticky]')]
+  const offsets = stuck.map((el) => el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top)
+  stuck.forEach((el, i) => Object.assign(el.style, { position: 'relative', top: `${offsets[i]}px` }))
+
   container.style.translate = `0 ${-y}px` // « translate » : la propriété « transform » reste libre pour GSAP
   slot().replaceChildren(container)
   gsap.set(backdropLayer(), { autoAlpha: 1 })
 
-  parked = { container, scrollY: y, path: pathOf(href), triggers }
+  parked = { container, scrollY: y, path: pathOf(href), triggers, stuck }
   return document.createElement('div')
 }
 
@@ -61,9 +67,10 @@ export function parkedFor(href) {
  * qu'avant l'ouverture. Elle ne bouge donc pas à l'écran.
  */
 export function unpark() {
-  const { container, scrollY: y, triggers } = parked
+  const { container, scrollY: y, triggers, stuck } = parked
   parked = null
   container.style.translate = ''
+  for (const el of stuck) Object.assign(el.style, { position: '', top: '' })
   window.scrollTo({ top: y, behavior: 'instant' })
   for (const st of triggers) st.enable(false, false) // recalculés par le ScrollTrigger.refresh() de afterEnter
   hide()

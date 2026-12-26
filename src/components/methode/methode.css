@@ -1,0 +1,121 @@
+/*
+  Modale « Notre méthodologie » (src/pages/agence/methodologie.html) — Figma « modale process ».
+  Trois colonnes : la vidéo reste au centre de l'écran, les étapes montent au scroll, l'une
+  après l'autre, à gauche puis à droite. Lecture de la vidéo : core/videos.js.
+*/
+.methode {
+  --step: clamp(360px, 68svh, 611px); /* d'une étape à la suivante (maquette : 611 px) */
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 94px min(74px, 7.4vw) 64px;
+  font-family: var(--font-primary);
+  letter-spacing: -0.01em;
+}
+
+/* La vidéo et les étapes occupent la même case : les unes défilent autour de l'autre. */
+.methode > * {
+  grid-area: 1 / 1;
+}
+
+/* Un écran de haut, collé en haut : la vidéo y est centrée. Le décalage la place, à
+   l'ouverture, au milieu de la partie visible de la modale, comme dans la maquette. */
+.methode__media {
+  position: sticky;
+  top: 0;
+  justify-self: center;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  width: calc((100% - 16px) / 3); /* colonne du milieu */
+  height: 100vh;
+  height: 100svh;
+  margin-top: -113px;
+}
+
+.methode__video {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover; /* vidéo verticale sur fond noir : on en garde le carré central */
+}
+
+.methode__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.methode__step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: calc((100% - 16px) / 3);
+  height: var(--step);
+}
+
+.methode__step:nth-child(even) {
+  margin-left: auto;
+}
+
+.methode__title {
+  margin: 0;
+  color: var(--white);
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.methode__text {
+  margin: 0;
+  color: var(--light-muted); /* Figma : typography/secondary */
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  line-height: 1.2;
+}
+
+/* Pas de mobile dans la maquette : la vidéo reste en haut, les étapes passent dessous. */
+@media (max-width: 720px) {
+  .methode {
+    --step: 40svh;
+
+    display: block;
+    padding: 0 var(--case-padding) 64px;
+  }
+
+  .methode__media {
+    z-index: 1;
+    width: 100%;
+    height: 40svh;
+    margin: 0;
+    background: var(--dark);
+  }
+
+  /* Fondu sous la vidéo : les étapes s'y effacent */
+  .methode__media::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 48px;
+    background: linear-gradient(var(--dark), transparent);
+  }
+
+  .methode__video {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .methode__steps {
+    padding-top: 48px;
+  }
+
+  .methode__step,
+  .methode__step:nth-child(even) {
+    width: 100%;
+    height: auto;
+    min-height: var(--step);
+    margin-left: 0;
+  }
+
+  .methode__step:last-child {
+    min-height: 0;
+  }
+}

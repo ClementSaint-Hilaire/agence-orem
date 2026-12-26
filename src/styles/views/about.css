@@ -1,0 +1,95 @@
+/*
+  Vue « about » (src/pages/a-propos.html), lien « Agence » de la navbar — Figma « /about ».
+  Une composition d'un écran, sur fond noir : le titre au centre, un texte et les éléments
+  cliquables (components/agence-item) autour. Puis le footer.
+*/
+
+[data-barba-namespace='about'] {
+  padding: 0;
+  background: var(--dark);
+  color: var(--light);
+}
+
+[data-barba-namespace='about'] > .footer {
+  margin: 0;
+}
+
+/* La navbar (52 px) passe par-dessus la composition, comme dans la maquette (1500 × 900). */
+.agence {
+  --ux: calc(100cqw / 1500);
+  --uy: calc(100cqh / 900);
+  --u: min(var(--ux), var(--uy));
+  --caption-size: clamp(11px, calc(11 * var(--u)), 14px);
+
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Pas de translate pour centrer : GSAP anime ces blocs à l'entrée. 1.1em = la moitié des 2 lignes. */
+.agence__title {
+  position: absolute;
+  top: calc(50% - 10 * var(--uy) - 1.1em);
+  left: var(--gutter);
+  right: var(--gutter);
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(20px, calc(32 * var(--u)), 44px); /* Figma : New web typeramp/Title */
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.agence__text {
+  position: absolute;
+  top: calc(50% - 37 * var(--uy) - 3em); /* 3em = la moitié des 5 lignes */
+  left: calc(50% - 420 * var(--ux) - 7.1em);
+  width: 14.2em; /* 156 px à 11 px */
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: var(--caption-size);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/*
+  Visite au scroll (scripts/views/about.js) : la composition reste à l'écran le temps que
+  ses sept éléments grandissent un à un, puis le footer arrive.
+*/
+@media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
+  .agence-track {
+    --agence-step: 30svh; /* scroll consacré à chaque élément */
+    height: calc(max(100svh, 560px) + 7 * var(--agence-step));
+  }
+
+  .agence {
+    position: sticky;
+    top: min(0px, 100svh - 560px); /* écran bas : on fige une fois le bas de la composition atteint */
+  }
+}
+
+/* Pas de mobile dans la maquette : titre, texte, puis les éléments sur deux colonnes. */
+@media (max-width: 720px) {
+  .agence {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 40px var(--space);
+    height: auto;
+    padding: 112px var(--gutter) 64px;
+    container-type: normal;
+  }
+
+  .agence__title,
+  .agence__text {
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: center;
+    text-align: center;
+  }
+}

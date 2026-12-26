@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Théophile Lamouret — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Théophile Lamouret">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <div class="profil">
+          <img class="profil__photo" src="/images/agence/theophile-lamouret.webp" alt="" width="280" height="400" />
+
+          <div class="profil__body">
+            <h1 class="profil__name" id="modale-title">Théophile Lamouret <span class="profil__role">— Cofondateur</span></h1>
+
+            <div class="profil__bio">
+              <p>La plupart des dirigeants parlent d’eux quand ils devraient parler de leur client. Résultat&nbsp;: ils finissent tous par se ressembler.</p>
+              <p>Chez Orem, mon rôle est simple&nbsp;: transformer votre savoir-faire réel en un message limpide.</p>
+              <p>Créer un récit que l’on comprend en cinq secondes et que l’on retient à travers un positionnement net, un copywriting affûté et du contenu qui convertit vraiment.</p>
+              <p>Une marque claire est une marque qu’on ne peut plus confondre. Si votre discours ne reflète pas votre vraie valeur, parlons-en.</p>
+            </div>
+
+            <div class="profil__row">
+              <h2 class="profil__label">Liens</h2>
+              <ul class="profil__links">
+                <li><a class="link-line" href="#">LinkedIn</a></li>
+                <li><a class="link-line" href="#">Instagram</a></li>
+                <li><a class="link-line" href="#">Threads</a></li>
+                <li><a class="link-line" href="#">Arena</a></li>
+              </ul>
+            </div>
+
+            <div class="profil__row">
+              <h2 class="profil__label">Expertises</h2>
+              <ul class="profil__tags">
+                <li>Communication</li>
+                <li>Copywriting</li>
+                <li>Positionnement</li>
+                <li>SEO</li>
+              </ul>
+            </div>
+
+            <section class="profil__works">
+              <h2 class="profil__heading">Réalisations</h2>
+              <!-- Les projets de la page Réalisations : ils ne sont écrits que dans components/projets-liste. -->
+              <ul class="profil__grid">
+                <!-- @include projets-liste -->
+              </ul>
+            </section>
+          </div>
+        </div>
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

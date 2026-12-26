@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Foire aux questions — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Foire aux questions">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <h1 class="visually-hidden" id="modale-title">Foire aux questions</h1>
+        <!-- Design de la section « faq » (components/faq), sans onglets ; une question = un faq-item. -->
+        <section class="faq" data-component="faq" aria-labelledby="faq-title">
+          <h2 class="visually-hidden" id="faq-title">Questions fréquentes</h2>
+
+          <div class="faq__panel">
+            <!-- @include faq-item open="true" question="Puis-je choisir une seule expertise&nbsp;?" answer="
+              <p>Oui. Vous pouvez nous confier votre identité, votre site web ou les deux. Si vous choisissez les deux, vous bénéficiez de 10&nbsp;% de réduction sur le devis global.</p>
+            " -->
+            <!-- @include faq-item question="Comment se déroule le premier rendez-vous&nbsp;?" answer="
+              <p>Nous consacrons 30 minutes à votre entreprise, vos besoins et vos ambitions. Vous repartez avec un plan d’action personnalisé, sans engagement.</p>
+            " -->
+            <!-- @include faq-item question="Quel investissement prévoir&nbsp;?" answer="
+              <p>Le devis dépend du périmètre de votre projet. Le premier échange nous permet de comprendre vos besoins et de vous orienter vers la prestation adaptée.</p>
+            " -->
+            <!-- @include faq-item question="Combien de temps faut-il pour créer mon site&nbsp;?" answer="
+              <p>Comptez 30 à 45 jours pour un projet web. Le calendrier précis est défini avec vous en fonction du périmètre et des validations.</p>
+            " -->
+            <!-- @include faq-item question="Dois-je rédiger les textes de mon site&nbsp;?" answer="
+              <p>Non. Nous construisons les contenus à partir de votre métier, de vos messages et des questions de vos clients. Vous validez les textes avant leur intégration.</p>
+            " -->
+            <!-- @include faq-item question="Puis-je conserver mon identité actuelle&nbsp;?" answer="
+              <p>Oui. Nous pouvons construire votre site à partir de votre identité existante ou travailler avec vous sur une nouvelle identité.</p>
+            " -->
+            <!-- @include faq-item question="Comment préservez-vous mon référencement&nbsp;?" answer="
+              <p>Lors d’une refonte, nous identifions les pages existantes et préparons les redirections nécessaires. Nous travaillons également les fondations techniques et éditoriales du nouveau site.</p>
+            " -->
+            <!-- @include faq-item question="Pourrai-je modifier mon site&nbsp;?" answer="
+              <p>Nous vous formons à la prise en main de votre site et à l’utilisation de l’IA pour les modifications compatibles avec les outils retenus.</p>
+            " -->
+            <!-- @include faq-item question="Que comprennent les deux mois d’évolution&nbsp;?" answer="
+              <p>Deux rendez-vous mensuels sur la période, une analyse de votre situation et des plans d’action adaptés à votre projet. Le périmètre des interventions est précisé dans votre offre.</p>
+            " -->
+            <!-- @include faq-item question="Pouvez-vous faire évoluer une identité existante&nbsp;?" answer="
+              <p>Oui, le cadrage permet de déterminer ce qui mérite d’être conservé et ce qui doit évoluer.</p>
+            " -->
+            <!-- @include faq-item question="Quels livrables vais-je recevoir&nbsp;?" answer="
+              <p>Les livrables sont définis selon le niveau de prestation retenu, des fondations de marque aux supports de communication prévus dans votre devis.</p>
+            " -->
+            <!-- @include faq-item question="Combien de corrections sont prévues&nbsp;?" answer="
+              <p>Deux séries de corrections sont prévues selon les modalités de votre offre.</p>
+            " -->
+            <!-- @include faq-item question="Quels fichiers seront remis&nbsp;?" answer="
+              <p>Les formats et fichiers sources remis sont précisés dans votre offre, afin que vous puissiez utiliser votre identité sur les supports prévus.</p>
+            " -->
+            <!-- @include faq-item question="Quel est le délai pour une identité&nbsp;?" answer="
+              <p>Le calendrier est défini selon le périmètre de création et les étapes de validation.</p>
+            " -->
+          </div>
+        </section>
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

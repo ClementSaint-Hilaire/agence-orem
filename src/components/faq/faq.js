@@ -3,10 +3,11 @@ import { updateHitAreas } from '@/scripts/core/hit-areas.js'
 import { reducedMotion } from '@/scripts/core/motion.js'
 
 /**
- * Section « faq » (faq.html) : onglets et questions dépliables.
+ * Section « faq » (faq.html) : onglets et questions dépliables. La modale FAQ de la page
+ * Agence (pages/agence/faq.html) en reprend le design, sans onglets.
  *
  * Le script ne change que des attributs (aria-selected, aria-expanded, hidden) : l'affichage
- * et les animations sont dans faq.css. Une seule question dépliée à la fois par onglet.
+ * et les animations sont dans faq.css. Une seule question dépliée à la fois par panneau.
  */
 export default function faq(section) {
   const tabs = [...section.querySelectorAll('[role="tab"]')]
@@ -48,7 +49,7 @@ export default function faq(section) {
 
     const question = e.target.closest('.faq-item__question')
     if (!question) return
-    const questions = [...question.closest('[role="tabpanel"]').querySelectorAll('.faq-item__question')]
+    const questions = [...question.closest('.faq__panel').querySelectorAll('.faq-item__question')]
     const open = question.getAttribute('aria-expanded') !== 'true'
     const above = questions.slice(0, questions.indexOf(question))
     if (above.some((other) => other.getAttribute('aria-expanded') === 'true')) keepVisible(question)
