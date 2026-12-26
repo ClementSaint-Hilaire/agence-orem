@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Louis Montagne — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Louis Montagne">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <div class="profil">
+          <img class="profil__photo" src="/images/agence/louis-montagne.webp" alt="" width="280" height="400" />
+
+          <div class="profil__body">
+            <h1 class="profil__name" id="modale-title">Louis Montagne <span class="profil__role">— Cofondateur</span></h1>
+
+            <div class="profil__bio">
+              <p>Pendant des années, j’ai construit des sites pour des entreprises plus fortes que leur image. J’ai compris que le problème n’était presque jamais le design, mais le message.</p>
+              <p>Ma spécialité chez Orem&nbsp;: le système qui rend un site vivant et visible, Webflow, automatisation, IA, SEO et GEO, pour que votre site travaille et qu’on vous trouve, même dans les réponses de l’IA.</p>
+              <p>Une marque claire est une marque qu’on ne peut plus confondre. Si votre entreprise vaut mieux que ce qu’elle montre, parlons-en.</p>
+            </div>
+
+            <div class="profil__row">
+              <h2 class="profil__label">Liens</h2>
+              <ul class="profil__links">
+                <li><a class="link-line" href="#">LinkedIn</a></li>
+                <li><a class="link-line" href="#">Instagram</a></li>
+                <li><a class="link-line" href="#">Threads</a></li>
+              </ul>
+            </div>
+
+            <div class="profil__row">
+              <h2 class="profil__label">Expertises</h2>
+              <ul class="profil__tags">
+                <li>GEO</li>
+                <li>Intelligence artificielle</li>
+                <li>Automatisation</li>
+                <li>Webflow</li>
+              </ul>
+            </div>
+
+            <section class="profil__works">
+              <h2 class="profil__heading">Réalisations</h2>
+              <!-- Les projets de la page Réalisations : ils ne sont écrits que dans components/projets-liste. -->
+              <ul class="profil__grid">
+                <!-- @include projets-liste -->
+              </ul>
+            </section>
+          </div>
+        </div>
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

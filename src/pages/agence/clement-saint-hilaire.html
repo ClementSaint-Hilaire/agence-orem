@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Clément Saint-Hilaire — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Clément Saint-Hilaire">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <div class="profil">
+          <img class="profil__photo" src="/images/agence/clement-saint-hilaire.webp" alt="" width="280" height="400" />
+
+          <div class="profil__body">
+            <h1 class="profil__name" id="modale-title">Clément Saint-Hilaire <span class="profil__role">— Directeur de création</span></h1>
+
+            <div class="profil__bio">
+              <p>De l’idée au concret, je mets ma pluridisciplinarité et mon expertise au service de votre marque, pour son image et sa narration, afin de transformer vos idées en résultats concrets.</p>
+              <p>Je reste persuadé que le design répond à une stratégie et non à des opinions et je m’attellerai à faire vivre votre marque au-delà de sa charte graphique.</p>
+            </div>
+
+            <div class="profil__row">
+              <h2 class="profil__label">Liens</h2>
+              <ul class="profil__links">
+                <li><a class="link-line" href="#">LinkedIn</a></li>
+                <li><a class="link-line" href="#">Instagram</a></li>
+                <li><a class="link-line" href="#">Threads</a></li>
+              </ul>
+            </div>
+
+            <div class="profil__row">
+              <h2 class="profil__label">Expertises</h2>
+              <ul class="profil__tags">
+                <li>UI design</li>
+                <li>UX design</li>
+                <li>Design graphique</li>
+                <li>Direction artistique</li>
+                <li>Light motion design</li>
+                <li>Photographie</li>
+                <li>Typographie</li>
+                <li>Logo design</li>
+              </ul>
+            </div>
+
+            <section class="profil__works">
+              <h2 class="profil__heading">Réalisations</h2>
+              <!-- Les projets de la page Réalisations : ils ne sont écrits que dans components/projets-liste. -->
+              <ul class="profil__grid">
+                <!-- @include projets-liste -->
+              </ul>
+            </section>
+          </div>
+        </div>
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

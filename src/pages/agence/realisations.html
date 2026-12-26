@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Nos réalisations — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Nos réalisations">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <h1 class="visually-hidden" id="modale-title">Nos réalisations</h1>
+        <!-- Contenu à venir -->
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

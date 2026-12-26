@@ -1,0 +1,136 @@
+/*
+  Élément de la page Agence (agence-item.html).
+  --x, --y, --w, --h : unités de la maquette, converties avec --ux, --uy (positions, étirées
+  pour occuper l'écran) et --u (tailles, sans déformation), définies sur .agence
+  (styles/views/about.css). Le centre du visuel garde sa place relative dans l'écran.
+*/
+.agence-item {
+  position: absolute;
+  left: calc(50% + (var(--x) + var(--w) / 2 - 750) * var(--ux) - var(--w) * var(--u) / 2);
+  top: calc(50% + (var(--y) + var(--h) / 2 - 450) * var(--uy) - var(--h) * var(--u) / 2);
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  outline: none;
+}
+
+.agence-item__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out, comme sur l'accueil */
+}
+
+.agence-item__frame > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.agence-item--rotated .agence-item__frame > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(100% * var(--h) / var(--w));
+  height: calc(100% * var(--w) / var(--h));
+  translate: -50% -50%;
+  rotate: 90deg;
+}
+
+/* Intitulé sur le visuel (prop mark), un peu sous son centre comme dans la maquette. */
+.agence-item__mark {
+  position: absolute;
+  top: calc(50% + 3 * var(--u));
+  left: 50%;
+  translate: -50% -50%;
+  color: var(--black);
+  font-family: var(--font-secondary);
+  font-size: var(--caption-size);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.agence-item__caption {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: calc(var(--caption-w) * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* un nom plus large que son visuel déborde des deux côtés */
+  gap: 2px;
+  font-family: var(--font-secondary);
+  font-size: var(--caption-size); /* Figma : New web typeramp/Caption */
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.agence-item--left .agence-item__caption {
+  align-items: flex-start;
+}
+
+.agence-item__role {
+  color: var(--light-muted); /* Figma : typography/secondary */
+}
+
+/* ─── Survol : le visuel grandit, comme sur la hero de l'accueil (hero-visual.css) ── */
+
+/* Même effet pour l'élément désigné par le scroll (scripts/views/about.js). */
+.agence-item.is-active {
+  z-index: 1;
+}
+
+.agence-item.is-active .agence-item__frame {
+  transform: scale(1.03);
+}
+
+.agence-item:focus-visible {
+  z-index: 1;
+}
+
+.agence-item:focus-visible .agence-item__frame {
+  transform: scale(1.03);
+  outline: 1px solid var(--light);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .agence-item:hover {
+    z-index: 1;
+  }
+
+  .agence-item:hover .agence-item__frame {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agence-item__frame {
+    transition: none;
+  }
+}
+
+/* Pas de mobile dans la maquette : les éléments se rangent sur deux colonnes. */
+@media (max-width: 720px) {
+  .agence-item {
+    position: static;
+    justify-self: center;
+    width: min(100%, calc(var(--w) * 0.7px));
+    height: auto;
+  }
+
+  .agence-item__frame {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--w) / var(--h);
+  }
+
+  .agence-item__caption {
+    position: static;
+    width: auto;
+    margin-top: 8px;
+  }
+}

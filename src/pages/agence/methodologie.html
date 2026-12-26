@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Notre méthodologie — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
+      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
+      touche Échap qu'un cas client).
+    -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Notre méthodologie">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <h1 class="visually-hidden" id="modale-title">Notre méthodologie</h1>
+
+        <div class="methode">
+          <div class="methode__media">
+            <video class="methode__video" src="https://res.cloudinary.com/fh41f4df/video/upload/v1798303319/logo-orem-morph.mp4" data-autoplay muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+          </div>
+
+          <ol class="methode__steps">
+            <li class="methode__step">
+              <h2 class="methode__title">I. Rencontre</h2>
+              <p class="methode__text">Nous prenons le temps de découvrir votre entreprise, votre métier et vos ambitions. Ce premier échange permet de comprendre votre situation et d’identifier les opportunités qui s’offrent à vous.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">II. Cadrage du projet</h2>
+              <p class="methode__text">Nous définissons ensemble vos besoins, vos objectifs et les enjeux de votre image et de votre présence numérique. Cette réflexion pose les fondations stratégiques de l’ensemble du projet.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">III. Identité visuelle</h2>
+              <p class="methode__text">Nous concevons une identité singulière et cohérente, à la hauteur de votre entreprise. Logo, typographies, couleurs et principes graphiques sont réunis dans une charte de référence.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">IV. Identité éditoriale et stratégique</h2>
+              <p class="methode__text">Nous définissons votre positionnement, vos messages et votre manière de prendre la parole. Votre marque se dote d’un discours distinctif, cohérent avec ses ambitions et pertinent pour ses publics.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">V. Arborescence du site</h2>
+              <p class="methode__text">Nous organisons les contenus et la navigation de votre futur site pour répondre aux attentes de vos visiteurs, faciliter l’accès à l’information et les orienter naturellement vers vos objectifs.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">VI. Conception des wireframes</h2>
+              <p class="methode__text">Nous structurons chaque page avant d’en définir l’apparence. Cette étape permet de valider la hiérarchie des informations, les parcours utilisateurs et les mécanismes de conversion.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">VII. Design et prototypage</h2>
+              <p class="methode__text">Votre identité prend vie à travers des interfaces pensées dans les moindres détails. Un prototype interactif vous permet de découvrir l’expérience de votre futur site avant son développement.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">VIII. Développement</h2>
+              <p class="methode__text">Nous donnons vie aux maquettes en développant un site performant, responsive et administrable en toute autonomie, avec une attention particulière portée à la qualité de l’expérience utilisateur.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">IX. Optimisation du référencement</h2>
+              <p class="methode__text">Nous optimisons la structure, les contenus et les performances de votre site pour renforcer sa visibilité auprès des moteurs de recherche et des nouvelles interfaces de recherche propulsées par l’IA.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">X. Mise en ligne</h2>
+              <p class="methode__text">Après une série de vérifications techniques et fonctionnelles, votre site est officiellement publié. Nous vous transmettons les outils et les connaissances nécessaires à sa prise en main.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">XI. Deux mois de suivi inclus</h2>
+              <p class="methode__text">Notre travail ne s’arrête pas à la livraison. Pendant deux mois, nous analysons vos premiers résultats, échangeons avec vous et identifions les améliorations à privilégier.</p>
+            </li>
+            <li class="methode__step">
+              <h2 class="methode__title">XII. Accompagnement personnalisé</h2>
+              <p class="methode__text">Au-delà du projet initial, nous pouvons vous accompagner durablement dans l’évolution de votre marque et de votre présence numérique, au rythme de vos besoins et de vos nouvelles ambitions.</p>
+            </li>
+          </ol>
+        </div>
+        <!-- @include modale-cta -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

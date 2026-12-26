@@ -20,6 +20,15 @@
   font-display: swap;
 }
 
+/* Lexend Deca Regular (Google Fonts, licence OFL) : sous-ensemble latin, champs de formulaire */
+@font-face {
+  font-family: 'Lexend Deca';
+  src: url('/fonts/lexend-deca-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Lexend Deca Light (Google Fonts, licence OFL) : sous-ensemble latin, accents français compris */
 @font-face {
   font-family: 'Lexend Deca';

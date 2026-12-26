@@ -94,6 +94,7 @@ export function initLogoHover() {
 
 // ─── Masquage au scroll ──────────────────────────────────────────────────────
 // Le header remonte hors de l'écran quand on descend et revient dès qu'on remonte.
+// Sauf sur Contact, où il reste affiché.
 
 const TOP_ZONE = 80 // px : près du haut de page, le header reste affiché
 const TOLERANCE = 6 // px : ignore les micro-scrolls (trackpad, rebond iOS)
@@ -139,7 +140,7 @@ function onScroll() {
   const delta = y - lastY
   if (Math.abs(delta) < TOLERANCE) return
 
-  setHidden(delta > 0 && y > TOP_ZONE)
+  setHidden(delta > 0 && y > TOP_ZONE && header.dataset.page !== 'contact')
   lastY = y
 }
 

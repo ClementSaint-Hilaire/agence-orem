@@ -190,8 +190,22 @@ export const modalCloseTransition = {
 
     if (reducedMotion) return gsap.to([current.container, backdrop], { autoAlpha: 0, duration: SHORT })
 
-    return gsap
-      .timeline()
+    const timeline = gsap.timeline()
+
+    // Seul ce qui est à l'écran redescend. Sans cette découpe, le contenu déjà lu, au-dessus de
+    // l'écran, y reviendrait pendant la descente : la modale semblerait remonter jusqu'en haut.
+    // La coupe reprend les côtés et les coins arrondis de la modale.
+    const card = current.container.querySelector('.case')
+    const sheet = card.getBoundingClientRect()
+    if (sheet.top < 0) {
+      const box = current.container.getBoundingClientRect()
+      const radius = parseFloat(getComputedStyle(card).borderTopLeftRadius)
+      const clip = (r) =>
+        `inset(${-box.top}px ${box.right - sheet.right}px 0px ${sheet.left - box.left}px round ${r}px ${r}px 0px 0px)`
+      timeline.fromTo(current.container, { clipPath: clip(0) }, { clipPath: clip(radius), duration: 0.25, ease: 'power2.out' }, 0)
+    }
+
+    return timeline
       .to(current.container, { y: () => innerHeight, duration: 0.6, ease: 'power3.in' }, 0)
       .to(backdrop, { autoAlpha: 0, duration: 0.6, ease: 'power2.inOut' }, 0.15)
   },

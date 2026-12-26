@@ -20,6 +20,11 @@
   background: none; /* le fond, c'est la page floutée */
 }
 
+/* Les autres modales (Agence, questionnaire) sont posées plus haut qu'un cas client. */
+[data-barba-namespace='travaux']:is(.modale-page, .quiz-page) {
+  --case-gap: 64px;
+}
+
 .case {
   position: relative; /* repère du rail du bouton fermer (case-head) */
   overflow: clip; /* et non hidden, qui empêcherait le bouton fermer de rester à l'écran (sticky) */
@@ -35,6 +40,20 @@
   gap: var(--case-padding);
   padding: 128px var(--case-padding) 0;
   background: var(--dark); /* Figma : background/primary */
+}
+
+/* Ordinateur : contour de toutes les modales, et de l'aperçu du cas suivant (le haut d'une modale). */
+@media (min-width: 721px) {
+  .case,
+  .case-next,
+  .case-next__floor {
+    border: 1px solid #0c0c0c;
+  }
+
+  /* L'aperçu se prolonge sous la fin de la page (.case-next__floor) : pas de trait entre les deux. */
+  .case-next {
+    border-bottom: 0;
+  }
 }
 
 /* Pas de tablette ni de mobile dans la maquette : on resserre marges et arrondis. */

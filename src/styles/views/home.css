@@ -27,10 +27,25 @@
   margin-inline: calc(var(--space) * -1);
 }
 
-/* Cartes empilées (encadrées sur écran tactile) : même écart qu'avec les bords. */
+/* Entre les expertises et la faq : moitié moins d'écart que sur les autres pages
+   (64 + 64 px au lieu de 128 + 128). */
+[data-barba-namespace='home'] .expertises {
+  padding-bottom: 64px;
+}
+
+[data-barba-namespace='home'] .faq {
+  padding-top: 64px;
+}
+
 @media (max-width: 720px) {
+  /* Cartes empilées (encadrées sur écran tactile) : même écart qu'avec les bords. */
   [data-barba-namespace='home'] .expertises__list {
     row-gap: var(--space);
+  }
+
+  /* Même moitié sur petit écran : 48 + 64 px au lieu de 96 + 128. */
+  [data-barba-namespace='home'] .expertises {
+    padding-bottom: 48px;
   }
 }
 
