@@ -1,6 +1,8 @@
 /*
   Lien souligné au survol (navbar, légendes de l'accueil) : texte, 5 px d'espace, trait de 1 px.
-  Le trait se dessine de gauche à droite, puis repart vers la droite.
+  À la souris, c'est le curseur du site qui devient ce trait (components/cursor, .has-cursor) :
+  celui du CSS ne sert qu'au clavier (focus), au toucher et sans JS. Il se dessine alors de
+  gauche à droite, puis repart vers la droite.
 */
 .link-line {
   position: relative;
@@ -24,7 +26,7 @@
 }
 
 @media (hover: hover) {
-  .link-line:hover::after {
+  :root:not(.has-cursor) .link-line:hover::after {
     transform: scaleX(1);
     transform-origin: left;
   }
@@ -34,4 +36,27 @@
   .link-line::after {
     transition: none;
   }
+}
+
+/*
+  Zone de clic élargie (invisible) : chaque bouton / lien-bouton déborde de --hit-extend de
+  chaque côté (≈ 40 px en plus au total) sans changer sa taille visible. Le pseudo-élément
+  ::before capte le clic ; il n'a aucun rendu. Les cartes (project-card, case…) sont exclues.
+*/
+:root {
+  --hit-extend: 20px;
+}
+
+:where(button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .annonces__cta, .annonces__quiz, .quiz__option, .quiz__cta) {
+  position: relative;
+}
+
+:where(button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .annonces__cta, .annonces__quiz, .quiz__option, .quiz__cta)::before {
+  content: '';
+  position: absolute;
+  /* --hit-t/r/b/l : posés par core/hit-areas.js, réduits entre deux boutons voisins */
+  top: calc(var(--hit-t, var(--hit-extend)) * -1);
+  right: calc(var(--hit-r, var(--hit-extend)) * -1);
+  bottom: calc(var(--hit-b, var(--hit-extend)) * -1);
+  left: calc(var(--hit-l, var(--hit-extend)) * -1);
 }

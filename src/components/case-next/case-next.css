@@ -3,13 +3,17 @@
   en aplat noir, avec son texte. La page s'arrête à son bas : en fin de scroll, il est
   coupé par le bas de l'écran.
 
-  Il est noir comme le fond du site (body, styles/base/reset.css) et assez haut pour que
-  le rebond en fin de page (overscroll) le prolonge sans rupture.
+  Il est noir comme le fond du site (body, styles/base/reset.css).
 */
+.case-next,
+.case-next__floor {
+  --next-height: clamp(320px, 50vh, 560px);
+}
+
 .case-next {
   display: grid;
   place-items: center;
-  height: clamp(320px, 50vh, 560px);
+  height: var(--next-height);
   margin-top: var(--case-gap); /* 128 px sous la modale */
   border-radius: var(--case-radius) var(--case-radius) 0 0;
   background: var(--dark); /* Figma : background/primary */
@@ -24,7 +28,34 @@
   letter-spacing: -0.01em;
 }
 
-/* Survol (ou focus clavier) de tout l'aperçu : le texte se souligne (styles/base/links.css). */
+/*
+  Prolongement sous la fin de la page. Quand on tire au-delà du bas, le navigateur fait
+  rebondir la page et montre ce qu'il y a dessous : sans lui, le fond flouté, comme un vide.
+  On ne peut pas allonger l'aperçu lui-même (la page s'allongerait d'autant) : c'est une
+  copie de sa forme, fixée en bas de l'écran, derrière la page. En fin de scroll, elle est
+  exactement cachée par l'aperçu ; pendant le rebond, l'aperçu monte et elle apparaît
+  dessous, dans sa continuité. Affichée seulement en fin de page (.is-visible,
+  scripts/views/travaux.js) : plus haut, elle se verrait entre la modale et l'aperçu.
+*/
+.case-next__floor {
+  position: fixed;
+  right: var(--case-margin);
+  bottom: 0;
+  left: var(--case-margin);
+  z-index: -1; /* derrière la page, devant le fond flouté */
+  height: var(--next-height);
+  border-radius: var(--case-radius) var(--case-radius) 0 0;
+  background: var(--dark);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.case-next__floor.is-visible {
+  visibility: visible;
+}
+
+/* Survol (ou focus clavier) de tout l'aperçu : le texte se souligne (styles/base/links.css).
+   À la souris, c'est le curseur du site qui devient ce trait (components/cursor). */
 .case-next:focus-visible {
   outline: none;
 }
@@ -35,7 +66,7 @@
 }
 
 @media (hover: hover) {
-  .case-next:hover .link-line::after {
+  :root:not(.has-cursor) .case-next:hover .link-line::after {
     transform: scaleX(1);
     transform-origin: left;
   }

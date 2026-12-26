@@ -16,14 +16,17 @@ npm run preview   # sert dist/ en local
 agence-orem/
 ├── public/                        copié tel quel à la racine du site
 │   ├── images/projets/alpha/…     → /images/projets/alpha/cover.jpg
+│   ├── travaux/<dossier>/…        visuels, vidéos et pages intégrées des cas clients, numérotés dans l'ordre
 │   ├── images/home/…              visuels et fragments du logo de l'accueil
 │   ├── fonts/                     → /fonts/…
+│   ├── cursor.svg                 flèche du curseur
 │   └── favicon.svg
 │
 ├── src/
 │   ├── pages/                     1 fichier = 1 URL
 │   │   ├── index.html             → /
 │   │   ├── a-propos.html          → /a-propos.html
+│   │   ├── realisations.html      → /realisations.html : la section projets-fav seule, avec le filtre « Archives »
 │   │   ├── projets/alpha.html     → /projets/alpha.html
 │   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
 │   │
@@ -31,7 +34,10 @@ agence-orem/
 │   │   ├── head/                  <meta>, CSS et JS du site
 │   │   ├── header/                navbar (trait du lien actif, masquage au scroll : header.js)
 │   │   ├── transition-layers/     rideau + calque du morphing
+│   │   ├── cursor/                curseur du site : flèche, étiquette au-dessus d'un [data-cursor] (avec son JS)
 │   │   ├── media/                 visuel (image), élément partagé possible
+│   │   ├── media-video/           vidéo muette en boucle, jouée à l'écran seulement (même cadre que media)
+│   │   ├── media-embed/           page HTML intégrée (iframe) : maquette interactive, scène 3D…
 │   │   ├── project-card/          carte de projet : visuel, nom, résumé (utilise media)
 │   │   ├── projets-fav/           section « projets favoris » : filtres, grille / liste (avec son JS)
 │   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
@@ -54,7 +60,7 @@ agence-orem/
 └── vite.config.js
 ```
 
-Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `projet`, `travaux`, `about`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
 
 ## Composants HTML
 
@@ -64,7 +70,9 @@ Dans une page ou dans un autre composant :
 <!-- @include project-card slug="alpha" href="/projets/alpha.html" src="/images/projets/alpha/cover.jpg" title="Alpha" description="Identité · Site web" -->
 ```
 
-Cette ligne insère `src/components/project-card/project-card.html`. Chaque `{{ slug }}`, `{{ title }}`, etc. y est remplacé par la valeur passée. Une prop absente devient une chaîne vide.
+Cette ligne insère `src/components/project-card/project-card.html`. Chaque `{{ slug }}`, `{{ title }}`, etc. y est remplacé par la valeur passée. Une prop absente devient une chaîne vide, ou la valeur par défaut écrite dans le composant : `{{ heading ?? h2 }}`.
+
+Un passage du composant entre `<!-- @if archives -->` et `<!-- @endif -->` n'est inséré que si la prop `archives` est passée (et non vide). Ces blocs ne s'imbriquent pas.
 
 - Un composant peut en inclure un autre : `project-card` inclut `media`, par exemple.
 - L'inclusion peut s'écrire sur plusieurs lignes.
@@ -91,6 +99,7 @@ Créez un `.html` dans `src/pages/`. Le build le prend en compte automatiquement
       …
     </main>
     <!-- @include transition-layers -->
+    <!-- @include cursor -->
   </body>
 </html>
 ```
@@ -98,7 +107,7 @@ Créez un `.html` dans `src/pages/`. Le build le prend en compte automatiquement
 - `data-barba-namespace` choisit la vue (JS et CSS) et le lien actif du menu (`data-nav` dans le header).
 - `data-title` est le texte affiché sur le rideau.
 
-Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` (ex. `cover.webp`). Ajoutez ensuite sa carte (`project-card`) sur la page qui liste les projets. Sur l'accueil, les cartes sont dans `src/components/projets-fav/projets-fav.html` : chaque `<li data-category="…">` porte le ou les secteurs qui le font apparaître avec les filtres. En affichage liste, la vignette est suivie des autres images du projet : listez-les dans `data-gallery="/images/projets/<slug>/1.webp /images/projets/<slug>/2.webp …"` sur le même `<li>` (sans cet attribut, la vignette est répétée, comme dans la maquette).
+Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` (ex. `cover.webp`). Ajoutez ensuite sa carte (`project-card`) sur la page qui liste les projets. Les cartes de l'accueil et de la page Réalisations sont dans `src/components/projets-fav/projets-fav.html` : chaque `<li data-category="…">` porte le ou les secteurs qui le font apparaître avec les filtres. La page Réalisations (`<!-- @include projets-fav heading="h1" archives="true" -->`) ajoute le filtre « Archives » : un projet archivé porte `archives` dans `data-category` et se place dans le bloc `@if archives` de la liste, pour ne pas apparaître sur l'accueil. En affichage liste, la vignette est suivie des images de la galerie de son cas (un cas sans galerie ne montre que sa vignette) et le survol ne fait rien. En grille, au survol d'une carte, les images de la galerie de son cas (`.case-gallery` de `src/pages/travaux/<slug>.html`, lues au premier survol) défilent dans le visuel, une toutes les 0,5 s (`INTERVAL` dans `src/components/project-card/project-card.js`) : rien à renseigner, et un cas sans galerie garde sa couverture.
 
 ## Accueil
 
@@ -107,21 +116,37 @@ Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` 
 - Chaque visuel est un `<!-- @include hero-visual … -->`. `x`, `y`, `w`, `h` sont les valeurs de la maquette (1500 × 800, comptées depuis le centre). Le CSS les met à l'échelle de l'écran.
 - `corner` : coin où se pose le fragment (`tl`, `tr`, `bl`, `br`). Le visuel s'ouvre depuis ce coin, et grandit depuis ce coin au survol (×1,03, variable `--hover-scale`).
 - `href` : URL du cas d'étude. `label` : nom du projet, qui sert de texte alternatif à l'image et donc de nom au lien.
-- Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol.
+- Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol : à la souris, c'est le curseur du site qui se transforme en ce trait (`components/cursor`).
 - `data-depth` : intensité de la parallaxe (1 = référence). On peut le mettre aussi sur le titre et les légendes.
 - Avec « Réduire les animations » activé ou sans JS, la composition finale s'affiche directement.
 
 ## Cas clients (`/travaux/<slug>.html`)
 
-Maquette Figma « /travaux/{travaux} ». Un cas client s'affiche comme une **modale** : un cadre arrondi à 32 px des bords de l'écran sur les côtés et à 128 px au-dessus et au-dessous, qui monte du bas de l'écran et se pose sur la page d'où l'on vient, floutée. On fait défiler la modale ; le fond reste fixe. Le bouton fermer (en haut à droite, il reste à l'écran pendant le scroll) et la touche Échap ramènent à cette page, au même endroit et dans le même état (filtres, scroll). En bas, après 128 px, le haut de la modale suivante dépasse : « Voir le cas client suivant ».
+Maquette Figma « /travaux/{travaux} ». Un cas client s'affiche comme une **modale** : un cadre arrondi à 64 px des bords de l'écran sur les côtés et à 128 px au-dessus et au-dessous, qui monte du bas de l'écran et se pose sur la page d'où l'on vient, floutée. On fait défiler la modale ; le fond reste fixe. Le bouton fermer (en haut à droite, il reste à l'écran pendant le scroll) et la touche Échap ramènent à cette page, au même endroit et dans le même état (filtres, scroll). En bas, après 128 px, le haut de la modale suivante dépasse : « Voir le cas client suivant ».
 
-Chaque carte de l'accueil (`projets-fav`) ouvre son cas. Il y a une page par projet de l'accueil, avec les textes et cadres vides de la maquette.
+Chaque carte de l'accueil (`projets-fav`) ouvre son cas. Il y a une page par projet de l'accueil ; les textes sont encore ceux de la maquette (lorem ipsum). Les visuels viennent de `public/travaux/<dossier>/`, dans l'ordre de leur numéro ; le n° 1, identique à la couverture, n'est pas repris. Verdon n'a pas encore de visuels : ses cadres restent vides. Bund Médias a sa page (entre Maison & Cinéma et Huchet-Demorge dans « cas suivant »), mais pas encore de carte sur l'accueil.
 
 **Ajouter un cas client :** copiez une page de `src/pages/travaux/`, puis changez :
 - `case-head` : `title`, `src` (visuel d'en-tête, au format de la carte, 358,5 × 242,32) ;
-- les `case-section` (`title`, `text`) et les `case-gallery` (`wide`, `left`, `right` : chemins des images ; `wide-alt`… : textes alternatifs). Une image non fournie laisse son cadre vide ;
+- les `case-section` (`title`, `text`) et, sous chacun, sa galerie (voir ci-dessous) ;
 - `case-quote` (`quote`, `name`, `role`) ;
 - `case-next` : le cas suivant (`slug`, `title`). Mettez aussi à jour le `case-next` du cas précédent.
+
+**Galerie d'un cas client.** Une grille de deux colonnes, écrite dans la page. Chaque visuel prend toute la largeur (`case-gallery__wide`, 1620 × 1095) ou une colonne (`case-gallery__square`, carré ; `case-gallery__half`, au format du grand) ; deux visuels d'une colonne se placent côte à côte. Un visuel d'un autre format est recadré pour remplir son cadre.
+
+```html
+<div class="case-gallery">
+  <!-- @include media src="/travaux/bund/2.webp" alt="" loading="lazy" class="case-gallery__square" -->
+  <!-- @include media src="/travaux/bund/3.webp" alt="" loading="lazy" class="case-gallery__square" -->
+  <!-- @include media-video src="/travaux/bund/4.webm" class="case-gallery__wide" -->
+  <!-- @include media-embed src="/travaux/laparenthese/carte-cadeau.html" title="Carte cadeau – La Parenthèse" class="case-gallery__wide" -->
+</div>
+```
+
+- Les vidéos (`media-video`) ne se chargent qu'à l'approche, jouent à l'écran et se mettent en pause en le quittant (`scripts/core/videos.js`). Avec « Réduire les animations », elles ne démarrent pas seules : leurs commandes s'affichent.
+- Les pages intégrées (`media-embed`) se chargent à l'approche. Plus hautes que leur cadre, elles l'allongent à leur hauteur. Sur mobile, elles reçoivent `?layout=compact`, puis le message `{ type: 'case-embed:layout', compact }` à chaque changement (`scripts/core/embeds.js`).
+- Un chemin qui contient `&` (`maison&cinema`) s'écrit `&amp;` dans le HTML.
+- `<!-- @include case-gallery wide="…" left="…" right="…" -->` donne la galerie de la maquette (un grand visuel, deux carrés). Sans images, ses cadres restent vides, en gris clair.
 
 Comment ça marche : la page quittée n'est pas détruite, elle est « garée » derrière la modale (`scripts/core/modal-backdrop.js`) puis remise en place à la fermeture. En arrivée directe sur un cas client, le fond est son visuel d'en-tête, flouté. Le flou et l'assombrissement se règlent avec `--backdrop-blur` et `--backdrop-shade` (`transition-layers.css`).
 
@@ -134,7 +159,7 @@ Comment ça marche : la page quittée n'est pas détruite, elle est « garée »
 
 | Navigation | Transition |
 | --- | --- |
-| Vers, entre ou depuis un cas client (vue `travaux`) | **modal** : comme une vraie modale, elle monte du bas de l'écran pendant que la page se floute, et redescend à la fermeture (la page revient telle quelle). L'aperçu du cas suivant monte jusqu'à son en-tête, qui apparaît en fondu. Aussi avec « Réduire les animations », en fondus |
+| Vers, entre ou depuis un cas client (vue `travaux`) | **modal** : comme une vraie modale, elle monte du bas de l'écran pendant que la page se floute, et redescend à la fermeture (la page revient telle quelle). L'aperçu du cas suivant monte en haut, comme un défilement, et s'efface sur son en-tête. Aussi avec « Réduire les animations », en fondus |
 | Premier chargement du site | **first-load** : écran noir, puis entrée de la page sans glissement (d'un coup sur l'accueil, qui démarre sur le logo ; en fondu ailleurs). La navbar arrive une fois l'animation d'entrée terminée |
 | Un même `data-shared="x"` est présent sur la page quittée **et** sur la suivante | **shared-element** : le visuel se transforme en sa version sur la page suivante |
 | Tout le reste | **curtain** : rideau avec le nom de la page |
@@ -149,6 +174,7 @@ Pour un visuel, le composant `media` pose `data-shared` à votre place : `<!-- @
 | `data-reveal` | Apparaît (fondu + montée) à l'arrivée |
 | `data-scroll-reveal` | Apparaît au scroll (vue projet) |
 | `data-barba-prevent` | Lien qui recharge la page normalement |
+| `data-cursor="texte"` | Au survol, à la souris, le curseur devient une étiquette portant ce texte (ex. « découvrir » sur les cartes d'expertises). `data-cursor=""` : il reste une flèche |
 
 **JS d'une vue.** Créez `src/scripts/views/xxx.js`, puis déclarez-le dans `views` de `src/scripts/core/page.js`. Il s'exécute dans le `gsap.context()` de la page. Ses tweens, ScrollTriggers et SplitText sont donc annulés automatiquement quand on quitte la page. Renvoyez une fonction pour retirer vos propres écouteurs d'événements.
 

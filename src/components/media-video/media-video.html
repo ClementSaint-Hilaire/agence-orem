@@ -1,0 +1,11 @@
+<!--
+  Vidéo muette, en boucle, dans le cadre d'un visuel (même rendu que le composant media).
+  Props : src (.webm, .mp4), class.
+
+  Elle ne se charge et ne joue qu'une fois à l'écran, et se met en pause quand elle en sort
+  (scripts/core/videos.js). Avec « Réduire les animations », elle ne démarre pas seule :
+  ses commandes s'affichent.
+-->
+<div class="media {{ class }}">
+  <video src="{{ src }}" muted loop playsinline preload="none" disablepictureinpicture data-autoplay aria-hidden="true"></video>
+</div>

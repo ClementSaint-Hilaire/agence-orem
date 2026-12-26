@@ -1,0 +1,90 @@
+/*
+  Curseur du site (cursor.html, cursor.js).
+
+  Sans JS, sur écran tactile, ou tant que la souris n'a pas bougé : le pointeur natif, avec
+  la même flèche. Le point chaud (1, 1) est la pointe de la flèche.
+  Dès que la souris bouge, cursor.js pose .has-cursor sur <html> : le pointeur natif est
+  masqué partout et .cursor prend le relais.
+*/
+html {
+  cursor: url('/cursor.svg') 1 1, auto;
+}
+
+/* !important : l'emporte sur tous les cursor: pointer du site (liens, boutons…). */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+/* Sans position ni transform : .cursor ne doit pas isoler ses calques (empilement), sinon le
+   second ne pourrait pas se fondre dans la page. */
+.cursor {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Sans transition : quand il disparaît, le pointeur natif apparaît au même endroit. */
+.cursor.is-visible {
+  visibility: visible;
+}
+
+/* Au-dessus de tout : cartes, rideau des transitions (20), morphing (25), navbar (30).
+   cursor.js les place sur la souris (transform) et trace la forme autour. */
+.cursor__layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  will-change: transform;
+}
+
+/* Ombre portée au-dessus d'un élément cliquable : --shadow de 0 à 1, posée par cursor.js. */
+.cursor__layer:not(.cursor__layer--blend) {
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / calc(var(--shadow, 0) * 0.3)));
+}
+
+/* La forme sous un lien qui se fond dans la page : même mode que lui (cursor.js le recopie),
+   pour que le curseur devienne son trait tel qu'il s'affiche. Opacité : cursor.js. */
+.cursor__layer--blend {
+  opacity: 0;
+  mix-blend-mode: difference;
+}
+
+/* La forme : flèche, étiquette, trait d'un lien, ou entre deux (tracé, couleurs et épaisseur
+   du trait : cursor.js). Ces couleurs-ci sont celles de la flèche et de l'étiquette. */
+.cursor__shape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  overflow: visible;
+}
+
+.cursor__path {
+  fill: var(--dark);
+  stroke: var(--white);
+}
+
+/* Le texte de l'étiquette, sur la forme. Figma : curseur « découvrir » des expertises.
+   Sa boîte donne la taille de l'étiquette : largeur paire (cursor.js) et hauteur paire,
+   centrée, l'étiquette tombe sur les pixels et son trait de 0,5 px reste net.
+   Sa position et son opacité suivent la forme (cursor.js). */
+.cursor__label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px; /* LABEL_HEIGHT dans cursor.js */
+  padding: 0 8px;
+  color: var(--light);
+  font-family: var(--font-primary);
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  translate: -50% -50%;
+  opacity: 0;
+}

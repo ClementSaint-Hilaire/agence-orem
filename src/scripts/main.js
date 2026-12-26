@@ -7,11 +7,14 @@ import { SplitText } from 'gsap/SplitText'
 import { isMounted, mountPage, unmountPage } from './core/page.js'
 import { reducedMotion } from './core/motion.js'
 import { initHeaderScroll, pauseHeaderScroll, updateNav } from '@/components/header/header.js'
+import { initCursor, lockCursor } from '@/components/cursor/cursor.js'
+import { initHitAreas, updateHitAreas } from './core/hit-areas.js'
 import { firstLoadTransition } from './transitions/first-load.js'
 import { sharedElementTransition } from './transitions/shared-element.js'
 import { curtainTransition } from './transitions/curtain.js'
 import { fadeTransition } from './transitions/fade.js'
 import { modalTransitions } from './transitions/modal.js'
+import './debug-close.js' // TEMPORAIRE : diagnostic du saut à la fermeture d'un cas client
 
 gsap.registerPlugin(Flip, ScrollTrigger, SplitText)
 
@@ -21,12 +24,22 @@ history.scrollRestoration = 'manual'
 // Le header se masque en descendant, revient en remontant.
 initHeaderScroll()
 
+// Le curseur du site, à la souris : flèche, ou étiquette au-dessus d'un [data-cursor].
+initCursor()
+
+// Zone de clic élargie des boutons, réduite quand deux boutons voisins se chevauchent.
+initHitAreas()
+
 // ─── Cycle de vie des pages (valable pour toutes les transitions) ───────────
 
 // Pendant une transition, le header reste affiché : les sauts de scroll
 // (retour en haut, recentrage du visuel partagé) ne doivent pas le masquer.
 barba.hooks.before(() => pauseHeaderScroll(true))
 barba.hooks.after(() => pauseHeaderScroll(false))
+
+// Pendant une transition, le curseur reste une flèche : la page change sous la souris.
+barba.hooks.before(() => lockCursor(true))
+barba.hooks.after(() => lockCursor(false))
 
 // L'ancienne page a fini de sortir : on coupe ses animations et ScrollTriggers,
 // et on la masque pour qu'elle ne pousse pas la nouvelle vers le bas.
@@ -41,11 +54,14 @@ barba.hooks.beforeEnter(async ({ next, trigger }) => {
   const firstLoad = trigger === 'barba'
   if (firstLoad) await document.fonts.ready // SplitText doit découper avec la police finale
   // La page gardée derrière une modale revient déjà montée, dans l'état où on l'a laissée.
-  if (!isMounted(next.container)) mountPage(next.container)
+  if (!isMounted(next.container)) mountPage(next.container, { firstLoad })
   updateNav(next.namespace, { animate: !firstLoad })
 })
 
-barba.hooks.afterEnter(() => ScrollTrigger.refresh())
+barba.hooks.afterEnter(() => {
+  ScrollTrigger.refresh()
+  updateHitAreas()
+})
 
 // ─── Transitions ─────────────────────────────────────────────────────────────
 // Premier chargement : first-load (écran noir, puis entrée de la page, puis navbar).

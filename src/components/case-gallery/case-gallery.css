@@ -1,6 +1,13 @@
-/* Visuels d'un cas client (Figma « Frame 38728 ») : grand visuel (1620 × 1095), puis deux carrés */
+/*
+  Visuels d'un cas client (Figma « Frame 38728 ») : une grille de deux colonnes.
+  Chaque visuel prend la largeur ou une colonne, selon sa classe :
+  - case-gallery__wide    toute la largeur, au format 1620 × 1095
+  - case-gallery__square  une colonne, carré
+  - case-gallery__half    une colonne, au format du grand (1620 × 1095)
+  Les visuels plus ou moins larges que leur cadre y sont recadrés (object-fit: cover).
+*/
 .case-gallery {
-  --placeholder: var(--light); /* Figma : cadres vides en typography/primary */
+  --placeholder: var(--dark-secondary); /* le temps qu'un visuel arrive : la couleur du cadre, pas un aplat clair */
 
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -11,6 +18,11 @@
   border-radius: 0;
 }
 
+/* Cadre vide, faute de visuel : gris clair, comme dans la maquette (typography/primary) */
+.case-gallery .media:has(> img[src='']) {
+  --placeholder: var(--light);
+}
+
 .case-gallery__wide {
   grid-column: 1 / -1;
   aspect-ratio: 1620 / 1095;
@@ -18,4 +30,8 @@
 
 .case-gallery__square {
   aspect-ratio: 1;
+}
+
+.case-gallery__half {
+  aspect-ratio: 1620 / 1095;
 }

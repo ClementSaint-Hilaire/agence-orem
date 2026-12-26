@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Mon image est-elle à niveau ? — Orem" description="Huit questions pour savoir si votre image est à la hauteur de votre entreprise." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!--
+      Questionnaire ouvert depuis la section « annonces » de l'accueil.
+      namespace « travaux » : il s'affiche comme un cas client, en modale par-dessus la page
+      d'où l'on vient (mêmes transitions, même bouton fermer, même touche Échap).
+    -->
+    <main class="quiz-page" data-barba="container" data-barba-namespace="travaux" data-title="Diagnostic">
+      <!-- @include quiz -->
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

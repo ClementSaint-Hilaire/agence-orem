@@ -17,6 +17,9 @@
   --gutter: clamp(20px, 4vw, 56px);
   --radius: 14px;
 
+  /* Accueil et Réalisations : marge latérale et écart entre les colonnes. */
+  --space: 20px;
+
   --font: ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   --font-primary: 'Trykker', Georgia, serif; /* Figma : font/familly/Primary */
   --font-secondary: 'Lexend Deca', var(--font); /* Figma : font/familly/Secondary */

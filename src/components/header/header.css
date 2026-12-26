@@ -15,6 +15,16 @@
   mix-blend-mode: difference; /* lisible sur la page claire comme sur le rideau sombre */
 }
 
+/* La bande transparente entre le logo et les liens laisse passer les clics vers la page
+   (ex. les barres du carrousel « annonces »). */
+.site-header {
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
 /* Premier chargement : cachée jusqu'à la fin de l'entrée de la page (header.js) */
 .is-loading .site-header {
   visibility: hidden;
@@ -25,6 +35,17 @@
   transition:
     opacity 0.5s,
     visibility 0.5s;
+}
+
+/* Une page peut changer la marge de la navbar (data-page, posé par header.js) : elle glisse
+   jusqu'à la nouvelle marge au rythme du rideau (power4.inOut, scripts/core/motion.js). */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition:
+      opacity 0.5s,
+      visibility 0.5s,
+      padding-inline 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  }
 }
 
 .is-modal .site-header {
@@ -64,6 +85,12 @@
   opacity: 0;
 }
 
+/* Survolé à la souris, le lien actif reçoit déjà ce trait du curseur du site (components/cursor),
+   au même endroit : en mix-blend-mode: difference, les deux traits superposés s'annuleraient. */
+.has-cursor .nav-link:hover > .nav-indicator {
+  visibility: hidden;
+}
+
 /* ─── Séparateur et CTA ─────────────────────────────────────────────────── */
 
 .nav-divider {
@@ -74,7 +101,8 @@
   display: flex;
   align-items: center;
   height: 26px;
-  padding: 0 16px;
+  /* Padding horizontal = padding vertical : l'espace laissé au-dessus et au-dessous du texte (1lh) */
+  padding: 0 calc((26px - 1lh) / 2);
   background: var(--white);
   color: var(--black);
 }

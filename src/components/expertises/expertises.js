@@ -3,18 +3,24 @@ import { SplitText } from 'gsap/SplitText'
 import { ease, reducedMotion } from '@/scripts/core/motion.js'
 
 /**
- * Section « expertises » (expertises.html) : apparition au scroll, comme projets-fav.
+ * Section « expertises » (expertises.html).
  *
- * - En-tête : le titre monte mot à mot, puis l'accroche apparaît.
- * - Cartes : le nom et le texte montent quand ils arrivent à l'écran. Sur écran tactile,
- *   où le fond, le cadre et les livrables sont affichés d'emblée, ils apparaissent aussi.
+ * - Apparition au scroll, comme projets-fav : le titre monte mot à mot, puis l'accroche ;
+ *   le nom et le texte de chaque carte montent quand ils arrivent à l'écran. Sur écran
+ *   tactile, où le fond, le cadre et les livrables sont affichés d'emblée, ils apparaissent aussi.
  *
- * Le survol est en CSS (expertises.css). Montée par scripts/core/page.js dans le
- * gsap.context() de la page : tout est créé ici d'un coup, donc annulé avec elle.
+ * Le survol est en CSS (expertises.css) ; l'étiquette « découvrir » qui remplace le pointeur
+ * sur une carte est le curseur du site (data-cursor, components/cursor). Montée par
+ * scripts/core/page.js dans le gsap.context() de la page : les animations sont annulées avec elle.
  */
-export default function expertises(section) {
-  if (reducedMotion) return
 
+export default function expertises(section) {
+  if (!reducedMotion) scrollReveal(section)
+}
+
+// ─── Apparition au scroll ────────────────────────────────────────────────────
+
+function scrollReveal(section) {
   const head = section.querySelector('.expertises__head')
   const title = section.querySelector('.expertises__title')
   const intro = section.querySelector('.expertises__intro')

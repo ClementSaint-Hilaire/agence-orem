@@ -1,0 +1,29 @@
+/* Vue « realisations » (src/pages/realisations.html) : la section projets-fav seule,
+   avec son fond sombre et ses marges, sans celles du container.
+
+   Un seul espacement, --space (styles/base/variables.css), pour la marge de la page, celle
+   de la navbar et l'écart entre les projets. La grille reste à 3 projets par rangée : ce
+   sont les images qui grandissent avec l'écran.
+
+   La navbar est hors du container : header.js lui pose data-page="<namespace>". */
+
+[data-barba-namespace='realisations'] {
+  padding: 0;
+  background: var(--dark);
+}
+
+.site-header[data-page='realisations'],
+[data-barba-namespace='realisations'] .projets-fav {
+  padding-inline: var(--space);
+}
+
+/* En-tête, grille et lignes de la liste gardent les mêmes colonnes : titre, vignette et filtres restent alignés. */
+[data-barba-namespace='realisations'] .projets-fav__head,
+[data-barba-namespace='realisations'] .projets-fav[data-view='grid'] .projets-fav__list,
+[data-barba-namespace='realisations'] .projets-fav[data-view='list'] .project-card {
+  column-gap: var(--space);
+}
+
+[data-barba-namespace='realisations'] .projets-fav[data-view='grid'] .projets-fav__list {
+  row-gap: var(--space);
+}

@@ -1,7 +1,5 @@
-/* Carte de projet (Figma « projets-fav ») : visuel, puis nom et résumé */
+/* Carte de projet (Figma « projets-fav ») : visuel, puis nom et résumé. Au survol, les images du cas défilent (project-card.js). */
 .project-card {
-  --hover-scale: 1.03; /* agrandissement de l'image au survol */
-
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -12,9 +10,10 @@
   border-radius: 0;
 }
 
-/* Survol : propriété « scale » et non « transform », que GSAP utilise pour l'apparition. */
-.project-card__media > img {
-  transition: scale 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out, comme les visuels de l'accueil */
+/* Survol : les images du cas sont empilées dans le visuel, une seule visible à la fois
+   (project-card.js). Le reset donne display: block aux img, ce qui annule [hidden]. */
+.project-card__media > img[hidden] {
+  display: none;
 }
 
 .project-card__meta {
@@ -46,16 +45,4 @@
 .project-card:focus-visible .project-card__media {
   outline: 1px solid currentColor;
   outline-offset: 4px;
-}
-
-@media (hover: hover) {
-  .project-card:hover .project-card__media > img {
-    scale: var(--hover-scale);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card__media > img {
-    transition: none;
-  }
 }

@@ -8,13 +8,17 @@ import { join } from 'node:path'
  *
  * insère src/components/project-card/project-card.html en remplaçant chaque
  * {{ slug }}, {{ title }}… par la valeur passée (chaîne vide si absente).
+ * {{ heading ?? h2 }} : valeur par défaut, si la prop est absente.
+ * Un passage entre <!-- @if archives --> et <!-- @endif --> n'est gardé que si la prop
+ * « archives » est passée et non vide (blocs non imbriqués).
  * Un composant peut en inclure un autre ; l'inclusion peut tenir sur plusieurs lignes.
  * Les commentaires HTML des composants (documentation) ne sont pas recopiés.
  */
 
 const INCLUDE = /<!--\s*@include\s+([\w-]+)([\s\S]*?)-->/g
 const PROP = /([\w-]+)="([^"]*)"/g
-const SLOT = /\{\{\s*([\w-]+)\s*\}\}/g
+const SLOT = /\{\{\s*([\w-]+)\s*(?:\?\?\s*([^}]*?)\s*)?\}\}/g
+const IF = /<!--\s*@if\s+([\w-]+)\s*-->([\s\S]*?)<!--\s*@endif\s*-->/g
 const COMMENT = /<!--(?!\s*@include)[\s\S]*?-->\s*/g // commentaires de doc des composants
 
 export default function htmlComponents({ dir }) {
@@ -29,9 +33,10 @@ export default function htmlComponents({ dir }) {
       }
       const props = Object.fromEntries([...attrs.matchAll(PROP)].map(([, key, value]) => [key, value]))
       const content = readFileSync(file, 'utf8')
+        .replace(IF, (_, key, block) => (props[key] ? block : '')) // avant COMMENT, qui retirerait les balises @if
         .replace(COMMENT, '')
         .trim()
-        .replace(SLOT, (_, key) => props[key] ?? '')
+        .replace(SLOT, (_, key, fallback) => props[key] ?? fallback ?? '')
       return render(content, [...parents, name])
     })
   }

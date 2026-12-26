@@ -1,0 +1,968 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison &amp; Cinéma — Le son en 3D</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&display=swap">
+<script>
+/* Intégration au cas d'étude : la mise en page « écran large » (maquette 1440 × 970, même ratio
+   que les visuels) est réduite proportionnellement via --s ; en mobile, le parent passe
+   ?layout=compact puis envoie { type:'case-embed:layout', compact } pour masquer la zone de texte. */
+(function(){
+  var d = document.documentElement, W = 1440, H = 970;
+  if (/[?&]layout=compact(&|$)/.test(location.search)) d.classList.add('is-compact');
+  function fit(){
+    var s = Math.min(1, innerWidth / W, innerHeight / H);
+    if (!(s > 0)) s = 1;
+    d.style.setProperty('--s', s.toFixed(4));
+    d.style.setProperty('--s-ui', Math.max(0.65, s).toFixed(4));
+  }
+  fit(); addEventListener('resize', fit);
+  addEventListener('message', function(e){
+    if (e.origin !== location.origin) return;
+    var m = e.data;
+    if (m && m.type === 'case-embed:layout') d.classList.toggle('is-compact', !!m.compact);
+  });
+})();
+</script>
+<style>
+:root{--s:1;--s-ui:1}
+html,body{margin:0;height:100%;overflow:hidden;background:#FAFAF9}
+
+/* Tout est préfixé .mca pour cohabiter avec la section audiovisuelle sur la même page. */
+.mca{
+  --mca-bg:#FAFAF9;--mca-surface:#FFFFFF;--mca-ink:#4A0A05;--mca-ink-2:rgba(74,10,5,.6);
+  --mca-stroke-2:rgba(74,10,5,.3);--mca-bg-2:#B2BDC4;--mca-btn-c:#F7F3F3;--mca-halo:rgba(74,10,5,.1);
+  --mca-font:"General Sans Variable","General Sans","Helvetica Neue",Arial,sans-serif;
+  height:100%;
+  background:var(--mca-bg);color:var(--mca-ink);font-family:var(--mca-font);
+  -webkit-font-smoothing:antialiased;font-feature-settings:"case" 1;
+}
+.mca *,.mca *::before,.mca *::after{box-sizing:border-box}
+.mca button{font:inherit;color:inherit}
+.mca :focus-visible{outline:2px solid var(--mca-ink);outline-offset:2px}
+
+/* Maquette Figma « Frame 138 » : colonne accordéon 1fr | maquette 3D 2fr */
+.mca__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:100%;padding:calc(32px * var(--s))}
+.mca__list-area{display:flex;align-items:center;gap:24px;min-width:0;min-height:0;zoom:var(--s)}
+.mca__arrows{display:flex;flex-direction:column;gap:24px;flex-shrink:0}
+.mca__arrow{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:block}
+.mca__arrow svg{display:block;width:28px;height:28px}
+.mca__arrow:hover rect{fill:#A3AFB7}
+
+.mca__acc{flex:1 1 0;min-width:0;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mca__item{border-top:1px solid var(--mca-stroke-2);transition:background-color .25s,border-color .25s}
+.mca__item.is-open{background:var(--mca-surface);border-top-color:var(--mca-ink)}
+.mca__head{display:block;width:100%;margin:0;padding:16px;border:0;background:none;text-align:left;cursor:pointer;
+  font-family:var(--mca-font);font-weight:500;font-size:18px;line-height:1.2;letter-spacing:-.18px;color:var(--mca-ink-2);transition:color .2s}
+.mca__item.is-open .mca__head,.mca__head:hover,.mca__item.is-hover .mca__head{color:var(--mca-ink)}
+.mca__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease,visibility .3s;visibility:hidden}
+.mca__item.is-open .mca__body{grid-template-rows:1fr;visibility:visible}
+.mca__body>div{overflow:hidden;min-height:0}
+.mca__body p{margin:-4px 16px 16px;font-family:var(--mca-font);font-weight:450;font-size:15px;line-height:1.2;letter-spacing:-.15px;color:var(--mca-ink-2)}
+
+/* Scène 3D */
+.mca__stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+.mca__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.mca__canvas:active{cursor:grabbing}
+.mca__layer{position:absolute;inset:0;pointer-events:none}
+.mca__actions{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:8px;zoom:var(--s-ui)}
+.mca__reset{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:block}
+.mca__reset svg{display:block}
+.mca__reset:hover rect{fill:#A3AFB7}
+
+.mca__hs{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;display:grid;place-items:center;will-change:transform;transition:opacity .3s}
+.mca__hs>*{grid-area:1/1}
+.mca__hs .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--mca-ink);background:var(--mca-bg);box-shadow:0 0 0 5px var(--mca-halo);display:grid;place-items:center;transition:transform .2s,background-color .2s}
+.mca__hs .dot::after{content:"";width:4px;height:4px;border-radius:50%;background:var(--mca-ink);transition:background-color .2s}
+.mca__hs .ring{width:14px;height:14px;border-radius:50%;border:1px solid var(--mca-ink);opacity:0}
+.mca__hs:hover .dot,.mca__hs.is-hover .dot{transform:scale(1.2)}
+.mca__hs.is-selected .dot{background:var(--mca-ink)}
+.mca__hs.is-selected .dot::after{background:var(--mca-bg)}
+.mca__hs.is-selected .ring{animation:mca-ring 2.2s ease-out infinite}
+@keyframes mca-ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(3);opacity:0}}
+.mca__hs[data-state="away"]{opacity:.5}
+.mca__hs[data-state="occluded"]{opacity:.15;pointer-events:none}
+.mca__hs[data-state="off"]{opacity:0;pointer-events:none}
+
+/* Annotations techniques qui accompagnent les animations */
+.mca__label{position:absolute;left:0;top:0;padding:3px 6px 4px;background:var(--mca-surface);color:var(--mca-ink);box-shadow:0 0 0 1px rgba(74,10,5,.12);
+  font-family:var(--mca-font);font-weight:500;font-size:12px;line-height:1.2;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.mca.is-fallback .mca__canvas,.mca.is-fallback .mca__layer,.mca.is-fallback .mca__reset{display:none}
+
+/* Mobile : seule la maquette 3D reste visible */
+html.is-compact .mca__inner{grid-template-columns:minmax(0,1fr);padding:12px}
+html.is-compact .mca__list-area{display:none}
+html.is-compact .mca__actions{zoom:1}
+
+@media (prefers-reduced-motion:reduce){
+  .mca__hs.is-selected .ring{animation:none}
+  .mca__body,.mca__item{transition:none}
+}
+</style>
+</head>
+<body>
+
+<section class="mca" id="mc-audio" aria-label="Le son : traitement acoustique et système audio">
+  <div class="mca__inner">
+    <div class="mca__list-area">
+      <div class="mca__arrows">
+        <button class="mca__arrow" type="button" data-step="-1" aria-label="Savoir-faire précédent">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#B2BDC4"/><path d="M8 17l6-6 6 6" fill="none" stroke="#4A0A05" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="mca__arrow" type="button" data-step="1" aria-label="Savoir-faire suivant">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#B2BDC4"/><path d="M8 11l6 6 6-6" fill="none" stroke="#4A0A05" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <!-- data-id relie chaque entrée à son animation 3D -->
+      <ul class="mca__acc">
+        <li class="mca__item" data-id="absorption"><button class="mca__head" type="button" aria-expanded="false">Absorption acoustique</button>
+          <div class="mca__body" role="region"><div><p>Les matériaux absorbants limitent la réverbération et les échos parasites. Les dialogues gagnent en intelligibilité, les effets sonores en précision et l'écoute en confort.</p></div></div></li>
+        <li class="mca__item" data-id="diffusion"><button class="mca__head" type="button" aria-expanded="false">Diffusion acoustique</button>
+          <div class="mca__body" role="region"><div><p>Les diffuseurs dispersent les ondes sonores dans différentes directions pour créer un environnement sonore plus homogène, naturel et enveloppant.</p></div></div></li>
+        <li class="mca__item" data-id="reflexion"><button class="mca__head" type="button" aria-expanded="false">Réflexion sonore</button>
+          <div class="mca__body" role="region"><div><p>Chaque surface influence la propagation des ondes sonores. Une maîtrise des réflexions permet de préserver la précision et l'équilibre de la scène sonore.</p></div></div></li>
+        <li class="mca__item" data-id="atmos"><button class="mca__head" type="button" aria-expanded="false">Dolby Atmos</button>
+          <div class="mca__body" role="region"><div><p>Grâce à une spatialisation tridimensionnelle, le son vous entoure et se déplace jusqu'au-dessus de vous. Chaque scène prend vie avec une profondeur et un réalisme saisissants.</p></div></div></li>
+        <li class="mca__item" data-id="basses"><button class="mca__head" type="button" aria-expanded="false">Traitement des basses fréquences</button>
+          <div class="mca__body" role="region"><div><p>Le traitement des basses fréquences réduit les résonances excessives de la pièce. Les graves deviennent plus nets, profonds et maîtrisés.</p></div></div></li>
+        <li class="mca__item" data-id="isolation"><button class="mca__head" type="button" aria-expanded="false">Isolation phonique</button>
+          <div class="mca__body" role="region"><div><p>Une isolation adaptée limite la transmission du son entre votre salle de cinéma et les autres espaces de votre habitation.</p></div></div></li>
+        <li class="mca__item" data-id="positionnement"><button class="mca__head" type="button" aria-expanded="false">Positionnement des enceintes</button>
+          <div class="mca__body" role="region"><div><p>L'emplacement et l'orientation des enceintes sont étudiés en fonction de l'architecture de votre salle et des positions d'écoute, pour une spatialisation sonore précise.</p></div></div></li>
+        <li class="mca__item" data-id="calibration"><button class="mca__head" type="button" aria-expanded="false">Calibration acoustique</button>
+          <div class="mca__body" role="region"><div><p>Des mesures acoustiques et des réglages précis permettent d'adapter le système audio aux particularités de votre salle, pour restituer toute la richesse de la bande sonore.</p></div></div></li>
+      </ul>
+    </div>
+
+    <div class="mca__stage">
+      <canvas class="mca__canvas" role="img" aria-label="Maquette 3D animée du traitement acoustique et du système audio d'une salle de cinéma privée"></canvas>
+      <div class="mca__layer" data-layer="labels" aria-hidden="true"></div>
+      <div class="mca__layer" data-layer="hotspots"></div>
+      <div class="mca__actions">
+        <button class="mca__reset" type="button" aria-label="Réinitialiser la vue">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" fill="#B2BDC4"/><path d="M9.2 12.2A5 5 0 1 1 9 15.5M9 8.8v3.6h3.6" fill="none" stroke="#4A0A05" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+'use strict';
+const boot = () => {
+const root = document.getElementById('mc-audio');
+if (!root || root.dataset.ready) return;
+root.dataset.ready = '1';
+
+/* ------------------------------------------------------------------
+   RÉGLAGES 3D PAR SAVOIR-FAIRE (les textes sont dans le HTML)
+   pos    : point d'intérêt en mètres (x largeur, y hauteur, z profondeur ; écran en z = -4)
+   normal : orientation de la surface (le point s'estompe vu de dos), null = toujours visible
+   parts  : calques du modèle mis en évidence
+   view   : angle de caméra (azimut et plongée, en degrés), point visé et zoom (1 = vue d'ensemble)
+------------------------------------------------------------------- */
+const TOPS = ['spk_TFL','spk_TFR','spk_TRL','spk_TRR'];
+const BEDS = ['spk_L','spk_C','spk_R','spk_SL','spk_SR','spk_RL','spk_RR'];
+const CONFIG = {
+  absorption:     { pos:[-2.9,1.95,-1.25],  normal:[1,0,0],  parts:['absorb'], view:{az:52, polar:58, target:[-0.9,1.4,-1.2], zoom:0.84} },
+  diffusion:      { pos:[0,2.55,3.8],       normal:[0,0,-1], parts:['diffuser'], view:{az:148, polar:58, target:[0,1.45,2.3], zoom:0.66} },
+  reflexion:      { pos:[-2.91,0.97,-2.83], normal:[1,0,0],     parts:['spk_L','spk_C','spk_R'], view:{az:24, polar:48, target:[0,1.3,-1.1], zoom:0.86} },
+  atmos:          { pos:[-2,2.99,2.4],      normal:null,     parts:TOPS, stagger:true, view:{az:38, polar:56, target:[0,1.5,0.5], zoom:0.9} },
+  basses:         { pos:[-2.84,2.3,-3.84],  normal:null,     parts:['bass','sub_L','sub_R'], view:{az:78, polar:64, zoom:0.94} },
+  isolation:      { pos:[3.12,2.5,0.4],     normal:[1,0,0],  parts:['isolation','door'], view:{az:108, polar:58} },
+  positionnement: { pos:[2.48,1.3,-3.55],   normal:null,     parts:BEDS.concat(TOPS), stagger:true, view:{az:6, polar:40, target:[0,1.2,0.1], zoom:0.94} },
+  calibration:    { pos:[0,1.24,0.7],       normal:null,     parts:['mic','micpts','screen'], view:{az:14, polar:64, target:[0,1.4,-1.3], zoom:0.84} },
+};
+const SHOW_LABELS = true;                  // petites annotations techniques pendant les animations
+const DEFAULT_VIEW = { az:40, polar:62 };
+const INITIAL_ID = 'absorption';           // savoir-faire ouvert au chargement
+const COL = { bg:0xFAFAF9, line:0xB2BDC4, hi:0x4A0A05, hiCss:'#4A0A05' };
+
+/* ------------------------------------------------------------------ Interface */
+const $ = s => root.querySelector(s);
+const stage = $('.mca__stage'), hsLayer = $('[data-layer="hotspots"]');
+const rm = matchMedia('(prefers-reduced-motion: reduce)');
+let reduced = rm.matches;
+if (rm.addEventListener) rm.addEventListener('change', e => { reduced = e.matches; });
+
+const FEATURES = [...root.querySelectorAll('.mca__item')].map((li, i) => {
+  const id = li.dataset.id, c = CONFIG[id] || { pos:[0,1.5,0], parts:[] };
+  const head = li.querySelector('.mca__head'), body = li.querySelector('.mca__body');
+  head.id = 'mca-h-' + i; body.id = 'mca-b-' + i;
+  head.setAttribute('aria-controls', body.id); body.setAttribute('aria-labelledby', head.id);
+  return Object.assign({ id, li, head, t0:0, amt:0 }, c);
+});
+const byId = Object.fromEntries(FEATURES.map(f => [f.id, f]));
+let selectedId = null, hoverId = null, selectTime = 0, userPicked = false, gl = null;
+
+FEATURES.forEach(f => {
+  f.head.addEventListener('click', () => { userPicked = true; select(selectedId === f.id ? null : f.id); });
+  f.head.addEventListener('mouseenter', () => setHover(f.id));
+  f.head.addEventListener('mouseleave', () => setHover(null));
+  const s = document.createElement('button');
+  s.type = 'button'; s.className = 'mca__hs'; s.tabIndex = -1; s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = '<span class="ring"></span><span class="dot"></span>';
+  s.addEventListener('click', () => { userPicked = true; select(f.id); });
+  s.addEventListener('mouseenter', () => setHover(f.id));
+  s.addEventListener('mouseleave', () => setHover(null));
+  hsLayer.appendChild(s); f.el = s;
+});
+
+function setHover(id){
+  hoverId = id;
+  FEATURES.forEach(f => { const on = f.id === id; f.el.classList.toggle('is-hover', on); f.li.classList.toggle('is-hover', on); });
+}
+function select(id, fly = true){
+  if (id === selectedId) return;
+  selectedId = id; selectTime = performance.now();
+  if (id) byId[id].t0 = selectTime;
+  FEATURES.forEach(f => {
+    const on = f.id === id;
+    f.li.classList.toggle('is-open', on);
+    f.head.setAttribute('aria-expanded', String(on));
+    f.el.classList.toggle('is-selected', on);
+  });
+  if (id && fly && gl && byId[id].view && !reduced) gl.flyTo(byId[id].view);
+  if (gl) gl.poke();
+}
+function step(dir){
+  const n = FEATURES.length;
+  const i = selectedId ? FEATURES.findIndex(f => f.id === selectedId) : (dir > 0 ? -1 : 0);
+  userPicked = true;
+  select(FEATURES[(i + dir + n) % n].id);
+}
+root.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
+root.addEventListener('keydown', e => { if (e.key === 'Escape' && selectedId) select(null); });
+select(INITIAL_ID, false);
+
+/* ------------------------------------------------------------------ Chargement de three.js (une seule fois par page) */
+function loadThree(){
+  if (window.__mcThree) return window.__mcThree;
+  const base = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
+  const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = base + src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  return (window.__mcThree = (async () => {
+    if (!window.THREE) await load('build/three.min.js');
+    if (!THREE.OrbitControls) await load('examples/js/controls/OrbitControls.js');
+    if (!THREE.LineSegmentsGeometry) await load('examples/js/lines/LineSegmentsGeometry.js');
+    if (!THREE.LineMaterial) await load('examples/js/lines/LineMaterial.js');
+    if (!THREE.LineSegments2) await load('examples/js/lines/LineSegments2.js');
+  })());
+}
+loadThree().then(() => {
+  try { gl = init3D(); } catch (err) { console.warn(err); gl = null; }
+  if (!gl) root.classList.add('is-fallback');
+}).catch(() => root.classList.add('is-fallback'));
+
+/* ------------------------------------------------------------------ 3D */
+function init3D(){
+  const T = window.THREE;
+  if (!T || !T.OrbitControls || !T.LineSegments2 || !T.LineMaterial) return null;
+  const canvas = $('.mca__canvas');
+  let renderer;
+  try { renderer = new T.WebGLRenderer({ canvas, antialias:true, alpha:false }); } catch (e) { return null; }
+  if (!renderer.getContext()) return null;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(DPR);
+  renderer.setClearColor(COL.bg, 1);
+
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1, 0.1, 200);
+  const TARGET = new T.Vector3(0, 1.3, 0.1);
+  const deg = T.MathUtils.degToRad, HALF = Math.PI / 2, TAU = Math.PI * 2;
+  const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
+  const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
+  const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const MLP = V(0, 1.08, 0.7);                        // position d'écoute principale (oreilles)
+
+  /* ---------- Outils de dessin ---------- */
+  const P = {}, occluders = [];
+  const FILL = new T.MeshBasicMaterial({ color:COL.bg, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1 });
+  const part = k => P[k] || (P[k] = { solid:[], dash:[], fills:[], hls:[], parent:scene, boost:0, glow:0 });
+  const seg = (k, a, b, d) => { (d ? part(k).dash : part(k).solid).push(a[0],a[1],a[2], b[0],b[1],b[2]); };
+  const poly = (k, pts, closed, d) => { for (let i = 0; i < pts.length - (closed ? 0 : 1); i++) seg(k, pts[i], pts[(i+1) % pts.length], d); };
+  const rectY = (k,x0,x1,z0,z1,y,d) => poly(k, [[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]], true, d);
+  const rectX = (k,x,z0,z1,y0,y1,d) => poly(k, [[x,y0,z0],[x,y0,z1],[x,y1,z1],[x,y1,z0]], true, d);
+  const rectZ = (k,z,x0,x1,y0,y1,d) => poly(k, [[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]], true, d);
+  function frame(k,x0,x1,y0,y1,z0,z1,d){
+    rectY(k,x0,x1,z0,z1,y0,d); rectY(k,x0,x1,z0,z1,y1,d);
+    for (const x of [x0,x1]) for (const z of [z0,z1]) seg(k,[x,y0,z],[x,y1,z],d);
+  }
+  function box(k, c, s, fill){
+    const [x,y,z] = c, a = s[0]/2, b = s[1]/2, e = s[2]/2;
+    frame(k, x-a, x+a, y-b, y+b, z-e, z+e);
+    if (fill) {
+      const m = new T.Mesh(new T.BoxGeometry(s[0], s[1], s[2]), FILL);
+      m.position.set(x, y, z); part(k).fills.push(m); occluders.push(m);
+    }
+  }
+  function circle(k, c, r, axis, d, n = 28){
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const t = i / n * TAU, u = Math.cos(t) * r, w = Math.sin(t) * r;
+      pts.push(axis === 'x' ? [c[0], c[1]+u, c[2]+w] : axis === 'y' ? [c[0]+u, c[1], c[2]+w] : [c[0]+u, c[1]+w, c[2]]);
+    }
+    poly(k, pts, true, d);
+  }
+  function hl(k, geo, opacity, map){
+    const mat = new T.MeshBasicMaterial({ color: map ? 0xffffff : COL.hi, map: map || null, transparent:true, opacity:0, depthWrite:false, side:T.DoubleSide });
+    const m = new T.Mesh(geo, mat); m.renderOrder = 3; m.visible = false;
+    part(k).hls.push({ mesh:m, o:opacity }); return m;
+  }
+  function hlPlane(k, c, w, h, rot, opacity, map){
+    const m = hl(k, new T.PlaneGeometry(w, h), opacity, map);
+    m.position.set(c[0], c[1], c[2]); if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+  }
+  function hlQuad(k, q, opacity){
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute([...q[0],...q[1],...q[2], ...q[0],...q[2],...q[3]], 3));
+    hl(k, g, opacity);
+  }
+  const hatchCanvas = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d'); g.strokeStyle = COL.hiCss; g.lineWidth = 2;
+    for (let i = -64; i <= 128; i += 16) { g.beginPath(); g.moveTo(i, 64); g.lineTo(i + 64, 0); g.stroke(); }
+    return c;
+  })();
+  function hatch(w, h){
+    const t = new T.CanvasTexture(hatchCanvas);
+    t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(w / 0.45, h / 0.45); t.anisotropy = 4;
+    return t;
+  }
+
+  /* ---------- Pièce ---------- */
+  frame('room', -3, 3, 0, 3, -4, 4);
+  box('room', [0, 0.15, 2.9], [6, 0.3, 2.2], true);               // estrade
+  for (let z = -3; z <= 3; z++) seg('ceiling', [-3,3,z], [3,3,z], true);
+
+  /* ---------- Porte ---------- */
+  rectX('door', 3, 2.7, 3.5, 0, 2.1); rectX('door', 3.3, 2.7, 3.5, 0, 2.1);
+  for (const z of [2.7, 3.5]) { seg('door', [3,2.1,z], [3.3,2.1,z]); seg('door', [3,0,z], [3.3,0,z]); }
+  rectX('door', 3.16, 2.74, 3.46, 0.02, 2.07);
+  seg('door', [3.16,0.95,2.82], [3.16,1.12,2.82]);
+
+  /* ---------- Isolation : boîte dans la boîte ---------- */
+  frame('isolation', -3.12, 3.12, -0.12, 3.12, -4.12, 4.12, true);
+  rectX('isolation', 3.12, 2.64, 3.56, 0, 2.16, true);
+  for (const x of [-2.25,-0.75,0.75,2.25]) for (const z of [-3,-1,1,3]) box('isolation', [x,-0.06,z], [0.18,0.1,0.18]);
+  hlPlane('isolation', [-3.06,1.5,0], 8.12, 3, [0,HALF,0], 0.28, hatch(8.12,3));
+  hlPlane('isolation', [ 3.06,1.5,0], 8.12, 3, [0,HALF,0], 0.28, hatch(8.12,3));
+  hlPlane('isolation', [0,1.5,-4.06], 6.12, 3, null, 0.28, hatch(6.12,3));
+  hlPlane('isolation', [0,1.5, 4.06], 6.12, 3, null, 0.28, hatch(6.12,3));
+
+  /* ---------- Écran ---------- */
+  rectZ('screen', -3.86, -2.1, 2.1, 0.8, 2.6);
+  box('screen', [0,1.7,-3.9], [4.5,2.1,0.06]);
+  hlPlane('screen', [0,1.7,-3.855], 4.2, 1.8, null, 0.05);
+
+  /* ---------- Absorption : panneaux muraux et nuage au plafond ---------- */
+  const PANELS = [[-2.6,1.1],[-1.25,1.1],[0.1,1.1],[2.2,0.9]];
+  for (const s of [-1, 1]) for (const [z, w] of PANELS) {
+    box('absorb', [s*2.96, 1.45, z], [0.08, 1.6, w]);
+    rectX('absorb', s*2.918, z-w/2+0.07, z+w/2-0.07, 0.72, 2.18);
+    hlPlane('absorb', [s*2.917, 1.45, z], w, 1.6, [0,HALF,0], 0.16);
+  }
+  box('absorb', [0,2.86,-0.6], [3,0.08,2.4]);
+  hlPlane('absorb', [0,2.818,-0.6], 3, 2.4, [-HALF,0,0], 0.12);
+
+  /* ---------- Diffuseur (mur arrière) : puits de profondeurs différentes ---------- */
+  const wells = [], NX = 8, NY = 5, DX0 = -1.2, DY0 = 0.95, CW = 0.3, ZB = 3.97;
+  box('diffuser', [0,1.7,3.985], [2.44,1.54,0.03]);
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    const d = 0.025 + ((i*i + 3*j*j + 2*i*j + i) % 7) / 6 * 0.17;
+    const x0 = DX0 + i*CW + 0.008, x1 = x0 + CW - 0.016, y0 = DY0 + j*CW + 0.008, y1 = y0 + CW - 0.016, zf = ZB - d;
+    rectZ('diffuser', zf, x0, x1, y0, y1);
+    for (const [x, y] of [[x0,y0],[x1,y0],[x1,y1],[x0,y1]]) seg('diffuser', [x,y,zf], [x,y,ZB]);
+    wells.push({ c:V((x0+x1)/2, (y0+y1)/2, zf - 0.01), d });
+  }
+  hlPlane('diffuser', [0,1.7,3.966], 2.4, 1.5, null, 0.08);
+
+  /* ---------- Pièges à basses (angles, du sol au plafond) ---------- */
+  for (const [cx, cz, sx, sz] of [[-3,-4,1,1],[3,-4,-1,1],[-3,4,1,-1],[3,4,-1,-1]]) {
+    const b = [cx + sx*0.5, cz], c = [cx, cz + sz*0.5];
+    for (const y of [0, 3]) poly('bass', [[cx,y,cz],[b[0],y,b[1]],[c[0],y,c[1]]], true);
+    seg('bass', [b[0],0,b[1]], [b[0],3,b[1]]); seg('bass', [c[0],0,c[1]], [c[0],3,c[1]]);
+    for (let y = 0.5; y < 3; y += 0.5) seg('bass', [b[0],y,b[1]], [c[0],y,c[1]], true);
+    hlQuad('bass', [[b[0],0,b[1]],[c[0],0,c[1]],[c[0],3,c[1]],[b[0],3,b[1]]], 0.14);
+  }
+
+  /* ---------- Enceintes (groupes orientables) ---------- */
+  const SPK = {};
+  function speaker(k, pos, ac, build, neutral, aim){
+    const g = new T.Group(); g.position.set(pos[0], pos[1], pos[2]); scene.add(g);
+    part(k).parent = g; build(k);
+    const s = { k, g, pos:V(...pos), ac:V(...ac), w:V(), neutral, rot:neutral, naive:null };
+    if (aim) s.rot = Math.atan2(MLP.x - pos[0], MLP.z - pos[2]);
+    g.rotation.y = s.rot;
+    return (SPK[k] = s);
+  }
+  const floorStander = k => { box(k,[0,0,0],[0.32,1.15,0.35],true); for (const [y,r] of [[0.375,0.045],[0.125,0.09],[-0.195,0.09]]) circle(k,[0,y,0.176],r,'z'); };
+  const centerSpk = k => { box(k,[0,0,0],[0.8,0.28,0.35],true); for (const [x,r] of [[-0.25,0.07],[0,0.04],[0.25,0.07]]) circle(k,[x,0,0.176],r,'z'); };
+  const subSpk = k => { box(k,[0,0,0],[0.45,0.45,0.45],true); circle(k,[0,0,0.226],0.15,'z'); circle(k,[0,0,0.226],0.07,'z'); };
+  const surround = k => { box(k,[0,0,0],[0.28,0.4,0.14],true); circle(k,[0,-0.05,0.071],0.08,'z'); circle(k,[0,0.12,0.071],0.03,'z',false,16); };
+  const topSpk = k => { circle(k,[0,0,0],0.15,'y'); circle(k,[0,0,0],0.07,'y'); };
+  speaker('spk_L', [-2.48,0.575,-3.55], [0,0.375,0.18], floorStander, 0, true).naive = V(-1.95,0.575,-3.55);
+  speaker('spk_R', [ 2.48,0.575,-3.55], [0,0.375,0.18], floorStander, 0, true).naive = V( 1.95,0.575,-3.55);
+  speaker('spk_C', [0,0.35,-3.55], [0,0,0.18], centerSpk, 0, false);
+  speaker('sub_L', [-1.2,0.225,-3.6], [0,0,0.23], subSpk, 0, false);
+  speaker('sub_R', [ 1.2,0.225,-3.6], [0,0,0.23], subSpk, 0, false);
+  speaker('spk_SL', [-2.86,1.3,1.25], [0,0.05,0.075], surround, HALF, true);
+  speaker('spk_SR', [ 2.86,1.3,1.25], [0,0.05,0.075], surround, -HALF, true);
+  speaker('spk_RL', [-2.1,1.45,3.75], [0,0.05,0.075], surround, Math.PI, true).naive = V(-1.5,1.45,3.75);
+  speaker('spk_RR', [ 2.1,1.45,3.75], [0,0.05,0.075], surround, -Math.PI, true).naive = V( 1.5,1.45,3.75);
+  for (const [k, x, z] of [['spk_TFL',-2,-1],['spk_TFR',2,-1],['spk_TRL',-2,2.4],['spk_TRR',2,2.4]]) speaker(k, [x,2.99,z], [0,0,0], topSpk, 0, false);
+  const SPKS = Object.values(SPK);
+
+  /* ---------- Fauteuils ---------- */
+  function seat(x, y0, z){
+    for (const s of [-1, 1]) box('seats', [x+s*0.4, y0+0.31, z], [0.1,0.62,0.9], true);
+    box('seats', [x, y0+0.22, z-0.02], [0.7,0.44,0.82], true);
+    box('seats', [x, y0+0.75, z+0.33], [0.7,0.62,0.2], true);
+    seg('seats', [x-0.35, y0+0.92, z+0.229], [x+0.35, y0+0.92, z+0.229]);
+  }
+  [-0.9, 0, 0.9].forEach(x => seat(x, 0, 0.6));
+  [-1.35, -0.45, 0.45, 1.35].forEach(x => seat(x, 0.3, 2.9));
+
+  /* ---------- Micro de mesure et autres points de mesure ---------- */
+  seg('mic', [0,0.6,0.7], [0,0.98,0.7]);
+  for (const [x, z] of [[-0.13,0.62],[0.13,0.62],[0,0.84]]) seg('mic', [0,0.6,0.7], [x,0.44,z]);
+  circle('mic', [0,0.98,0.7], 0.022, 'y', false, 12); circle('mic', [0,1.1,0.7], 0.022, 'y', false, 12);
+  for (const x of [-0.022, 0.022]) seg('mic', [x,0.98,0.7], [x,1.1,0.7]);
+  for (const [x, y, z] of [[-0.9,1.08,0.7],[0.9,1.08,0.7],[-1.35,1.38,3],[-0.45,1.38,3],[0.45,1.38,3],[1.35,1.38,3]]) {
+    circle('micpts', [x,y,z], 0.06, 'y', false, 16);
+    seg('micpts', [x,y-0.1,z], [x,y+0.1,z]); seg('micpts', [x-0.1,y,z], [x+0.1,y,z]); seg('micpts', [x,y,z-0.1], [x,y,z+0.1]);
+  }
+
+  /* ---------- Calques (o = opacité au repos, a = en surbrillance) ---------- */
+  const STYLE = { ceiling:{o:.55}, isolation:{o:.6}, diffuser:{o:.7, a:.9}, bass:{o:.9}, mic:{o:0, a:1}, micpts:{o:0, a:.7} };
+  const lineMats = [];
+  for (const [k, p] of Object.entries(P)) {
+    const st = STYLE[k] || { o:1 };
+    p.base = st.o; p.active = st.a ?? 1; p.op = st.o; p.mix = 0; p.lw = 1.1; p.hlv = 0; p.mats = [];
+    for (const [key, dashed] of [['solid', false], ['dash', true]]) {
+      if (!p[key].length) continue;
+      const g = new T.LineSegmentsGeometry(); g.setPositions(p[key]);
+      const m = new T.LineMaterial({ color:COL.line, linewidth:1.1, transparent:true, opacity:st.o, depthWrite:false });
+      if (dashed) { m.dashed = true; m.dashSize = 0.12; m.gapSize = 0.09; m.dashScale = 1; }
+      const l = new T.LineSegments2(g, m);
+      if (dashed) l.computeLineDistances();
+      l.renderOrder = 2; p.parent.add(l); p.mats.push(m); lineMats.push(m);
+    }
+    p.fills.forEach(f => p.parent.add(f));
+    p.hls.forEach(h => p.parent.add(h.mesh));
+  }
+
+  /* ---------- Couche d'animation : traits et points à l'encre (fondu par multiplication) ---------- */
+  const INK = new T.Color(COL.hi);
+  let A = 1;                                               // intensité globale du savoir-faire dessiné
+  function makeFx(max, width){
+    const pos = new Float32Array(max*6), col = new Float32Array(max*6).fill(1);
+    const g = new T.LineSegmentsGeometry(); g.setPositions(pos); g.setColors(col);
+    const pb = g.attributes.instanceStart.data, cb = g.attributes.instanceColorStart.data;
+    const m = new T.LineMaterial({ color:0xffffff, linewidth:width, vertexColors:true, transparent:true, depthWrite:false });
+    m.blending = T.MultiplyBlending;
+    const l = new T.LineSegments2(g, m); l.frustumCulled = false; l.renderOrder = 5; scene.add(l); lineMats.push(m);
+    const ir = 1 - INK.r, ig = 1 - INK.g, ib = 1 - INK.b;
+    return {
+      n:0,
+      seg(a, b, ka, kb){
+        ka = clamp(ka * A); kb = clamp(kb * A);
+        if ((ka < 0.004 && kb < 0.004) || this.n >= max) return;
+        const i = this.n++ * 6;
+        pos[i] = a.x; pos[i+1] = a.y; pos[i+2] = a.z; pos[i+3] = b.x; pos[i+4] = b.y; pos[i+5] = b.z;
+        col[i] = 1 - ka*ir; col[i+1] = 1 - ka*ig; col[i+2] = 1 - ka*ib; col[i+3] = 1 - kb*ir; col[i+4] = 1 - kb*ig; col[i+5] = 1 - kb*ib;
+      },
+      flush(){
+        g.instanceCount = this.n; l.visible = this.n > 0;
+        if (this.n) for (const b of [pb, cb]) { b.updateRange.offset = 0; b.updateRange.count = this.n * 6; b.needsUpdate = true; }
+        this.n = 0;
+      }
+    };
+  }
+  function makePts(max){
+    const pos = new Float32Array(max*3), aI = new Float32Array(max), aS = new Float32Array(max), aR = new Float32Array(max);
+    const g = new T.BufferGeometry(), attrs = [];
+    for (const [name, arr, n] of [['position',pos,3],['aI',aI,1],['aS',aS,1],['aR',aR,1]]) {
+      const b = new T.BufferAttribute(arr, n); b.setUsage(T.DynamicDrawUsage); g.setAttribute(name, b); attrs.push(b);
+    }
+    const m = new T.ShaderMaterial({
+      uniforms:{ uInk:{ value:V(INK.r, INK.g, INK.b) }, uPR:{ value:DPR } },
+      vertexShader:'attribute float aI;attribute float aS;attribute float aR;uniform float uPR;varying float vI;varying float vR;varying float vS;' +
+        'void main(){vI=aI;vR=aR;vS=aS*uPR;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);gl_PointSize=vS;}',
+      fragmentShader:'uniform vec3 uInk;uniform float uPR;varying float vI;varying float vR;varying float vS;' +
+        'void main(){float d=length(gl_PointCoord-0.5)*vS;float r=vS*0.5;float a;' +
+        'if(vR>0.5){a=1.0-smoothstep(0.45*uPR,1.2*uPR,abs(d-(r-1.4*uPR)));}else{a=1.0-smoothstep(r-1.2*uPR,r,d);}' +
+        'a*=vI;if(a<0.004)discard;gl_FragColor=vec4(mix(vec3(1.0),uInk,a),1.0);}',
+      transparent:true, depthWrite:false, blending:T.MultiplyBlending });
+    const pts = new T.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 6; scene.add(pts);
+    return {
+      n:0,
+      add(p, size, k, ring){
+        k = clamp(k * A); if (k < 0.004 || this.n >= max) return;
+        const i = this.n++;
+        pos[i*3] = p.x; pos[i*3+1] = p.y; pos[i*3+2] = p.z; aI[i] = k; aS[i] = Math.min(size, 44); aR[i] = ring ? 1 : 0;
+      },
+      flush(){ g.setDrawRange(0, this.n); pts.visible = this.n > 0; if (this.n) attrs.forEach(b => { b.needsUpdate = true; }); this.n = 0; }
+    };
+  }
+  const fxT = makeFx(5000, 1.2), fxB = makeFx(2500, 2.2), pts = makePts(300);
+
+  /* Étiquettes HTML projetées */
+  const labelLayer = $('[data-layer="labels"]'), labels = [];
+  let labelN = 0, size = { w:1, h:1 };
+  const proj = V();
+  function label(p, text, a){
+    a *= A;
+    if (!SHOW_LABELS || a < 0.02) return;
+    let L = labels[labelN];
+    if (!L) { const el = document.createElement('span'); el.className = 'mca__label'; labelLayer.appendChild(el); L = labels[labelN] = { el, text:'' }; }
+    labelN++;
+    if (L.text !== text) { L.text = text; L.el.textContent = text; }
+    proj.copy(p).project(camera);
+    const x = (proj.x + 1) / 2 * size.w, y = (1 - proj.y) / 2 * size.h;
+    L.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+    L.el.style.opacity = proj.z > 1 ? 0 : a.toFixed(3);
+  }
+
+  /* Primitives d'animation */
+  const X = V(1,0,0), Y = V(0,1,0);
+  const lerpV = (a, b, t) => V().copy(a).lerp(b, t);
+  const perp = d => { const r = Math.abs(d.y) > 0.8 ? X : Y; return V().copy(r).addScaledVector(d, -r.dot(d)).normalize(); };
+  const line = (fx, a, b, ka, kb = ka) => fx.seg(a, b, ka, kb);
+  function dashed(fx, a, b, k, dash = 0.09, gap = 0.07, off = 0, kb = k){
+    const L = a.distanceTo(b); if (L < 1e-4) return;
+    const st = dash + gap;
+    for (let s = ((off % st) + st) % st - st; s < L; s += st) {
+      const s0 = Math.max(0, s), s1 = Math.min(L, s + dash);
+      if (s1 - s0 > 1e-3) fx.seg(lerpV(a, b, s0/L), lerpV(a, b, s1/L), k + (kb-k)*s0/L, k + (kb-k)*s1/L);
+    }
+  }
+  function path(ptsArr){ const cum = [0]; for (let i = 1; i < ptsArr.length; i++) cum.push(cum[i-1] + ptsArr[i].distanceTo(ptsArr[i-1])); return { p:ptsArr, cum, total:cum[cum.length-1] }; }
+  function pathAt(pa, s){
+    let i = 0; while (i < pa.cum.length - 2 && s > pa.cum[i+1]) i++;
+    const L = pa.cum[i+1] - pa.cum[i];
+    return lerpV(pa.p[i], pa.p[i+1], L > 0 ? clamp((s - pa.cum[i]) / L) : 0);
+  }
+  function comet(fx, pa, head, len, k){
+    const tail = head - len, s0 = Math.max(0, tail), s1 = Math.min(pa.total, head);
+    if (s1 <= s0) return;
+    const ss = [s0]; for (const c of pa.cum) if (c > s0 && c < s1) ss.push(c); ss.push(s1);
+    for (let i = 0; i < ss.length - 1; i++) fx.seg(pathAt(pa, ss[i]), pathAt(pa, ss[i+1]), k*(ss[i]-tail)/len, k*(ss[i+1]-tail)/len);
+  }
+  function arc(fx, c, u, v, r, a0, a1, k, n, clip, gaps){
+    let prev = null, pk = 0;
+    for (let i = 0; i <= n; i++) {
+      const a = a0 + (a1 - a0) * i / n;
+      const p = V().copy(c).addScaledVector(u, Math.cos(a) * r).addScaledVector(v, Math.sin(a) * r);
+      const kk = clip ? k * clip(p) : k;
+      if (prev && !(gaps && i % 2 === 0)) fx.seg(prev, p, pk, kk);
+      prev = p; pk = kk;
+    }
+  }
+  const AX = { x:[V(0,1,0), V(0,0,1)], y:[V(1,0,0), V(0,0,1)], z:[V(1,0,0), V(0,1,0)] };
+  const ring = (fx, c, r, axis, k, n = 48, clip) => arc(fx, c, AX[axis][0], AX[axis][1], r, 0, TAU, k, n, clip);
+  function arcBetween(fx, c, u1, u2, r, k){
+    const d = clamp(u1.dot(u2), -1, 1), w = V().copy(u2).addScaledVector(u1, -d);
+    if (w.lengthSq() < 1e-8) return;
+    arc(fx, c, u1, w.normalize(), r, 0, Math.acos(d), k, 14);
+  }
+  function sine(fx, a, b, amp, lam, ph, k0, k1, ramp, s0 = 0){
+    const L = a.distanceTo(b), d = V().subVectors(b, a).normalize(), u = perp(d), n = Math.max(8, Math.ceil(L / 0.025));
+    let prev = null, pk = 0;
+    for (let i = 0; i <= n; i++) {
+      const s = i / n * L, env = ramp ? Math.min(1, s / ramp) : 1;
+      const p = V().copy(a).addScaledVector(d, s).addScaledVector(u, amp * env * Math.sin(TAU * (s0 + s) / lam - ph));
+      const k = k0 + (k1 - k0) * s / L;
+      if (prev) fx.seg(prev, p, pk, k);
+      prev = p; pk = k;
+    }
+  }
+  const inRoom = p => (Math.abs(p.x) < 2.97 && p.z > -3.97 && p.z < 3.99 && p.y > 0.01 && p.y < 2.99) ? 1 : 0;
+  function reflectOn(src, axis, val){
+    const m = src.clone(); m[axis] = 2*val - src[axis];
+    const p = m.clone().lerp(MLP, (val - m[axis]) / (MLP[axis] - m[axis]));
+    const n = V(); n[axis] = val > MLP[axis] ? -1 : 1;
+    return { p, m, n };
+  }
+  const BOX_FS = [];
+  for (const x of [-0.16, 0.16]) for (const y of [-0.575, 0.575]) for (const z of [-0.175, 0.175]) BOX_FS.push(V(x, y, z));
+  const BOX_EDGES = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+
+  /* ---------- Animations, une par savoir-faire (t = secondes depuis la sélection) ---------- */
+  const FX = {
+    absorption(t){
+      const v = 1.3, lam = 0.42, ph = TAU * v * t / lam;
+      for (const [k, axis, val] of [['spk_L','x',-2.92],['spk_R','x',2.92],['spk_C','y',2.82]]) {
+        const a = SPK[k].w, { p, n } = reflectOn(a, axis, val), L = a.distanceTo(p);
+        sine(fxB, a, p, 0.085, lam, ph, 0.3, 0.95, 0.5);                      // onde incidente
+        const din = V().subVectors(p, a).normalize(), out = V().copy(din).addScaledVector(n, -2 * din.dot(n));
+        sine(fxT, p, V().copy(p).addScaledVector(out, 1.3), 0.014, lam, ph, 0.55, 0, 0, L);   // réflexion très atténuée
+        for (let i = 0; i < 3; i++) {                                          // énergie dissipée dans le panneau
+          const f = (t * 0.9 + i / 3) % 1;
+          ring(fxT, V().copy(p).addScaledVector(n, 0.006), 0.04 + 0.3 * f, axis, Math.pow(1 - f, 1.5) * 0.75, 40);
+        }
+        pts.add(p, 6, 0.9);
+      }
+    },
+
+    diffusion(t){
+      const S = SPK.spk_C.w, D = V(0, 1.7, 3.84), dir = V().subVectors(D, S), L = dir.length(); dir.normalize();
+      const side = V().crossVectors(dir, Y).normalize(), v1 = 4.6, v2 = 1.8, Tp = 3, life = L / v1 + 2.4, K = [1, .55, .3];
+      for (let e = Math.floor(t / Tp) - 2; e <= Math.floor(t / Tp); e++) {
+        const age = t - e * Tp; if (age < 0 || age > life) continue;
+        for (let j = 0; j < 3; j++) { const r = v1 * age - j * 0.2; if (r > 0.2 && r < L) arc(fxB, S, dir, side, r, -0.17, 0.17, K[j] * 0.9, 14); }
+        const as = age - L / v1; if (as <= 0) continue;
+        for (let j = 0; j < 3; j++) {
+          const r = v2 * as - j * 0.18; if (r <= 0.05) continue;
+          const k = Math.pow(clamp(1 - r / 4.2), 0.7) * K[j];
+          arc(fxB, D, V(0,0,-1), X, r, -HALF, HALF, k, 48, inRoom);
+          arc(fxB, D, V(0,0,-1), Y, r, -1.3, 1.3, k * 0.7, 36, inRoom);
+        }
+        const head = v2 * 1.15 * as, kr = clamp(1 - head / 4.4) * 0.85;
+        for (const [th, el] of [[-70,0],[-45,0],[-20,0],[0,0],[20,0],[45,0],[70,0],[-30,28],[30,28],[-30,-24],[30,-24]]) {
+          const d = V(Math.sin(deg(th)) * Math.cos(deg(el)), Math.sin(deg(el)), -Math.cos(deg(th)) * Math.cos(deg(el)));
+          const e2 = V().copy(D).addScaledVector(d, head);
+          if (inRoom(e2)) comet(fxT, path([D, e2]), head, 0.4, kr);
+        }
+        for (const w of wells) { const x = (as - w.d * 3.2) / 0.07; const k = Math.exp(-x * x); if (k > 0.03) pts.add(w.c, 5, k); }
+      }
+      label(V(0.9, 2.62, 3.9), 'Diffuseur', 1);
+    },
+
+    reflexion(t){
+      const Tp = 2.5, age = t % Tp, v = 3, len = 0.55;
+      pts.add(MLP, 7, 0.9);
+      for (const [k, axis, val] of [['spk_L','x',-2.92],['spk_R','x',2.92],['spk_C','y',2.82]]) {
+        const a = SPK[k].w, { p, m, n } = reflectOn(a, axis, val);
+        line(fxT, a, MLP, 0.22);
+        line(fxT, a, p, 0.5); line(fxT, p, MLP, 0.5);
+        dashed(fxT, p, V().copy(p).addScaledVector(n, 0.5), 0.4, 0.05, 0.04);
+        arcBetween(fxT, p, n, V().subVectors(a, p).normalize(), 0.26, 0.55);
+        arcBetween(fxT, p, n, V().subVectors(MLP, p).normalize(), 0.3, 0.55);
+        if (axis === 'x') {                                                     // source miroir
+          dashed(fxT, m, p, 0.35, 0.08, 0.06);
+          const s = SPK[k], c = BOX_FS.map(q => { const w = q.clone().applyMatrix4(s.g.matrixWorld); w.x = 2 * val - w.x; return w; });
+          for (const [i, j] of BOX_EDGES) dashed(fxT, c[i], c[j], 0.35, 0.05, 0.04);
+          if (k === 'spk_L') label(V(m.x - 0.05, 1.38, m.z), 'Source miroir', 1);
+        }
+        const dpa = path([a, MLP]), rpa = path([a, p, MLP]);
+        comet(fxB, dpa, age * v, len, 0.6);
+        comet(fxB, rpa, age * v, len, 1);
+        const fh = (age - a.distanceTo(p) / v) / 0.7;
+        if (fh > 0 && fh < 1) ring(fxT, V().copy(p).addScaledVector(n, 0.006), 0.04 + 0.32 * fh, axis, (1 - fh) * 0.85, 40);
+        for (const [Lp, kk] of [[dpa.total, 0.5], [rpa.total, 0.9]]) {
+          const f = (age - Lp / v) / 0.6;
+          if (f > 0 && f < 1) pts.add(MLP, 8 + 30 * f, (1 - f) * kk, true);
+        }
+      }
+    },
+
+    atmos(t){
+      const R = 1.72, dome = (az, el) => V(MLP.x + R*Math.cos(el)*Math.sin(az), MLP.y + R*Math.sin(el), MLP.z + R*Math.cos(el)*Math.cos(az));
+      for (let m = 0; m < 8; m++) { const az = m * TAU / 8; let prev = dome(az, 0); for (let i = 1; i <= 12; i++) { const p = dome(az, i / 12 * HALF); if (i % 2) line(fxT, prev, p, 0.3); prev = p; } }
+      for (const el of [0, 0.55, 1.05]) { let prev = dome(0, el); for (let i = 1; i <= 56; i++) { const p = dome(i / 56 * TAU, el); if (i % 2) line(fxT, prev, p, 0.3); prev = p; } }
+      const orbAt = tt => dome(0.75 * tt + 0.4, 0.72 + 0.58 * Math.sin(0.6 * tt + 0.3));
+      const orb = orbAt(t);
+      let prev = orb;
+      for (let i = 1; i <= 30; i++) { const p = orbAt(t - i * 0.04); line(fxB, prev, p, 0.85 * (1 - (i - 1) / 30), 0.85 * (1 - i / 30)); prev = p; }
+      pts.add(orb, 11, 1);
+      for (let j = 0; j < 2; j++) { const f = (t * 1.2 + j / 2) % 1; pts.add(orb, 12 + 30 * f, (1 - f) * 0.8, true); }
+      const cand = SPKS.filter(s => !s.k.startsWith('sub')).map(s => ({ s, w:1 / Math.pow(s.w.distanceToSquared(orb) + 0.15, 1.5) })).sort((a, b) => b.w - a.w).slice(0, 3);
+      cand.forEach((c, i) => {
+        const g = Math.pow(c.w / cand[0].w, 0.8);
+        P[c.s.k].boost = Math.max(P[c.s.k].boost, g * A);
+        dashed(fxT, c.s.w, orb, 0.6 * g, 0.08, 0.06, t * 0.8);
+        const f = (t * 1.6 + i * 0.3) % 1; pts.add(c.s.w, 8 + 22 * f, g * (1 - f), true);
+      });
+      pts.add(MLP, 7, 0.9);
+      label(V(orb.x, orb.y + 0.2, orb.z), 'Objet sonore', 1);
+    },
+
+    basses(t){
+      const w = TAU * 0.55, c = Math.cos(w * t), x = 2.45, N = 80;
+      for (const k of ['sub_L','sub_R']) {
+        const s = SPK[k], ph = Math.sin(TAU * 2.2 * t);
+        ring(fxB, s.w, 0.15 + 0.03 * ph, 'z', 0.9, 32); ring(fxT, s.w, 0.07 + 0.015 * ph, 'z', 0.8, 24);
+        for (let i = 0; i < 4; i++) {
+          const r = (t * 1.4 + i * 1.1) % 4.4, k2 = Math.pow(1 - r / 4.4, 1.2) * 0.6;
+          if (r > 0.25) ring(fxT, V(s.pos.x, 0.02, s.pos.z + 0.23), r, 'y', k2, 64, inRoom);
+        }
+      }
+      let pg = null, pm = null;
+      for (let i = 0; i <= N; i++) {
+        const z = -3.92 + 7.84 * i / N, m = Math.cos(TAU * (z + 4) / 8) * c;
+        const g = V(x, 1.5 + 0.9 * m, z), q = V(x, 1.5 + 0.26 * m, z);
+        if (pg) { if (i % 2) line(fxT, pg, g, 0.4); line(fxB, pm, q, 0.95); }
+        pg = g; pm = q;
+      }
+      dashed(fxT, V(x, 1.5, -3.92), V(x, 1.5, 3.92), 0.2, 0.06, 0.06);
+      P.bass.glow = 0.9 * Math.abs(c);
+      label(V(x, 2.62, 3.3), 'Sans traitement', 1);
+      label(V(x, 1.98, -1.6), 'Avec traitement', 1);
+    },
+
+    isolation(t){
+      const C = V(0, 1.25, 0.2), Tp = 0.55, rmax = 6.4;
+      const h = p => (Math.abs(p.x) < 3 && Math.abs(p.z) < 4) ? 1 : (Math.abs(p.x) < 3.12 && Math.abs(p.z) < 4.12) ? 0.3 : 0.05;
+      const v = p => (Math.abs(p.x) < 3 && p.y > 0 && p.y < 3) ? 0.6 : (Math.abs(p.x) < 3.12 && p.y > -0.12 && p.y < 3.12) ? 0.25 : 0.04;
+      for (let e = Math.floor(t / Tp) - 12; e <= Math.floor(t / Tp); e++) {
+        const r = 2.4 * (t - e * Tp) + 0.1; if (r < 0.1 || r > rmax) continue;
+        const k = Math.sqrt(1 - r / rmax) * 0.9;
+        ring(fxT, C, r, 'y', k, 96, h);
+        ring(fxT, C, r, 'z', k, 96, v);
+      }
+      label(V(3.12, 3.3, -3.6), 'Boîte dans la boîte', 1);
+    },
+
+    positionnement(t){
+      pts.add(MLP, 7, 0.9);
+      dashed(fxT, MLP, V(MLP.x, MLP.y, MLP.z - 1.1), 0.4, 0.05, 0.04);
+      const radii = { spk_L:.42, spk_R:.42, spk_SL:.58, spk_SR:.58, spk_RL:.74, spk_RR:.74 };
+      for (const k of BEDS) {
+        const s = SPK[k], dist = s.w.distanceTo(MLP);
+        dashed(fxT, s.w, MLP, 0.75, 0.09, 0.07, t * 0.5);
+        const f = V(Math.sin(s.g.rotation.y), 0, Math.cos(s.g.rotation.y));
+        line(fxT, s.w, V().copy(s.w).addScaledVector(f, dist), 0.35, 0);
+        if (!radii[k]) continue;
+        const dh = V(s.w.x - MLP.x, 0, s.w.z - MLP.z).normalize(), th = Math.atan2(dh.x, -dh.z);
+        arc(fxB, MLP, V(0,0,-1), X, radii[k], 0, th, 0.8, 24);
+        if (k === 'spk_L' || k === 'spk_SL' || k === 'spk_RL') label(V().copy(MLP).addScaledVector(dh, 1.3).add(V(0, 0.1, 0)), Math.round(Math.abs(th) * 180 / Math.PI) + '°', 1);
+      }
+      for (const k of TOPS) dashed(fxT, SPK[k].w, MLP, 0.35, 0.09, 0.07, t * 0.5);
+      for (const k of ['spk_L','spk_R']) {                                       // empreinte au sol prévue
+        const s = SPK[k], c = [[-0.16,-0.175],[0.16,-0.175],[0.16,0.175],[-0.16,0.175]].map(([a, b]) =>
+          V(s.pos.x + a * Math.cos(s.rot) + b * Math.sin(s.rot), 0.01, s.pos.z - a * Math.sin(s.rot) + b * Math.cos(s.rot)));
+        for (let i = 0; i < 4; i++) dashed(fxT, c[i], c[(i + 1) % 4], 0.5, 0.05, 0.035);
+      }
+    },
+
+    calibration(t){
+      const Tp = 8.4, tc = t % Tp, MEAS = 5.2, CORR = 1.4;
+      const order = ['spk_L','spk_C','spk_R','spk_SR','spk_RR','spk_RL','spk_SL','spk_TFL','spk_TFR','spk_TRR','spk_TRL','sub_L','sub_R'];
+      const per = MEAS / order.length, fade = clamp((Tp - tc) / 0.6);
+      pts.add(MLP, 6, 0.9);
+      if (tc < MEAS) {
+        const i = Math.floor(tc / per), lt = (tc - i * per) / per, s = SPK[order[i]];
+        P[s.k].boost = A;
+        dashed(fxB, s.w, MLP, 0.9, 0.12, 0.1, tc * 4.5);
+        const f = (lt * 2) % 1; pts.add(s.w, 8 + 24 * f, 1 - f, true);
+        pts.add(MLP, 8 + 20 * lt, (1 - lt) * 0.8, true);
+      }
+      const gx0 = -1.85, gx1 = 1.85, gy0 = 0.98, gy1 = 2.42, gz = -3.84;
+      const G = (u, db) => V(gx0 + (gx1 - gx0) * u, gy0 + (gy1 - gy0) * (db + 15) / 30, gz);
+      line(fxT, G(0,-15), G(1,-15), 0.35); line(fxT, G(0,-15), G(0,15), 0.35);
+      for (const u of [0.233, 0.566, 0.9]) dashed(fxT, G(u,-15), G(u,15), 0.18, 0.04, 0.04);
+      for (const db of [-10, 0, 10]) dashed(fxT, G(0,db), G(1,db), db ? 0.15 : 0.25, 0.04, 0.04);
+      const gs = (u, c, w) => { const q = (u - c) / w; return Math.exp(-q * q); };
+      const target = u => 3.5 * (1 - sstep(0.1, 0.3, u)) - 2.5 * sstep(0.55, 1, u);
+      const dev = u => 9*gs(u,.15,.025) - 7*gs(u,.21,.02) + 6*gs(u,.27,.03) - 5*gs(u,.36,.04) + 3*gs(u,.48,.05)
+        + 1.6*Math.sin(u*47 + 1)*(1 - u*.4) + 1.1*Math.sin(u*113) - 4*gs(u,.88,.05) + 2*gs(u,.95,.02);
+      const n = 140, mix = ease(clamp((tc - MEAS) / CORR)), uEnd = tc < MEAS ? tc / MEAS : 1;
+      let prev = null, pt = null;
+      for (let i = 0; i <= n; i++) {
+        const u = i / n, tg = G(u, target(u));
+        if (pt && i % 2) line(fxT, pt, tg, 0.45);
+        pt = tg;
+        if (u > uEnd) continue;
+        const p = G(u, target(u) + dev(u) * (1 - 0.88 * mix));
+        if (prev) line(fxB, prev, p, fade);
+        prev = p;
+      }
+      if (tc < MEAS && prev) pts.add(prev, 7, 1);
+      label(V(gx0 + 0.42, gy1 + 0.13, gz), tc < MEAS ? 'Mesure' : tc < MEAS + CORR ? 'Correction' : 'Réponse corrigée', fade);
+    },
+  };
+  const FREEZE = { absorption:0.9, diffusion:2.25, reflexion:1.25, atmos:2.6, basses:0.15, isolation:1.7, positionnement:3, calibration:7.2 };
+
+  /* Positionnement : les enceintes partent d'une implantation « naïve » puis rejoignent leur place et s'orientent */
+  let seqP = 1, seqR = 1;
+  const backOut = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  function updateSpeakers(dt, now){
+    const k = 1 - Math.exp(-dt * 4);
+    if (selectedId === 'positionnement' && !reduced) {
+      const t = (now - byId.positionnement.t0) / 1000;
+      if (t < 0.5) { seqP = seqR = 1 - ease(t / 0.5); }
+      else if (t < 0.75) { seqP = seqR = 0; }
+      else { seqP = ease(clamp((t - 0.75) / 1.5)); seqR = backOut(clamp((t - 0.95) / 1.4)); }
+    } else { seqP += (1 - seqP) * k; seqR += (1 - seqR) * k; }
+    for (const s of SPKS) {
+      if (s.naive) s.g.position.copy(s.naive).lerp(s.pos, seqP);
+      s.g.rotation.y = s.neutral + (s.rot - s.neutral) * seqR;
+      s.g.updateMatrixWorld(true);
+      s.w.copy(s.ac).applyMatrix4(s.g.matrixWorld);
+    }
+  }
+
+  function runFx(dt, now){
+    for (const p of Object.values(P)) { p.boost = 0; p.glow = 0; }
+    labelN = 0;
+    const kf = 1 - Math.exp(-dt * 5);
+    for (const f of FEATURES) {
+      f.amt += ((selectedId === f.id ? 1 : 0) - f.amt) * kf;
+      if (f.amt < 0.004 || !FX[f.id]) continue;
+      A = f.amt * f.amt * (3 - 2 * f.amt);
+      FX[f.id](reduced ? FREEZE[f.id] : (now - f.t0) / 1000);
+    }
+    A = 1;
+    fxT.flush(); fxB.flush(); pts.flush();
+    for (let i = labelN; i < labels.length; i++) labels[i].el.style.opacity = 0;
+  }
+
+  /* ---------- Caméra et contrôles ---------- */
+  const controls = new T.OrbitControls(camera, canvas);
+  canvas.style.touchAction = 'pan-y';                     // le défilement vertical de la page reste possible sur mobile
+  controls.target.copy(TARGET);
+  controls.enableDamping = true; controls.dampingFactor = 0.07;
+  controls.enablePan = false; controls.enableZoom = false;
+  controls.rotateSpeed = 0.55;
+  controls.minPolarAngle = deg(38); controls.maxPolarAngle = deg(78);
+
+  const R = 5.7;
+  let baseDist = 18, zoom = 1, curDist = null;
+  const sph = new T.Spherical(), offset = V();
+  function resize(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    size = { w, h };
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    const v = deg(camera.fov), hf = 2 * Math.atan(Math.tan(v / 2) * camera.aspect);
+    baseDist = R / Math.sin(Math.min(v, hf) / 2) * 0.84;
+    lineMats.forEach(m => m.resolution.set(w, h));
+  }
+  resize();
+  sph.set(baseDist, deg(DEFAULT_VIEW.polar), deg(DEFAULT_VIEW.az));
+  camera.position.setFromSpherical(sph).add(TARGET); camera.lookAt(TARGET);
+  new ResizeObserver(resize).observe(stage);
+
+  let hovering = false, dragging = false, lastInteract = performance.now() - 10000, speed = 0, tween = null;
+  const poke = () => { lastInteract = performance.now(); };
+  stage.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hovering = true; });
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovering = false; poke(); } });
+  controls.addEventListener('start', () => { dragging = true; tween = null; poke(); });
+  controls.addEventListener('end', () => { dragging = false; poke(); });
+
+  /* Zoom modéré : Ctrl/⌘ + molette ou pincement (la molette seule fait défiler la page) */
+  const clampZ = z => Math.min(1.18, Math.max(0.6, z));
+  canvas.addEventListener('wheel', e => {
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault(); zoom = clampZ(zoom * Math.exp(e.deltaY * 0.003)); poke();
+  }, { passive:false });
+  const touches = new Map(); let pinch = null;
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return;
+    touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d:Math.hypot(a[0]-b[0], a[1]-b[1]), z:zoom }; }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!touches.has(e.pointerId)) return;
+    touches.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch && touches.size === 2) { const [a, b] = [...touches.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]); if (d > 0) zoom = clampZ(pinch.z * pinch.d / d); }
+  });
+  const endTouch = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  canvas.addEventListener('pointerup', endTouch); canvas.addEventListener('pointercancel', endTouch);
+
+  $('.mca__reset').addEventListener('click', () => { zoom = 1; flyTo(DEFAULT_VIEW, reduced ? 0 : 1000); poke(); });
+
+  function flyTo(view, dur = 1100){
+    offset.copy(camera.position).sub(controls.target); sph.setFromVector3(offset);
+    let d = deg(view.az) - sph.theta;
+    d = ((d + Math.PI) % TAU + TAU) % TAU - Math.PI;
+    const ph1 = Math.min(controls.maxPolarAngle, Math.max(controls.minPolarAngle, deg(view.polar)));
+    tween = { t0:performance.now(), dur:Math.max(1, dur), th0:sph.theta, dth:d, ph0:sph.phi, ph1,
+      tg0:controls.target.clone(), tg1:view.target ? V(...view.target) : TARGET.clone() };
+    zoom = view.zoom || 1;
+  }
+
+  /* ---------- Points d'intérêt ---------- */
+  FEATURES.forEach(f => { f.vec = V(...f.pos); f.nvec = f.normal ? V(...f.normal) : null; f.state = ''; });
+  const dir = V(), toCam = V(), ray = new T.Raycaster();
+  let frameN = 0;
+  function placeHotspots(){
+    frameN++;
+    const check = frameN % 3 === 0;
+    for (const f of FEATURES) {
+      proj.copy(f.vec).project(camera);
+      const x = (proj.x + 1) / 2 * size.w, y = (1 - proj.y) / 2 * size.h;
+      f.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      if (!check) continue;
+      let st = '';
+      if (proj.z > 1 || x < -20 || y < -20 || x > size.w + 20 || y > size.h + 20) st = 'off';
+      else {
+        const dist = camera.position.distanceTo(f.vec);
+        dir.copy(f.vec).sub(camera.position).normalize();
+        ray.set(camera.position, dir); ray.far = dist - 0.12;
+        if (ray.intersectObjects(occluders, false).length) st = 'occluded';
+        else if (f.nvec && toCam.copy(camera.position).sub(f.vec).dot(f.nvec) < 0) st = 'away';
+      }
+      if (st !== f.state) { f.state = st; f.el.dataset.state = st; }
+    }
+  }
+
+  /* ---------- Mise en évidence des calques ---------- */
+  const cLine = new T.Color(COL.line), cHi = new T.Color(COL.hi), cTmp = new T.Color();
+  function updateParts(dt){
+    const now = performance.now();
+    const sel = selectedId ? byId[selectedId] : null;
+    const hov = hoverId && hoverId !== selectedId ? byId[hoverId] : null;
+    const k = 1 - Math.exp(-dt * 7);
+    for (const [key, p] of Object.entries(P)) {
+      let op = p.base, mix = 0, lw = 1.1, hlt = 0;
+      const selIdx = sel ? sel.parts.indexOf(key) : -1;
+      const selOn = selIdx >= 0 && (now - selectTime) >= (sel.stagger && !reduced ? selIdx * 90 : 0);
+      if (selOn) { op = p.active; mix = 1; lw = 1.8; hlt = 1 + p.glow; }
+      else if (hov && hov.parts.includes(key)) { op = Math.max(p.base, p.active * 0.7); mix = 0.55; lw = 1.4; hlt = 0.3; }
+      else if (sel) op = p.base * 0.55;
+      if (p.boost > 0) { const b = Math.min(1, p.boost); op += (Math.max(op, p.active) - op) * b; mix = Math.max(mix, b); lw = Math.max(lw, 1.1 + 0.7 * b); }
+      p.op += (op - p.op) * k; p.mix += (mix - p.mix) * k; p.lw += (lw - p.lw) * k; p.hlv += (hlt - p.hlv) * k;
+      cTmp.copy(cLine).lerp(cHi, p.mix);
+      for (const m of p.mats) { m.opacity = p.op; m.color.copy(cTmp); m.linewidth = p.lw; m.visible = p.op > 0.005; }
+      for (const h of p.hls) { const o = Math.min(0.85, h.o * p.hlv); h.mesh.material.opacity = o; h.mesh.visible = o > 0.003; }
+    }
+  }
+
+  /* ---------- Boucle ---------- */
+  let visible = true, last = performance.now();
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  function loop(t){
+    requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (!visible || document.hidden) return;
+    const now = performance.now();
+    const idle = !reduced && !hovering && !dragging && !(selectedId && userPicked) && (now - lastInteract > 3500);
+    speed += ((idle ? 0.42 : 0) - speed) * (1 - Math.exp(-dt * 2.2));
+    controls.autoRotate = speed > 0.003; controls.autoRotateSpeed = speed;
+    controls.update();
+    offset.copy(camera.position).sub(controls.target); sph.setFromVector3(offset);
+    if (tween) {
+      const q = Math.min(1, (now - tween.t0) / tween.dur), e = ease(q);
+      sph.theta = tween.th0 + tween.dth * e; sph.phi = tween.ph0 + (tween.ph1 - tween.ph0) * e;
+      controls.target.lerpVectors(tween.tg0, tween.tg1, e);
+      if (q >= 1) tween = null;
+    }
+    const want = baseDist * zoom;
+    if (curDist === null) curDist = want;
+    curDist += (want - curDist) * (reduced ? 1 : 1 - Math.exp(-dt * 6));
+    sph.radius = curDist; sph.makeSafe();
+    camera.position.setFromSpherical(sph).add(controls.target); camera.lookAt(controls.target);
+    camera.updateMatrixWorld();
+    updateSpeakers(dt, now);
+    runFx(dt, now);
+    updateParts(dt);
+    placeHotspots();
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(loop);
+
+  return { flyTo, poke };
+}
+};
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+
+</body>
+</html>

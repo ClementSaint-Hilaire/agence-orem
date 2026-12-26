@@ -45,8 +45,47 @@
   line-height: 1.2;
 }
 
-.expertises__intro-em {
+/*
+  « ou les deux. » : lien vers le contact. Les deux textes partagent la même case : au
+  survol, « ou les deux. » se fond en « nous contacter » et le trait de .link-line
+  (styles/base/links.css) se dessine dessous.
+  La case prend la largeur du plus long, « nous contacter » : le trait a donc sa longueur.
+*/
+.expertises__contact {
+  display: inline-grid;
+  margin: -4px 0 -6px; /* annule le padding du trait : la ligne de texte ne bouge pas */
   color: var(--ink);
+}
+
+.expertises__contact > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: opacity 0.4s ease-out;
+}
+
+.expertises__contact > span + span,
+.expertises__contact:focus-visible > span:first-child {
+  opacity: 0;
+}
+
+.expertises__contact:focus-visible > span + span {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .expertises__contact:hover > span:first-child {
+    opacity: 0;
+  }
+
+  .expertises__contact:hover > span + span {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expertises__contact > span {
+    transition: none;
+  }
 }
 
 .expertises__list {

@@ -6,6 +6,8 @@ import projet from '../views/projet.js'
 import travaux from '../views/travaux.js'
 import projetsFav from '@/components/projets-fav/projets-fav.js'
 import expertises from '@/components/expertises/expertises.js'
+import annonces from '@/components/annonces/annonces.js'
+import quiz from '@/components/quiz/quiz.js'
 
 // JS propre à chaque type de page (« vue »), indexé par data-barba-namespace.
 // Nouvelle vue : créez scripts/views/xxx.js puis ajoutez-la ici.
@@ -14,7 +16,7 @@ const views = { home, projet, travaux }
 // JS des composants placés dans une page, indexé par leur data-component
 // (ex. <section data-component="projets-fav">). Même contrat qu'une vue : la fonction
 // reçoit l'élément du composant et peut renvoyer une fonction de démontage.
-const components = { 'projets-fav': projetsFav, expertises }
+const components = { 'projets-fav': projetsFav, expertises, annonces, quiz }
 
 // container → { ctx, intro }
 const pages = new WeakMap()
@@ -24,9 +26,10 @@ const pages = new WeakMap()
  * - découpe les titres [data-split] en lignes ;
  * - crée en pause l'animation d'entrée (les contenus sont donc déjà masqués : pas de flash) ;
  * - lance le JS de la vue (scripts/views/).
+ * firstLoad : la page est celle par laquelle on arrive sur le site (chargement ou rechargement).
  * Tout est créé dans un gsap.context(), annulé d'un coup par unmountPage().
  */
-export function mountPage(container) {
+export function mountPage(container, { firstLoad = false } = {}) {
   unmountPage(container) // jamais deux fois la même page
   let intro
   const ctx = gsap.context(() => {
@@ -49,7 +52,7 @@ export function mountPage(container) {
     const cleanups = [...container.querySelectorAll('[data-component]')].map((el) =>
       components[el.dataset.component]?.(el, { intro }),
     )
-    cleanups.push(views[container.dataset.barbaNamespace]?.(container, { intro }))
+    cleanups.push(views[container.dataset.barbaNamespace]?.(container, { intro, firstLoad }))
     return () => cleanups.forEach((cleanup) => cleanup?.())
   }, container)
 

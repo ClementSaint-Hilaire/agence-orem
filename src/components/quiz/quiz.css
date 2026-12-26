@@ -1,0 +1,295 @@
+/*
+  Questionnaire (quiz.html) — Figma « modale quizz » (118:115), affiché dans une modale comme
+  un cas client : voile flou, marge haute et bouton fermer viennent de styles/views/travaux.css
+  et case-head.css.
+*/
+
+/* La modale va jusqu'au bas de l'écran : ni marge ni arrondi en bas. */
+main.quiz-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.case.quiz {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1000px;
+  margin-inline: auto;
+  border-radius: var(--case-radius) var(--case-radius) 0 0;
+  background: var(--dark); /* Figma : background/primary */
+  font-family: var(--font-primary);
+  letter-spacing: -0.01em;
+}
+
+.quiz__inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 94px min(74px, 7.4vw) 64px;
+}
+
+.quiz__title {
+  margin: 0;
+  padding-right: 64px;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.quiz__progress {
+  display: flex;
+  gap: 12px;
+  max-width: 620px;
+  margin-top: 16px;
+}
+
+.quiz__bar {
+  flex: 1;
+  height: 5px;
+  border-radius: 4px;
+  background: #f7f7f733;
+  transition: background-color 0.6s;
+}
+
+.quiz__bar.is-done {
+  background: var(--light);
+}
+
+/* ─── Questions ─────────────────────────────────────────────────────────── */
+
+.quiz__form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.quiz__form[hidden],
+.quiz__result[hidden],
+.quiz__button[hidden] {
+  display: none;
+}
+
+.quiz__question {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 32px;
+  border-bottom: 1px solid #ffffff1a; /* Figma : stroke/tertiary */
+  transition: opacity 0.4s;
+}
+
+/* Répondue : 50 % ; à venir : 25 % (comme dans la maquette). */
+.quiz__question[data-state='done'] {
+  opacity: 0.5;
+}
+
+.quiz__question[data-state='next'] {
+  opacity: 0.25;
+}
+
+.quiz__label {
+  margin: 0;
+  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.quiz__options {
+  display: flex;
+  gap: 8px;
+}
+
+.quiz__option {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--dark-secondary); /* Figma : background/secondary */
+  color: var(--light);
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 18.2px;
+  letter-spacing: -0.18px;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.quiz__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  .quiz__option:hover {
+    background: #262626;
+  }
+}
+
+.quiz__option:has(input:checked) {
+  background: #f8f8f7;
+  color: var(--black);
+}
+
+.quiz__option:has(input:checked) .quiz__dot {
+  background: currentColor;
+}
+
+.quiz__option:has(input:focus-visible) {
+  outline: 1px solid var(--light);
+  outline-offset: 3px;
+}
+
+/* ─── Boutons ───────────────────────────────────────────────────────────── */
+
+/* « Précédent » : sur mobile seulement, où la question répondue n'est plus à l'écran. */
+.quiz__nav {
+  display: none;
+}
+
+.quiz__button {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.quiz__prev {
+  padding: 0;
+  background: none;
+  color: var(--light-muted);
+}
+
+/* Titres et résultat ne reçoivent le focus que par le script : pas de contour. */
+.quiz__label:focus,
+.quiz__result:focus {
+  outline: none;
+}
+
+/* ─── Résultat ──────────────────────────────────────────────────────────── */
+
+.quiz__result {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  color: var(--white);
+  text-align: center;
+  animation: quiz-in 0.8s cubic-bezier(0.19, 1, 0.22, 1) both; /* expo.out */
+}
+
+.quiz__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.quiz__score {
+  margin: 0;
+  font-size: 42px;
+  font-kerning: none;
+  line-height: 1.1;
+}
+
+.quiz__max {
+  color: var(--light-muted); /* Figma : typography/secondary */
+}
+
+.quiz__verdict {
+  margin: 0;
+  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-weight: 400;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.quiz__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.quiz__accept {
+  justify-content: center;
+  width: 144px;
+  background: #3c3c3b99; /* Figma : fills/secondary */
+  color: var(--white);
+}
+
+@keyframes quiz-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* Figma : le bouton fermer est à 44 px du haut et du bord droit. */
+@media (min-width: 721px) {
+  .quiz .case-close {
+    --close-x: 44px;
+  }
+}
+
+/* ─── Mobile : une question à la fois ───────────────────────────────────── */
+
+@media (max-width: 720px) {
+  .quiz__inner {
+    padding: 24px var(--case-padding) var(--case-padding);
+  }
+
+  .quiz__question:not([data-state='active']) {
+    display: none;
+  }
+
+  .quiz__question {
+    animation: quiz-in 0.6s cubic-bezier(0.19, 1, 0.22, 1) both;
+  }
+
+  .quiz__options {
+    flex-direction: column;
+  }
+
+  .quiz__option {
+    flex: none;
+    padding-block: 16px;
+  }
+
+  .quiz__nav {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz__question,
+  .quiz__result {
+    animation: none;
+  }
+
+  .quiz__bar,
+  .quiz__question,
+  .quiz__option {
+    transition: none;
+  }
+}

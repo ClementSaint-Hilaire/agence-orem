@@ -8,6 +8,9 @@ import { ease, reducedMotion } from '@/scripts/core/motion.js'
  * Un lien est actif si son data-nav contient le namespace de la page (ex. "projet").
  */
 export function updateNav(namespace, { animate = true } = {}) {
+  // Page affichée : une vue peut régler la navbar d'après elle (ex. sa marge, styles/views/realisations.css).
+  document.querySelector('.site-header')?.setAttribute('data-page', namespace)
+
   const links = [...document.querySelectorAll('[data-nav]')]
   const active = links.find((link) => link.dataset.nav.split(' ').includes(namespace))
 

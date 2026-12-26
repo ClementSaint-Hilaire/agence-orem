@@ -12,10 +12,13 @@
 
 @import '../components/header/header.css';
 @import '../components/transition-layers/transition-layers.css';
+@import '../components/cursor/cursor.css';
 @import '../components/media/media.css';
 @import '../components/project-card/project-card.css';
 @import '../components/projets-fav/projets-fav.css';
 @import '../components/expertises/expertises.css';
+@import '../components/annonces/annonces.css';
+@import '../components/quiz/quiz.css';
 @import '../components/next-project/next-project.css';
 @import '../components/hero-visual/hero-visual.css';
 @import '../components/case-head/case-head.css';
@@ -25,5 +28,6 @@
 @import '../components/case-next/case-next.css';
 
 @import './views/home.css';
+@import './views/realisations.css';
 @import './views/projet.css';
 @import './views/travaux.css';

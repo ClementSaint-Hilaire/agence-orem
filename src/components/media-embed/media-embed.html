@@ -1,0 +1,13 @@
+<!--
+  Page HTML intégrée dans le cadre d'un visuel (iframe) : maquette interactive, scène 3D…
+  Props :
+  - src    page à intégrer, servie par le site (ex. /travaux/<dossier>/scene.html)
+  - title  ce qu'elle montre, lu par les lecteurs d'écran
+  - class  format du cadre (ex. case-gallery__wide)
+
+  Chargée à l'approche seulement (loading="lazy"). Sur mobile, elle passe en mise en page
+  compacte (scripts/core/embeds.js).
+-->
+<div class="media {{ class }}">
+  <iframe src="{{ src }}" title="{{ title }}" loading="lazy" data-embed></iframe>
+</div>

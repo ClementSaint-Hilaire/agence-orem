@@ -97,6 +97,16 @@
   transition: color 0.4s;
 }
 
+/* Énumération : une virgule après chaque filtre, un point après le dernier
+   (« Marques et créateurs. » sur l'accueil, « Archives. » sur la page Réalisations). */
+.projets-fav__filter::after {
+  content: ',';
+}
+
+.projets-fav__filter:last-child::after {
+  content: '.';
+}
+
 .projets-fav__filter[aria-pressed='false'] {
   color: var(--muted);
 }
@@ -133,7 +143,7 @@
 
 /*
   Affichage en liste (Figma « projets-fav — liste ») : nom et résumé dans la 1re colonne,
-  puis la vignette du projet suivie de ses autres images, rognées au bord droit.
+  puis la vignette du projet suivie des images de son cas, à faire défiler horizontalement.
   Un trait sépare les lignes : --line (0 → 1) le dessine, projets-fav.js l'anime.
 */
 .projets-fav[data-view='list'] .projets-fav__item {
@@ -188,8 +198,13 @@
   position: relative; /* repère des images, pour les ranger derrière la vignette */
   display: flex;
   gap: 12px;
-  padding-left: calc(var(--thumb-w) + 12px);
-  overflow: hidden;
+  margin-left: calc(var(--thumb-w) + 12px); /* la vignette reste en place, les images défilent à côté */
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain; /* en bout de course, pas de « page précédente » au trackpad */
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 20%, transparent) transparent;
 }
 
 .projets-fav__shot {

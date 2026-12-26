@@ -7,6 +7,8 @@
   orange pour Site web : expertises.css), et ses livrables (annotations de la maquette)
   se posent autour du texte, comme les légendes du hero. Sur écran tactile, tout est
   affiché d'emblée.
+  À la souris, le curseur du site devient l’étiquette « découvrir » au-dessus des cartes
+  (data-cursor : components/cursor).
   Livrables : --x et --y placent le centre du mot dans la carte (en %), --i fixe l'ordre
   d'apparition. Gardez-les hors de la bande centrale (entre 32 % et 68 % de hauteur),
   réservée au texte.
@@ -14,11 +16,12 @@
 <section class="expertises" data-component="expertises" aria-labelledby="expertises-title">
   <div class="expertises__head">
     <h2 class="expertises__title" id="expertises-title">Le même niveau, partout où l’on vous voit.</h2>
-    <p class="expertises__intro">Une nouvelle identité, un nouveau site, <span class="expertises__intro-em">ou les deux.</span></p>
+    <!-- « ou les deux. » mène au contact : au survol, il cède la place à « nous contacter », souligné. -->
+    <p class="expertises__intro">Une nouvelle identité, un nouveau site, <a class="expertises__contact link-line" href="/contact.html"><span>ou les deux.</span> <span>nous contacter</span></a></p>
   </div>
 
   <div class="expertises__list">
-    <a class="expertise-card expertise-card--branding" href="#" aria-labelledby="expertise-branding" aria-describedby="expertise-branding-text">
+    <a class="expertise-card expertise-card--branding" href="#" data-cursor="découvrir" aria-labelledby="expertise-branding" aria-describedby="expertise-branding-text">
       <span class="expertise-card__bg" aria-hidden="true"></span>
       <div class="expertise-card__body">
         <h3 class="expertise-card__title" id="expertise-branding">Branding</h3>
@@ -38,7 +41,7 @@
       </ul>
     </a>
 
-    <a class="expertise-card expertise-card--site" href="#" aria-labelledby="expertise-site-web" aria-describedby="expertise-site-web-text">
+    <a class="expertise-card expertise-card--site" href="#" data-cursor="découvrir" aria-labelledby="expertise-site-web" aria-describedby="expertise-site-web-text">
       <span class="expertise-card__bg" aria-hidden="true"></span>
       <div class="expertise-card__body">
         <h3 class="expertise-card__title" id="expertise-site-web">Site web</h3>

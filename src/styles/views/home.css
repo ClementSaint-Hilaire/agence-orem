@@ -5,6 +5,29 @@
   background: var(--dark);
 }
 
+/* Marge latérale et écart entre les colonnes : --space (styles/base/variables.css).
+   La navbar est hors du container : header.js lui pose data-page="<namespace>". */
+.site-header[data-page='home'],
+[data-barba-namespace='home'] .projets-fav,
+[data-barba-namespace='home'] .expertises {
+  padding-inline: var(--space);
+}
+
+[data-barba-namespace='home'] .projets-fav__head,
+[data-barba-namespace='home'] .projets-fav[data-view='grid'] .projets-fav__list,
+[data-barba-namespace='home'] .projets-fav[data-view='list'] .project-card,
+[data-barba-namespace='home'] .expertises__head,
+[data-barba-namespace='home'] .expertises__list {
+  column-gap: var(--space);
+}
+
+/* Cartes empilées (encadrées sur écran tactile) : même écart qu'avec les bords. */
+@media (max-width: 720px) {
+  [data-barba-namespace='home'] .expertises__list {
+    row-gap: var(--space);
+  }
+}
+
 .hero {
   position: relative;
   height: 100vh;
@@ -69,7 +92,7 @@ html:not(.js) .hero__logo {
   la hauteur d'x de Trykker) se trouvent 0,1 em plus bas : on les remonte d'autant.
 */
 .hero__title {
-  --optical-lift: 0.05;
+  --optical-lift: 0.02;
 
   position: absolute;
   top: calc(50% - var(--optical-lift) * 100cqh - 0.1em);

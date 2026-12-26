@@ -1,4 +1,5 @@
 import { gsap } from 'gsap'
+import { appear } from './motion.js'
 
 /**
  * Images à attendre avant de dévoiler une page : celles marquées fetchpriority="high"
@@ -6,7 +7,7 @@ import { gsap } from 'gsap'
  *
  * La promesse est tenue quand elles sont chargées et décodées, prêtes à s'afficher d'un
  * coup, ou au bout de `timeout` ms : sur une connexion lente, on n'attend pas indéfiniment.
- * Une image encore en route apparaît alors en fondu une fois prête, sur la couleur
+ * Une image encore en route apparaît alors (de floue à nette) une fois prête, sur la couleur
  * d'attente de son cadre (--placeholder), plutôt que de se dessiner par morceaux.
  */
 export function priorityImages(container, timeout = 1000) {
@@ -19,8 +20,8 @@ export function priorityImages(container, timeout = 1000) {
 
   const late = new Promise((resolve) => setTimeout(resolve, timeout)).then(() => {
     for (const img of pending) {
-      img.style.opacity = '0'
-      decoded(img).then(() => gsap.to(img, { opacity: 1, duration: 0.6, ease: 'power2.out', clearProps: 'opacity' }))
+      gsap.set(img, appear.from)
+      decoded(img).then(() => gsap.to(img, { ...appear.to, clearProps: 'filter,opacity,visibility' }))
     }
   })
 

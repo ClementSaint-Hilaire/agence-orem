@@ -1,6 +1,6 @@
-import { gsap } from 'gsap'
-import { ease, reducedMotion } from '../core/motion.js'
 import { ensureBackdrop, parkedPath } from '../core/modal-backdrop.js'
+import { autoplayVideos } from '../core/videos.js'
+import { syncEmbeds } from '../core/embeds.js'
 
 /**
  * Vue « travaux » : un cas client, affiché comme une modale (styles/views/travaux.css).
@@ -8,7 +8,9 @@ import { ensureBackdrop, parkedPath } from '../core/modal-backdrop.js'
  * - Fond : la page d'où l'on vient, gardée derrière et floutée (transitions/modal.js) ;
  *   en arrivée directe, le visuel d'en-tête du cas, flouté.
  * - Le bouton fermer (et la touche Échap) ramène à cette page, sinon à l'accueil.
- * - Les blocs [data-scroll-reveal] apparaissent au scroll.
+ * - En fin de page, le prolongement de l'aperçu du cas suivant s'active (case-next.css).
+ * - Les vidéos des galeries jouent quand elles sont à l'écran (core/videos.js) ; les pages
+ *   intégrées passent en mise en page compacte sur mobile (core/embeds.js).
  */
 export default function travaux(container) {
   const close = container.querySelector('[data-case-close]')
@@ -25,17 +27,25 @@ export default function travaux(container) {
   }
   document.addEventListener('keydown', onKeydown)
 
-  if (!reducedMotion) {
-    for (const el of container.querySelectorAll('[data-scroll-reveal]')) {
-      gsap.from(el, {
-        autoAlpha: 0,
-        y: 40,
-        duration: 1,
-        ease: ease.out,
-        scrollTrigger: { trigger: el, start: 'top 85%' },
-      })
-    }
+  // Prolongement de l'aperçu, pour le rebond en fin de page : seulement une fois en bas,
+  // quand le bas du cas (celui de l'aperçu) touche celui de l'écran. Mesuré sur le cas et
+  // non sur la page : à la fermeture, il est fixé à l'écran et la page n'a plus de hauteur.
+  const floor = container.querySelector('.case-next__floor')
+  const onScroll = () => {
+    const atEnd = container.getBoundingClientRect().bottom <= innerHeight + 1
+    floor?.classList.toggle('is-visible', atEnd)
   }
+  addEventListener('scroll', onScroll, { passive: true })
+  addEventListener('resize', onScroll)
 
-  return () => document.removeEventListener('keydown', onKeydown)
+  const stopVideos = autoplayVideos(container)
+  const stopEmbeds = syncEmbeds(container)
+
+  return () => {
+    stopVideos()
+    stopEmbeds()
+    document.removeEventListener('keydown', onKeydown)
+    removeEventListener('scroll', onScroll)
+    removeEventListener('resize', onScroll)
+  }
 }
