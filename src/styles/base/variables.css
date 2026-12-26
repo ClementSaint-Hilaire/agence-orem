@@ -13,7 +13,7 @@
   --dark-muted: #43424299; /* Figma : typography/secondary en mode clair */
   --dark: #000000; /* Figma : background/primary en mode sombre (fond de l'accueil) */
   --dark-secondary: #181818; /* Figma : background/secondary (cadre des cas clients) */
-  --accent: #ff6200; /* orange : « + » de la FAQ au survol */
+  --accent: #ff6200; /* orange : « + » de la FAQ au survol, sélection de texte */
 
   --gutter: clamp(20px, 4vw, 56px);
   --radius: 14px;
