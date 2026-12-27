@@ -1,0 +1,37 @@
+/* Vue « site-web » (src/pages/site-web.html) — Figma « /site web ».
+   Même structure que la page Branding : styles de views/branding.css, JS de views/branding.js.
+   Ici, seulement ce qui diffère : le hero est en miroir, boutons à gauche et texte à droite
+   (Figma 147:1732). Sous 900 px, la disposition est celle de Branding. */
+
+@media (min-width: 901px) {
+  /* La colonne du texte fait 463 px de la maquette, ou plus si le titre l'exige : le
+     surtitre et le texte restent alignés. */
+  [data-barba-namespace='site-web'] .branding-hero__intro {
+    display: grid;
+    grid-template-columns: 1fr minmax(calc(463 * var(--u)), max-content);
+    align-items: center;
+  }
+
+  [data-barba-namespace='site-web'] .branding-hero__row {
+    display: contents;
+  }
+
+  [data-barba-namespace='site-web'] .branding-hero__eyebrow {
+    grid-column: 2;
+  }
+
+  [data-barba-namespace='site-web'] .branding-hero__text {
+    grid-area: 2 / 2;
+  }
+
+  /* Les deux boutons ont la même largeur, comme dans la maquette. */
+  [data-barba-namespace='site-web'] .branding-hero__actions {
+    grid-area: 2 / 1;
+    justify-self: start;
+    align-items: stretch;
+  }
+
+  [data-barba-namespace='site-web'] .branding-hero__actions .branding-btn {
+    justify-content: center;
+  }
+}

@@ -30,6 +30,7 @@ agence-orem/
 │   │   ├── realisations.html      → /realisations.html : la section projets-fav seule, avec le filtre « Archives »
 │   │   ├── branding.html          → /branding.html : l’offre Branding
 │   │   ├── branding/<slug>.html   → /branding/<slug>.html : les modales de la page Branding (niveaux de prestation)
+│   │   ├── site-web.html          → /site-web.html : l’offre Site web (même structure que Branding)
 │   │   ├── contact.html           → /contact.html : témoignage, logos clients et formulaire (composant contact)
 │   │   ├── projets/alpha.html     → /projets/alpha.html
 │   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
@@ -49,6 +50,8 @@ agence-orem/
 │   │   ├── faq/                   section « questions fréquentes » : onglets et questions dépliables (avec son JS)
 │   │   ├── faq-item/              une question dépliable (utilisé par faq)
 │   │   ├── livrables/             section « livrables » : liste dépliable et visuel associé (avec son JS)
+│   │   ├── livrables-site-web/    contenu des livrables de la page Site web (styles et JS de livrables)
+│   │   ├── faq-site-web/          questions de la FAQ de la page Site web (styles et JS de faq)
 │   │   ├── prestations/           modale « Nos niveaux de prestation » : deux offres et leur comparatif (avec son JS)
 │   │   ├── prestation-*/          une ligne et les en-têtes de ce comparatif
 │   │   ├── contact/               page Contact : témoignage, logos, formulaire / rendez-vous (avec son JS)
@@ -76,7 +79,7 @@ agence-orem/
 └── vite.config.js
 ```
 
-Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `branding`. Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `branding`, `site-web` (qui partage la vue `branding`). Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
 
 ## Composants HTML
 
@@ -134,6 +137,10 @@ Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` 
 - Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol : à la souris, c'est le curseur du site qui se transforme en ce trait (`components/cursor`).
 - `data-depth` : intensité de la parallaxe (1 = référence). On peut le mettre aussi sur le titre et les légendes.
 - Avec « Réduire les animations » activé ou sans JS, la composition finale s'affiche directement.
+
+## Site web (`/site-web.html`)
+
+Même structure que la page Branding, dont elle partage les classes, `styles/views/branding.css` et `scripts/views/branding.js` : une modification de ces fichiers touche les deux pages. Ce qui diffère est dans `styles/views/site-web.css` (hero en miroir). Le contenu propre à la page : `pages/site-web.html`, `components/faq-site-web/`, `components/livrables-site-web/` (sans modale de niveaux de prestation) et `public/images/site-web/`. En dehors du hero, des constats, de la liste des livrables, du manifeste et de la FAQ, les textes sont encore ceux de Branding.
 
 ## Branding (`/branding.html`)
 

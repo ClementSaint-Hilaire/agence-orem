@@ -1,0 +1,44 @@
+<!--
+  Section « livrables » de la page Site web (Figma « livrables website », 148:1763). Même
+  data-component que components/livrables : mêmes styles et même JS.
+  L'en-tête n'est pas dans la maquette : titre repris de Branding, à remplacer.
+
+  Un livrable = une image de .livrables__visual + un faq-item, dans le même ordre.
+-->
+<section class="livrables" data-component="livrables" aria-labelledby="livrables-title">
+  <div class="livrables__head">
+    <h2 class="livrables__title" id="livrables-title">Une identité qui vous ressemble. Des outils pour la faire vivre.</h2>
+    <a class="livrables__contact link-line" href="/contact.html">Parlons de votre site.</a>
+  </div>
+
+  <div class="livrables__body">
+    <!-- Sur écran étroit, le visuel reste à l'écran au-dessus de la liste (data-sticky : core/modal-backdrop.js). -->
+    <div class="livrables__visual" data-sticky>
+      <img class="livrables__image is-active" src="/images/site-web/livrables/identite-graphique.webp" alt="Charte graphique Maison &amp; Cinéma : palette de couleurs, typographies et iconographie" loading="lazy" decoding="sync" style="object-position: 50% 27%" />
+      <img class="livrables__image" src="/images/site-web/livrables/identite-verbale.webp" alt="Livret ouvert sur ses pages typographiques" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/site-web/livrables/maquettes.webp" alt="Page d’accueil du site Maison &amp; Cinéma, sur ordinateur et sur mobile" loading="lazy" decoding="sync" style="object-position: 74.7% 50%" />
+      <img class="livrables__image" src="/images/site-web/livrables/copywriting.webp" alt="Page du site de l’hôtel Eiffel Ségur détaillant les avantages de la réservation en direct" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/site-web/livrables/site-performant.webp" alt="Site de La Parenthèse affiché sur un écran" loading="lazy" decoding="sync" style="object-position: 100% 50%" />
+      <img class="livrables__image" src="/images/site-web/livrables/outils-analyse.webp" alt="Favicons et image de partage du site Maison &amp; Cinéma" loading="lazy" decoding="sync" style="object-position: 50% 0" />
+      <img class="livrables__image" src="/images/site-web/livrables/formation.webp" alt="Espace client en ligne du projet Eiffel Ségur" loading="lazy" decoding="sync" />
+      <img class="livrables__image" src="/images/site-web/livrables/evolution.webp" alt="Documents et cartes de visite aux couleurs d’Orem" loading="lazy" decoding="sync" />
+    </div>
+
+    <div class="livrables__aside">
+      <div class="livrables__list">
+        <!-- @include faq-item open="true" question="Fiche d’identité graphique" answer="<p>Un document de référence qui définit les fondations visuelles de votre site : couleurs, typographies, iconographie, composants et principes de composition. Il garantit une expérience cohérente, singulière et fidèle à votre identité sur l’ensemble de vos pages.</p>" -->
+        <!-- @include faq-item question="Fiche d’identité verbale" answer="<p>Un cadre éditorial qui définit votre ton, vos messages clés, votre vocabulaire et votre manière de vous adresser à vos audiences. Il garantit un discours cohérent avec votre positionnement, votre personnalité et les attentes de vos clients.</p>" -->
+        <!-- @include faq-item question="Maquettes PC et mobile" answer="<p>Une conception sur mesure de vos pages, adaptée aux différents formats d’écran. Chaque interface est pensée pour conjuguer exigence esthétique, confort de navigation et efficacité commerciale, avant même le développement de votre site.</p>" -->
+        <!-- @include faq-item question="Copywriting des pages" answer="<p>Des contenus rédigés pour rendre votre expertise compréhensible, valoriser vos différences et accompagner vos visiteurs dans leur prise de décision. Chaque message répond à un besoin précis, au bon moment de leur parcours.</p>" -->
+        <!-- @include faq-item question="Site web performant" answer="<p>Un site développé sur mesure, rapide, accessible et optimisé pour le référencement naturel (SEO) et les moteurs de recherche génératifs (GEO). Des fondations techniques pensées pour renforcer votre visibilité et soutenir durablement votre activité.</p>" -->
+        <!-- @include faq-item question="Outils d’analyse connectés" answer="<p>Des outils intégrés à votre site pour mesurer son audience, comprendre les comportements de vos visiteurs et suivre vos conversions. Vous disposez de données concrètes pour évaluer vos performances et orienter vos futures décisions.</p>" -->
+        <!-- @include faq-item question="Formation à la prise en main" answer="<p>Une formation personnalisée pour vous permettre d’administrer votre site en toute autonomie. Apprenez à modifier vos contenus, actualiser vos pages et exploiter les fonctionnalités d’intelligence artificielle pour accompagner vos évolutions.</p>" -->
+        <!-- @include faq-item question="Deux mois d’évolution inclus" answer="<p>Pendant les deux mois suivant la mise en ligne, nous analysons ensemble les premières performances de votre site lors de rendez-vous dédiés. Ces échanges permettent d’identifier les axes d’amélioration et de définir un plan d’action adapté.</p>" -->
+      </div>
+
+      <div class="livrables__actions">
+        <a class="branding-btn" href="/diagnostic.html">Mon identité est-elle à niveau ?</a>
+      </div>
+    </div>
+  </div>
+</section>

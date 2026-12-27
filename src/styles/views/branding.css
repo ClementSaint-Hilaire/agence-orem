@@ -1,8 +1,10 @@
 /* Vue « branding » (src/pages/branding.html) — Figma « /branding », première partie :
    visuels flottants et titre, constats au scroll, la section projets-fav, les livrables
-   (components/livrables), le manifeste, le processus, puis les témoignages, la faq et le pied de page. */
+   (components/livrables), le manifeste, le processus, puis les témoignages, la faq et le pied de page.
+   La page Site web (site-web.html) a la même structure et partage ces styles : ses différences sont
+   dans views/site-web.css. */
 
-[data-barba-namespace='branding'] {
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) {
   padding: 0;
   background: var(--dark);
   color: var(--light);
@@ -10,22 +12,23 @@
 
 /* Comme l'accueil et Réalisations : marge et écart entre les colonnes de --space, navbar alignée. */
 .site-header[data-page='branding'],
-[data-barba-namespace='branding'] .projets-fav,
-[data-barba-namespace='branding'] .livrables,
-[data-barba-namespace='branding'] .faq {
+.site-header[data-page='site-web'],
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav,
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .livrables,
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .faq {
   padding-inline: var(--space);
 }
 
-[data-barba-namespace='branding'] .projets-fav__head,
-[data-barba-namespace='branding'] .projets-fav[data-view='grid'] .projets-fav__list,
-[data-barba-namespace='branding'] .projets-fav[data-view='list'] .project-card,
-[data-barba-namespace='branding'] .livrables__head,
-[data-barba-namespace='branding'] .livrables__body {
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav__head,
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav[data-view='grid'] .projets-fav__list,
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav[data-view='list'] .project-card,
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .livrables__head,
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .livrables__body {
   column-gap: var(--space);
 }
 
 /* La section des constats donne déjà l'espace au-dessus. */
-[data-barba-namespace='branding'] .projets-fav {
+:is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav {
   padding-block: 0 32px;
 }
 
@@ -124,8 +127,8 @@
   display: flex;
   align-items: center;
   height: 26px;
-  padding: 0 10px;
-  border: 1px solid var(--white);
+  padding: 0 10.5px; /* 11 px avec le liseré */
+  border: 0.5px solid var(--white);
   background: var(--dark); /* reste lisible quand un visuel passe derrière */
   color: var(--white);
   white-space: nowrap;

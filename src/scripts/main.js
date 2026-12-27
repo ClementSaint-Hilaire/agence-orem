@@ -9,6 +9,7 @@ import { reducedMotion } from './core/motion.js'
 import { initHeaderScroll, initLogoHover, pauseHeaderScroll, updateNav } from '@/components/header/header.js'
 import { initCursor, lockCursor } from '@/components/cursor/cursor.js'
 import { initHitAreas, updateHitAreas } from './core/hit-areas.js'
+import { initPress } from './core/press.js'
 import { firstLoadTransition } from './transitions/first-load.js'
 import { sharedElementTransition } from './transitions/shared-element.js'
 import { instantTransition } from './transitions/instant.js'
@@ -31,6 +32,9 @@ initCursor()
 
 // Zone de clic élargie des boutons, réduite quand deux boutons voisins se chevauchent.
 initHitAreas()
+
+// Effet de pression des boutons et icônes cliquables.
+initPress()
 
 // ─── Cycle de vie des pages (valable pour toutes les transitions) ───────────
 
