@@ -6,13 +6,8 @@
   <body data-barba="wrapper">
     <!-- @include header -->
 
-    <!--
-      Modale ouverte depuis la page Branding (section « livrables »). namespace « travaux » :
-      elle s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
-      touche Échap qu'un cas client).
-      Comparatif : une ligne = un prestation-row (voir ses props). Styles : components/prestations.
-      Aucune animation d'apparition dans la modale : ni data-reveal, ni data-split.
-    -->
+    <!-- namespace « travaux » : cette page s'affiche en modale, comme un cas client. Pas de data-reveal
+         ni de data-split ici. -->
     <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Nos niveaux de prestation">
       <article class="case modale" aria-labelledby="modale-title">
         <div class="case-close-rail">
@@ -24,7 +19,6 @@
         <h1 class="visually-hidden" id="modale-title">Nos niveaux de prestation</h1>
 
         <div class="prestations" data-component="prestations">
-          <!-- Figma 138:1569 « Form » : textes et cotes repris tels quels de la maquette. -->
           <div class="prestations__offers">
             <section class="prestations__offer" aria-labelledby="offre-essentiel">
               <h2 id="offre-essentiel">essentiel</h2>

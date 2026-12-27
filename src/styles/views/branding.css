@@ -1,8 +1,4 @@
-/* Vue « branding » (src/pages/branding.html) — Figma « /branding », première partie :
-   visuels flottants et titre, constats au scroll, la section projets-fav, les livrables
-   (components/livrables), le manifeste, le processus, puis les témoignages, la faq et le pied de page.
-   La page Site web (site-web.html) a la même structure et partage ces styles : ses différences sont
-   dans views/site-web.css. */
+/* Partagé avec la page Site web (différences : views/site-web.css). */
 
 :is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) {
   padding: 0;
@@ -10,7 +6,6 @@
   color: var(--light);
 }
 
-/* Comme l'accueil et Réalisations : marge et écart entre les colonnes de --space, navbar alignée. */
 .site-header[data-page='branding'],
 .site-header[data-page='site-web'],
 :is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav,
@@ -27,14 +22,11 @@
   column-gap: var(--space);
 }
 
-/* La section des constats donne déjà l'espace au-dessus. */
 :is([data-barba-namespace='branding'], [data-barba-namespace='site-web']) .projets-fav {
   padding-block: 0 32px;
 }
 
-/* ─── Visuels flottants et titre ────────────────────────────────────────── */
-
-/* --u : 1 px de la maquette (1502 de large), tailles et positions gardent leurs proportions. */
+/* --u : 1 px de la maquette (1502 de large). */
 .branding-hero {
   padding-top: 64px;
   overflow-x: clip;
@@ -74,15 +66,15 @@
 
 .branding-hero__intro {
   position: absolute;
-  z-index: 1; /* les visuels passent derrière le texte */
-  top: calc(330 * var(--u)); /* plus haut que la maquette (409) : au milieu du premier écran */
+  z-index: 1;
+  top: calc(330 * var(--u));
   left: calc(129 * var(--u));
   right: calc(129 * var(--u));
   display: flex;
   flex-direction: column;
   gap: 20px;
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -105,12 +97,12 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: calc(568 * var(--u)); /* s'arrête avant le grand visuel */
+  max-width: calc(568 * var(--u));
 }
 
 .branding-hero__title {
   margin: 0;
-  font-size: clamp(24px, 2.4vw, 32px); /* Figma : New web typeramp/Title */
+  font-size: clamp(24px, 2.4vw, 32px);
   font-weight: 400;
   line-height: 1.1;
 }
@@ -122,14 +114,13 @@
   gap: 8px;
 }
 
-/* Boutons « animation-nav-cta » (zone de clic élargie : base/links.css) */
 .branding-btn {
   display: flex;
   align-items: center;
   height: 26px;
-  padding: 0 10.5px; /* 11 px avec le liseré */
+  padding: 0 10.5px;
   border: 0.5px solid var(--white);
-  background: var(--dark); /* reste lisible quand un visuel passe derrière */
+  background: var(--dark);
   color: var(--white);
   white-space: nowrap;
 }
@@ -148,7 +139,6 @@
   outline-color: var(--white);
 }
 
-/* Les retours à la ligne de la maquette ne tiennent que sur grand écran. */
 @media (max-width: 1199px) {
   .branding-hero__text br {
     display: none;
@@ -159,20 +149,17 @@
   }
 }
 
-/* ─── Constats ──────────────────────────────────────────────────────────── */
-
 .branding-pains {
-  --inset: 8.59vw; /* Figma : 129 px sur 1502 */
+  --inset: 8.59vw;
 
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   column-gap: 16px;
-  padding: 122px var(--inset) 208px; /* Figma : mêmes marges au-dessus et au-dessous de la liste */
+  padding: 122px var(--inset) 208px;
   font-family: var(--font-primary);
   letter-spacing: -0.01em;
 }
 
-/* Même rangée que la liste, et même hauteur : la phrase se déplace dans cette hauteur. */
 .branding-pains__aside {
   grid-area: 1 / 2 / 2 / 5;
 }
@@ -182,12 +169,11 @@
   position: sticky;
   top: calc(50svh - 34px);
   margin: 0;
-  padding: 18px 0; /* comme un constat : les textes s'alignent en haut et en bas */
+  padding: 18px 0;
   font-size: 13px;
   line-height: 1.2;
 }
 
-/* La liste va jusqu'à la marge de la page, au-delà de la grille. */
 .branding-pains__list {
   grid-area: 1 / 5 / 2 / -1;
   margin: 0 calc(var(--space) - var(--inset)) 0 0;
@@ -202,7 +188,6 @@
   text-wrap: balance;
 }
 
-/* is-scrubbed : posée par scripts/views/branding.js. Sans JS, tout reste lisible. */
 .branding-pains.is-scrubbed .branding-pains__item {
   opacity: 0.1;
   transition: opacity 0.4s;
@@ -212,15 +197,12 @@
   opacity: 1;
 }
 
-/* ─── Manifeste ─────────────────────────────────────────────────────────── */
-
-/* Les repères et le texte, côte à côte, forment un bloc centré. */
 .branding-manifesto {
   display: flex;
   justify-content: center;
   align-items: flex-start;
   gap: 64px;
-  padding: 80px 8.59vw; /* Figma : 129 px sur 1502 */
+  padding: 80px 8.59vw;
   font-family: var(--font-primary);
   letter-spacing: -0.01em;
 }
@@ -229,7 +211,6 @@
   flex: 0 1 614px;
 }
 
-/* Le texte passe en premier dans la page : « order » place les repères à sa gauche. */
 .branding-manifesto__aside {
   order: -1;
   flex: none;
@@ -240,12 +221,10 @@
 
 .branding-manifesto__text {
   margin: 0;
-  font-size: clamp(22px, 2.4vw, 32px); /* Figma : New web typeramp/Title */
+  font-size: clamp(22px, 2.4vw, 32px);
   line-height: 1.1;
 }
 
-/* is-scrubbed : posée par scripts/views/branding.js, qui fait passer chaque lettre au blanc.
-   Sans JS, tout le texte est blanc. */
 .branding-manifesto.is-scrubbed .branding-manifesto__text {
   color: var(--light-muted);
 }
@@ -255,7 +234,7 @@
   flex-direction: column;
   gap: 8px;
   margin: 0;
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
 }
 
@@ -268,7 +247,6 @@
   color: var(--light-muted);
 }
 
-/* Pastilles des clients, qui se chevauchent de 10 px */
 .branding-manifesto__clients {
   display: flex;
 }
@@ -289,10 +267,9 @@
   border: 1.5px solid var(--dark);
   border-radius: 50%;
   object-fit: cover;
-  transition: scale 0.3s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+  transition: scale 0.3s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* Nom du client, sous la pastille, en « Caption » */
 .branding-manifesto__tip {
   position: absolute;
   top: calc(100% + 8px);
@@ -314,7 +291,6 @@
   transition: opacity 0.2s;
 }
 
-/* La pastille survolée passe devant ses voisines */
 .branding-manifesto__client:is(:hover, :focus-visible) {
   z-index: 1;
 }
@@ -339,12 +315,10 @@
   }
 }
 
-/* ─── Processus ─────────────────────────────────────────────────────────── */
-
 .branding-process {
-  padding: 129px var(--space); /* Figma : cadre centré dans 747 px */
+  padding: 129px var(--space);
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -369,7 +343,6 @@
   color: var(--light-muted);
 }
 
-/* Trois colonnes, les mêmes pour le titre et pour les étapes */
 .branding-process__head,
 .branding-process__steps {
   display: grid;
@@ -385,14 +358,14 @@
 .branding-process__intro {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* le trait du lien s'arrête avec son texte */
+  align-items: flex-start;
   gap: 1px;
 }
 
 .branding-process .branding-process__title {
-  margin-top: -6px; /* la phrase s'aligne sur le haut des lettres */
+  margin-top: -6px;
   font-family: var(--font-secondary);
-  font-size: 30px; /* Figma : New web typeramp/SubTitle */
+  font-size: 30px;
   font-weight: 300;
   line-height: 1.1;
 }
@@ -414,8 +387,6 @@
 .branding-process__step h3 {
   font-size: inherit;
 }
-
-/* ─── Écran étroit (pas de tablette ni de mobile dans la maquette) ──────── */
 
 @media (max-width: 900px) {
   .branding-hero__stage {
@@ -478,7 +449,6 @@
     margin-top: 40px;
   }
 
-  /* Au bord de l'écran : le premier nom part de la gauche de sa pastille, sans déborder */
   .branding-manifesto__client:first-child .branding-manifesto__tip {
     left: 0;
     translate: 0;
@@ -500,7 +470,6 @@
     margin-top: 16px;
   }
 
-  /* Une ou deux colonnes selon la place */
   .branding-process__steps {
     grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
     gap: 40px 16px;

@@ -3,7 +3,8 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preload" href="/fonts/trykker-regular.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/lexend-deca-light.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="@/styles/main.css" />
-<!-- is-loading : écran noir et navbar masquée jusqu'au premier affichage (scripts/transitions/first-load.js) -->
 <script>document.documentElement.classList.add('js', 'is-loading')</script>
 <script type="module" src="@/scripts/main.js"></script>

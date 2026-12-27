@@ -1,14 +1,5 @@
 import { reducedMotion } from './motion.js'
 
-/**
- * Vidéos [data-autoplay] d'une page (composant media-video) : muettes, en boucle.
- *
- * Elles ne se chargent qu'à l'approche (preload="none"), jouent tant qu'elles sont à
- * l'écran et se mettent en pause en le quittant : on n'en fait pas tourner dix à la fois.
- * Avec « Réduire les animations », aucune ne démarre seule : leurs commandes s'affichent.
- *
- * Renvoie une fonction qui arrête tout (à appeler au démontage de la page).
- */
 export function autoplayVideos(container) {
   const videos = [...container.querySelectorAll('video[data-autoplay]')]
   if (!videos.length) return () => {}
@@ -16,7 +7,7 @@ export function autoplayVideos(container) {
   if (reducedMotion) {
     for (const video of videos) {
       video.controls = true
-      video.preload = 'metadata' // affiche la première image
+      video.preload = 'metadata'
       video.removeAttribute('aria-hidden') // ses commandes doivent rester accessibles
     }
     return () => {}
@@ -30,7 +21,7 @@ export function autoplayVideos(container) {
         else target.pause()
       }
     },
-    { rootMargin: '20% 0px' }, // démarre un peu avant d'entrer à l'écran, le temps de charger
+    { rootMargin: '20% 0px' },
   )
   videos.forEach((video) => observer.observe(video))
 

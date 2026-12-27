@@ -1,4 +1,3 @@
-/* Écran noir du premier chargement (scripts/transitions/first-load.js), rangé sous l'écran ensuite */
 .curtain {
   position: fixed;
   inset: 0;
@@ -7,13 +6,11 @@
   pointer-events: none;
 }
 
-/* Premier chargement (JS actif) : écran noir sur la page jusqu'à son entrée. */
 .is-loading .curtain {
   transform: none;
   background: var(--dark);
 }
 
-/* Reçoit la copie de l'élément partagé pendant le morphing (scripts/transitions/shared-element.js) */
 .flip-layer {
   position: fixed;
   inset: 0;
@@ -21,18 +18,13 @@
   pointer-events: none;
 }
 
-/*
-  Fond des cas clients (vue travaux) : sous la modale, la page d'où on vient, figée à sa
-  position de scroll (ou, en arrivée directe, le visuel du cas), sous un voile flou.
-  Affiché et masqué par scripts/core/modal-backdrop.js.
-*/
 .modal-backdrop {
   --backdrop-blur: 32px;
   --backdrop-shade: 0.4;
 
   position: fixed;
   inset: 0;
-  z-index: 0; /* sous la modale (vue travaux : z-index 1) */
+  z-index: 0;
   overflow: hidden;
   visibility: hidden;
   background: var(--dark);
@@ -44,7 +36,6 @@
   inset: 0;
 }
 
-/* Arrivée directe sur un cas client : son visuel d'en-tête sert de fond */
 .modal-backdrop__page > img {
   width: 100%;
   height: 100%;

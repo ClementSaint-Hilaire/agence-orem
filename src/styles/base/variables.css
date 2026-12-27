@@ -1,27 +1,24 @@
-/* Design tokens : couleurs, espacements, typo. Tout le site s'appuie dessus. */
 :root {
   --bg: #f2f0eb;
   --ink: #121212;
   --muted: #6d6a64;
   --placeholder: #dedad2;
 
-  /* Figma : typography/primary, background/primary, texte du CTA */
   --light: #f2f2f2;
   --white: #ffffff;
-  --black: #000012; /* Figma : aussi typography/primary en mode clair */
-  --light-muted: #f2f2f299; /* Figma : typography/secondary */
-  --dark-muted: #43424299; /* Figma : typography/secondary en mode clair */
-  --dark: #000000; /* Figma : background/primary en mode sombre (fond de l'accueil) */
-  --dark-secondary: #181818; /* Figma : background/secondary (cadre des cas clients) */
-  --accent: #ff6200; /* orange : « + » de la FAQ au survol, sélection de texte */
+  --black: #000012;
+  --light-muted: #f2f2f299;
+  --dark-muted: #43424299;
+  --dark: #000000;
+  --dark-secondary: #181818;
+  --accent: #ff6200;
 
   --gutter: clamp(20px, 4vw, 56px);
   --radius: 14px;
 
-  /* Accueil et Réalisations : marge latérale et écart entre les colonnes. */
   --space: 20px;
 
   --font: ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --font-primary: 'Trykker', Georgia, serif; /* Figma : font/familly/Primary */
-  --font-secondary: 'Lexend Deca', var(--font); /* Figma : font/familly/Secondary */
+  --font-primary: 'Trykker', Georgia, serif;
+  --font-secondary: 'Lexend Deca', var(--font);
 }

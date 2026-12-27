@@ -6,9 +6,8 @@
 <title>Maison &amp; Cinéma — Salle 3D</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&display=swap">
 <script>
-/* Intégration au cas d'étude : la mise en page « écran large » (maquette 1440 × 970, même ratio
-   que les visuels) est réduite proportionnellement via --s ; en mobile, le parent passe
-   ?layout=compact puis envoie { type:'case-embed:layout', compact } pour masquer la zone de texte. */
+/* Intégré au cas d'étude : la mise en page 1440 × 970 est réduite via --s ; en mobile, le parent passe
+   ?layout=compact puis envoie { type:'case-embed:layout', compact }. */
 (function(){
   var d = document.documentElement, W = 1440, H = 970;
   if (/[?&]layout=compact(&|$)/.test(location.search)) d.classList.add('is-compact');
@@ -27,14 +26,13 @@
 })();
 </script>
 <style>
-/* Maquette Figma « Frame 138 » : colonne texte 1fr (titre + accordéon) | maquette 3D 2fr. */
 :root{
   --bg:#FAFAF9;
   --surface:#FFFFFF;
-  --ink:#4A0A05;                       /* typography/primary */
-  --ink-2:rgba(74,10,5,.6);            /* typography/secondary */
-  --stroke-2:rgba(74,10,5,.3);         /* stroke/secondary */
-  --bg-2:#B2BDC4;                      /* background/secondary */
+  --ink:#4A0A05;
+  --ink-2:rgba(74,10,5,.6);
+  --stroke-2:rgba(74,10,5,.3);
+  --bg-2:#B2BDC4;
   --halo:rgba(74,10,5,.1);
   --f-primary:"General Sans Variable","General Sans","Helvetica Neue",Arial,sans-serif;
   --f-secondary:"General Sans Variable","General Sans","Helvetica Neue",Arial,sans-serif;
@@ -73,7 +71,6 @@ button{font:inherit;color:inherit}
 .acc-body>div{overflow:hidden;min-height:0}
 .acc-body p{margin:-4px 16px 16px;font-family:var(--f-secondary);font-weight:400;font-size:16px;line-height:1.2;letter-spacing:-.16px;color:var(--ink-2)}
 
-/* Maquette 3D */
 .stage{grid-area:stage;position:relative;min-width:0;min-height:0;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #scene:active{cursor:grabbing}
@@ -97,7 +94,6 @@ button{font:inherit;color:inherit}
 .hs[data-state="off"]{opacity:0;pointer-events:none}
 .is-fallback #scene,.is-fallback .layer,.is-fallback .reset{display:none}
 
-/* Mobile : seule la maquette 3D reste visible */
 html.is-compact .section{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage";padding:12px}
 html.is-compact .list-area{display:none}
 html.is-compact .reset{zoom:1}
@@ -175,10 +171,9 @@ const HOTSPOTS = [
 ];
 
 const DEFAULT_VIEW = { az:40, polar:62 };
-const INITIAL_ID = 'extension';                  // élément ouvert au chargement (comme la maquette)
+const INITIAL_ID = 'extension';
 const COL = { bg:0xFAFAF9, line:0xB2BDC4, hi:0x4A0A05, hiCss:'#4A0A05' };
 
-/* ------------------------------------------------------------------ Interface */
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), hsLayer = $('#hotspots'), acc = $('#acc');
 const byId = Object.fromEntries(HOTSPOTS.map(h => [h.id, h]));
@@ -236,7 +231,6 @@ $('#prev').addEventListener('click', () => step(-1));
 $('#next').addEventListener('click', () => step(1));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && selectedId) select(null); });
 
-/* ------------------------------------------------------------------ 3D */
 try { gl = init3D(); } catch (err) { console.warn(err); gl = null; }
 if (!gl) stage.classList.add('is-fallback');
 select(INITIAL_ID, false);
@@ -255,7 +249,6 @@ function init3D(){
   const TARGET = new THREE.Vector3(0, 1.5, 0.9);
   const deg = THREE.MathUtils.degToRad;
 
-  /* ---------- Outils de dessin ---------- */
   const P = {}, occluders = [];
   const FILL = new THREE.MeshBasicMaterial({ color:COL.bg, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1 });
   const part = k => P[k] || (P[k] = { solid:[], dash:[], fills:[], hls:[] });
@@ -306,18 +299,15 @@ function init3D(){
   }
   const HALF = Math.PI / 2;
 
-  /* ---------- Pièce : face intérieure ---------- */
   frame('room', -3, 3, 0, 3, -4, 4);
-  box('room', [0, 0.15, 2.9], [6, 0.3, 2.2], true);               // estrade
+  box('room', [0, 0.15, 2.9], [6, 0.3, 2.2], true);
   for (let z = -3; z <= 3; z++) seg('ceiling', [-3,3,z], [3,3,z], true);
 
-  /* ---------- Porte (mur droit) ---------- */
   rectX('door', 3, 2.7, 3.5, 0, 2.1); rectX('door', 3.3, 2.7, 3.5, 0, 2.1);
   for (const z of [2.7, 3.5]) { seg('door', [3,2.1,z], [3.3,2.1,z]); seg('door', [3,0,z], [3.3,0,z]); }
   rectX('door', 3.16, 2.74, 3.46, 0.02, 2.07);
   seg('door', [3.16,0.95,2.82], [3.16,1.12,2.82]);
 
-  /* ---------- Isolation phonique : boîte dans la boîte ---------- */
   frame('isolation', -3.12, 3.12, -0.12, 3.12, -4.12, 4.12, true);
   rectX('isolation', 3.12, 2.64, 3.56, 0, 2.16, true);
   for (const x of [-2.25,-0.75,0.75,2.25]) for (const z of [-3,-1,1,3]) box('isolation', [x,-0.06,z], [0.18,0.1,0.18]);
@@ -326,27 +316,22 @@ function init3D(){
   hlPlane('isolation', [0,1.5,-4.06], 6.12, 3, null, 0.45, hatch(6.12,3));
   hlPlane('isolation', [0,1.5, 4.06], 6.12, 3, null, 0.45, hatch(6.12,3));
 
-  /* ---------- Enveloppe : extension ---------- */
   frame('shell', -3.3, 3.3, -0.3, 3.3, -4.3, 4.3);
   hlPlane('shell', [0,-0.3,0], 6.6, 8.6, [-HALF,0,0], 0.08);
   hlPlane('shell', [0,3.3,0], 6.6, 8.6, [-HALF,0,0], 0.05);
 
-  /* ---------- Maison existante ---------- */
   const hx = 4.6, hz0 = 4.3, hz1 = 6.8, hy = 3.3, ry = 5.2, rz = (hz0 + hz1) / 2;
   frame('house', -hx, hx, 0, hy, hz0, hz1, true);
   for (const x of [-hx, hx]) poly('house', [[x,hy,hz0],[x,ry,rz],[x,hy,hz1]], false, true);
   seg('house', [-hx,ry,rz], [hx,ry,rz], true);
 
-  /* ---------- Éclairage intégré ---------- */
   rectY('lighting', -2.85, 2.85, -3.85, 3.85, 2.9, true);
   seg('lighting', [-3,0.06,1.79], [3,0.06,1.79], true);
 
-  /* ---------- Écran ---------- */
   rectZ('screen', -3.86, -2.1, 2.1, 0.8, 2.6);
   box('screen', [0,1.7,-3.9], [4.5,2.1,0.06]);
   hlPlane('screen', [0,1.7,-3.855], 4.2, 1.8, null, 0.1);
 
-  /* ---------- Traitement acoustique ---------- */
   for (const side of [-1, 1]) {
     const zs = side < 0 ? [-2.6,-1.2,0.2,1.6,3.0] : [-2.6,-1.2,0.2,1.6];
     for (const z of zs) {
@@ -364,7 +349,6 @@ function init3D(){
   for (let j = 1; j < 4; j++) seg('acoustic', [-1.2, 1.1+j*0.325, 3.878], [1.2, 1.1+j*0.325, 3.878]);
   hlPlane('acoustic', [0,1.75,3.875], 2.4, 1.3, null, 0.16);
 
-  /* ---------- Système audio ---------- */
   const speakers = [], LP = [0, 1.0, 0.75];
   const spk = () => { const k = 'spk' + speakers.length; speakers.push(k); return k; };
   for (const x of [-2.3, 2.3]) {
@@ -396,7 +380,6 @@ function init3D(){
   }
   byId.audio.parts = speakers.concat(['rays']);
 
-  /* ---------- Vidéoprojecteur ---------- */
   box('projector', [0,2.62,2.2], [0.45,0.18,0.5], true);
   seg('projector', [0,2.71,2.2], [0,2.995,2.2]);
   rectY('projector', -0.1, 0.1, 2.1, 2.3, 2.995);
@@ -409,7 +392,6 @@ function init3D(){
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
     hl('beam', g, 0.06); }
 
-  /* ---------- Fauteuils ---------- */
   function seat(x, y0, z){
     for (const s of [-1, 1]) box('seats', [x+s*0.4, y0+0.31, z], [0.1,0.62,0.9], true);
     box('seats', [x, y0+0.22, z-0.02], [0.7,0.44,0.82], true);
@@ -419,7 +401,6 @@ function init3D(){
   [-0.9, 0, 0.9].forEach(x => seat(x, 0, 0.6));
   [-1.35, -0.45, 0.45, 1.35].forEach(x => seat(x, 0.3, 2.9));
 
-  /* ---------- Styles des calques (o = opacité au repos, a = opacité en surbrillance) ---------- */
   const STYLE = {
     room:{o:1}, door:{o:1}, ceiling:{o:.6}, isolation:{o:.75}, shell:{o:.85}, house:{o:.55, a:.8},
     lighting:{o:.7}, screen:{o:1}, acoustic:{o:1}, projector:{o:1}, beam:{o:.5, a:.7},
@@ -442,7 +423,6 @@ function init3D(){
     p.hls.forEach(h => scene.add(h.mesh));
   }
 
-  /* ---------- Caméra et contrôles ---------- */
   const controls = new THREE.OrbitControls(camera, canvas);
   canvas.style.touchAction = 'pan-y';                     // le défilement vertical de la page reste possible sur mobile
   controls.target.copy(TARGET);
@@ -507,7 +487,6 @@ function init3D(){
   }
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
 
-  /* ---------- Hotspots ---------- */
   HOTSPOTS.forEach(h => { h.vec = new THREE.Vector3(...h.pos); h.nvec = h.normal ? new THREE.Vector3(...h.normal) : null; h.state = ''; });
   const proj = new THREE.Vector3(), dir = new THREE.Vector3(), toCam = new THREE.Vector3(), ray = new THREE.Raycaster();
   let frameN = 0;
@@ -532,7 +511,6 @@ function init3D(){
     }
   }
 
-  /* ---------- Mise en évidence ---------- */
   const cLine = new THREE.Color(COL.line), cHi = new THREE.Color(COL.hi), cTmp = new THREE.Color();
   function updateParts(dt){
     const now = performance.now();
@@ -553,7 +531,6 @@ function init3D(){
     }
   }
 
-  /* ---------- Boucle ---------- */
   let visible = true, last = performance.now();
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   function loop(t){

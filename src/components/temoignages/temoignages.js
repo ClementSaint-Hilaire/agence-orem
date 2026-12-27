@@ -1,13 +1,6 @@
 import { reducedMotion } from '@/scripts/core/motion.js'
 
-/**
- * Carrousel « temoignages » (temoignages.html).
- *
- * La barre active se remplit (animation CSS) ; à la fin, on passe à la diapositive suivante.
- * La pause (survol ou focus clavier d'un lien ou d'une barre, section hors écran) est donc
- * gérée par animation-play-state, dans temoignages.css. Un clic sur une barre mène à sa
- * diapositive. Avec « Réduire les animations », pas de défilement automatique.
- */
+/** La barre active se remplit en CSS (temoignages.css, pause comprise) ; son animationend passe à la suivante. */
 export default function temoignages(section) {
   const slides = [...section.querySelectorAll('.temoignages__slide')]
   const bars = [...section.querySelectorAll('.temoignages__bar')]
@@ -36,7 +29,6 @@ export default function temoignages(section) {
   section.addEventListener('animationend', onEnd)
   section.classList.toggle('is-auto', !reducedMotion)
 
-  // Ne défile que si la section occupe une bonne part de l'écran.
   const observer = new IntersectionObserver(
     ([entry]) => section.classList.toggle('is-visible', entry.isIntersecting),
     { threshold: 0.4 },

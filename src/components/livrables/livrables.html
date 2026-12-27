@@ -1,10 +1,4 @@
-<!--
-  Section « livrables » (Figma « livrables branding ») : titre, puis le visuel du livrable
-  déplié à gauche et la liste des livrables à droite. Les lignes dépliables sont celles de la
-  FAQ (composant faq-item, styles de faq/faq.css). Comportement : livrables.js.
-
-  Un livrable = une image de .livrables__visual + un faq-item, dans le même ordre.
--->
+<!-- Un livrable = une image de .livrables__visual + un faq-item, dans le même ordre. -->
 <section class="livrables" data-component="livrables" aria-labelledby="livrables-title">
   <div class="livrables__head">
     <h2 class="livrables__title" id="livrables-title">Une identité qui vous ressemble. Des outils pour la faire vivre.</h2>
@@ -12,7 +6,6 @@
   </div>
 
   <div class="livrables__body">
-    <!-- Sur écran étroit, le visuel reste à l'écran au-dessus de la liste (data-sticky : core/modal-backdrop.js). -->
     <div class="livrables__visual" data-sticky>
       <img class="livrables__image is-active" src="/images/branding/livrables/charte-graphique.webp" alt="Charte graphique imprimée, ouverte sur ses pages typographiques" loading="lazy" decoding="sync" />
       <img class="livrables__image" src="/images/branding/livrables/charte-editoriale.webp" alt="Planches d’une charte : typographies et couleurs" loading="lazy" decoding="sync" />
@@ -39,7 +32,6 @@
       </div>
 
       <div class="livrables__actions">
-        <!-- Ouvre en modale le comparatif des offres (pages/branding/niveaux-de-prestation.html). -->
         <a class="branding-btn branding-btn--solid" href="/branding/niveaux-de-prestation.html">Nos niveaux de prestation</a>
         <a class="branding-btn" href="/diagnostic.html">Mon identité est-elle à niveau ?</a>
       </div>

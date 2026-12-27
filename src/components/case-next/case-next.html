@@ -1,18 +1,3 @@
-<!--
-  « Voir le cas client suivant » : 128 px sous la modale, le haut de la modale suivante
-  dépasse du bas de l'écran. Un aplat noir avec ce texte.
-
-  Au clic, comme un défilement : cette forme monte en haut avec la modale suivante, dont
-  elle couvre l'en-tête, puis s'efface sur lui ; la modale actuelle sort par le haut
-  (scripts/transitions/modal.js).
-
-  .case-next__floor : son prolongement sous la fin de la page, pour le rebond du navigateur
-  quand on tire au-delà du bas (overscroll). Voir case-next.css.
-
-  Props :
-  - slug   identifiant du cas suivant (/travaux/<slug>.html)
-  - title  son nom (lu par les lecteurs d'écran)
--->
 <a class="case-next" href="/travaux/{{ slug }}.html">
   <span class="case-next__label">
     <span class="link-line">Voir le cas client suivant</span><span class="visually-hidden"> : {{ title }}</span>

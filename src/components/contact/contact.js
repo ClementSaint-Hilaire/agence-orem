@@ -1,11 +1,5 @@
 import { updateHitAreas } from '@/scripts/core/hit-areas.js'
 
-/**
- * Page Contact (contact.html) : choix formulaire / rendez-vous, et envoi du formulaire.
- *
- * L'envoi part vers l'attribut action du <form> (POST FormData). Tant qu'il est vide, rien
- * n'est envoyé : on le dit au visiteur plutôt que d'afficher un faux succès.
- */
 export default function contact(section) {
   const tabs = [...section.querySelectorAll('[role="tab"]')]
   const form = section.querySelector('.contact-form')
@@ -27,7 +21,6 @@ export default function contact(section) {
     if (tab) select(tab)
   }
 
-  // Clavier : les flèches passent d'un onglet à l'autre.
   const onKeydown = (e) => {
     const index = tabs.indexOf(e.target)
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]

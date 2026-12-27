@@ -5,7 +5,6 @@
   background: var(--placeholder);
 }
 
-/* L'image suit les changements de taille du cadre pendant le morphing. */
 .media > img,
 .media > video,
 .media > iframe {
@@ -16,12 +15,10 @@
   object-fit: cover;
 }
 
-/* Page intégrée (composant media-embed) */
 .media > iframe {
   border: 0;
 }
 
-/* Visuel pas encore fourni (src vide) : le cadre reste vide, couleur --placeholder. */
 .media > img[src=''] {
   display: none;
 }

@@ -16,28 +16,14 @@ import contact from '@/components/contact/contact.js'
 import livrables from '@/components/livrables/livrables.js'
 import prestations from '@/components/prestations/prestations.js'
 
-// JS propre à chaque type de page (« vue »), indexé par data-barba-namespace.
-// Nouvelle vue : créez scripts/views/xxx.js puis ajoutez-la ici.
-const views = { about, branding, home, projet, travaux, 'site-web': branding } // Site web : même structure que Branding
+const views = { about, branding, home, projet, travaux, 'site-web': branding }
 
-// JS des composants placés dans une page, indexé par leur data-component
-// (ex. <section data-component="projets-fav">). Même contrat qu'une vue : la fonction
-// reçoit l'élément du composant et peut renvoyer une fonction de démontage.
 const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer, contact, livrables, prestations }
 
-// container → { ctx, intro }
 const pages = new WeakMap()
 
-/**
- * Prépare une page avant qu'elle soit visible :
- * - découpe les titres [data-split] en lignes ;
- * - crée en pause l'animation d'entrée (les contenus sont donc déjà masqués : pas de flash) ;
- * - lance le JS de la vue (scripts/views/).
- * firstLoad : la page est celle par laquelle on arrive sur le site (chargement ou rechargement).
- * Tout est créé dans un gsap.context(), annulé d'un coup par unmountPage().
- */
 export function mountPage(container, { firstLoad = false } = {}) {
-  unmountPage(container) // jamais deux fois la même page
+  unmountPage(container)
   let intro
   const ctx = gsap.context(() => {
     intro = gsap.timeline({ paused: true })
@@ -56,8 +42,6 @@ export function mountPage(container, { firstLoad = false } = {}) {
       }
     }
 
-    // La vue reçoit l'animation d'entrée pour y ajouter la sienne (ex. intro de l'accueil).
-    // Une fonction renvoyée par la vue ou un composant est appelée au démontage.
     const cleanups = [...container.querySelectorAll('[data-component]')].map((el) =>
       components[el.dataset.component]?.(el, { intro }),
     )
@@ -68,20 +52,14 @@ export function mountPage(container, { firstLoad = false } = {}) {
   pages.set(container, { ctx, intro })
 }
 
-/**
- * Lance l'animation d'entrée : c'est la transition qui choisit le moment.
- * Renvoie une promesse tenue quand elle est terminée.
- */
 export function playIntro(container) {
   return pages.get(container)?.intro.play() ?? Promise.resolve()
 }
 
-/** La page est-elle déjà montée ? (ex. la page gardée derrière une modale, quand elle revient) */
 export function isMounted(container) {
   return pages.has(container)
 }
 
-/** Annule tout ce que la page a créé (tweens, ScrollTriggers, SplitText, écouteurs). */
 export function unmountPage(container) {
   pages.get(container)?.ctx.revert()
   pages.delete(container)

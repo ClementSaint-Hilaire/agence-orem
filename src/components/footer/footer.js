@@ -2,13 +2,6 @@ import { refreshCursor } from '@/components/cursor/cursor.js'
 import { reducedMotion } from '@/scripts/core/motion.js'
 import { autoplayVideos } from '@/scripts/core/videos.js'
 
-/**
- * Pied de page : la vidéo tourne en boucle quand elle est à l'écran (core/videos.js), son
- * coupé par défaut ; un clic sur elle le met ou le coupe.
- *
- * Avec « Réduire les animations », elle ne démarre pas seule (première image) : le premier
- * clic la lance, avec le son.
- */
 export default function footer(section) {
   const button = section.querySelector('.footer__media')
   const video = section.querySelector('.footer__video')
@@ -23,7 +16,7 @@ export default function footer(section) {
     if (video.paused) video.play().catch(() => {})
     button.setAttribute('aria-pressed', String(!video.muted))
     button.dataset.cursorIcon = video.muted ? 'sound-off' : 'sound-on'
-    refreshCursor() // l'icône change sous la souris immobile
+    refreshCursor()
   }
 
   button.addEventListener('click', onClick)

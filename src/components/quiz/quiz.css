@@ -1,10 +1,3 @@
-/*
-  Questionnaire (quiz.html) — Figma « modale quizz » (118:115), affiché dans une modale comme
-  un cas client : voile flou, marge haute et bouton fermer viennent de styles/views/travaux.css
-  et case-head.css.
-*/
-
-/* La modale va jusqu'au bas de l'écran : ni marge ni arrondi en bas. */
 main.quiz-page {
   display: flex;
   flex-direction: column;
@@ -18,7 +11,7 @@ main.quiz-page {
   max-width: 1000px;
   margin-inline: auto;
   border-radius: var(--case-radius) var(--case-radius) 0 0;
-  background: var(--dark); /* Figma : background/primary */
+  background: var(--dark);
   font-family: var(--font-primary);
   letter-spacing: -0.01em;
 }
@@ -58,8 +51,6 @@ main.quiz-page {
   background: var(--light);
 }
 
-/* ─── Questions ─────────────────────────────────────────────────────────── */
-
 .quiz__form {
   flex: 1;
   display: flex;
@@ -78,11 +69,10 @@ main.quiz-page {
   flex-direction: column;
   gap: 20px;
   padding-block: 32px;
-  border-bottom: 1px solid #ffffff1a; /* Figma : stroke/tertiary */
+  border-bottom: 1px solid #ffffff1a;
   transition: opacity 0.4s;
 }
 
-/* Répondue : 50 % ; à venir : 25 % (comme dans la maquette). */
 .quiz__question[data-state='done'] {
   opacity: 0.5;
 }
@@ -93,7 +83,7 @@ main.quiz-page {
 
 .quiz__label {
   margin: 0;
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.1;
 }
@@ -110,7 +100,7 @@ main.quiz-page {
   align-items: center;
   gap: 12px;
   padding: 8px 16px;
-  background: var(--dark-secondary); /* Figma : background/secondary */
+  background: var(--dark-secondary);
   color: var(--light);
   font-family: var(--font-secondary);
   font-size: 13px;
@@ -151,9 +141,6 @@ main.quiz-page {
   outline-offset: 3px;
 }
 
-/* ─── Boutons ───────────────────────────────────────────────────────────── */
-
-/* « Précédent » : sur mobile seulement, où la question répondue n'est plus à l'écran. */
 .quiz__nav {
   display: none;
 }
@@ -184,8 +171,6 @@ main.quiz-page {
   outline: none;
 }
 
-/* ─── Résultat ──────────────────────────────────────────────────────────── */
-
 .quiz__result {
   flex: 1;
   display: flex;
@@ -195,7 +180,7 @@ main.quiz-page {
   gap: 32px;
   color: var(--white);
   text-align: center;
-  animation: quiz-in 0.8s cubic-bezier(0.19, 1, 0.22, 1) both; /* expo.out */
+  animation: quiz-in 0.8s cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
 .quiz__summary {
@@ -213,12 +198,12 @@ main.quiz-page {
 }
 
 .quiz__max {
-  color: var(--light-muted); /* Figma : typography/secondary */
+  color: var(--light-muted);
 }
 
 .quiz__verdict {
   margin: 0;
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.2;
   text-wrap: balance;
@@ -234,7 +219,7 @@ main.quiz-page {
 .quiz__accept {
   justify-content: center;
   width: 144px;
-  background: #3c3c3b99; /* Figma : fills/secondary */
+  background: #3c3c3b99;
   color: var(--white);
 }
 
@@ -245,14 +230,11 @@ main.quiz-page {
   }
 }
 
-/* Figma : le bouton fermer est à 44 px du haut et du bord droit. */
 @media (min-width: 721px) {
   .quiz .case-close {
     --close-x: 44px;
   }
 }
-
-/* ─── Mobile : une question à la fois ───────────────────────────────────── */
 
 @media (max-width: 720px) {
   .quiz__inner {

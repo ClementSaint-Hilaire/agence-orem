@@ -6,11 +6,7 @@
   <body data-barba="wrapper">
     <!-- @include header -->
 
-    <!--
-      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
-      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
-      touche Échap qu'un cas client).
-    -->
+    <!-- namespace « travaux » : cette page s'affiche en modale, comme un cas client. -->
     <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Louis Montagne">
       <article class="case modale" aria-labelledby="modale-title">
         <div class="case-close-rail">
@@ -52,7 +48,6 @@
 
             <section class="profil__works">
               <h2 class="profil__heading">Réalisations</h2>
-              <!-- Les projets de la page Réalisations : ils ne sont écrits que dans components/projets-liste. -->
               <ul class="profil__grid">
                 <!-- @include projets-liste -->
               </ul>

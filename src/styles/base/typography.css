@@ -30,16 +30,12 @@
   margin: 0 0 1.2em;
 }
 
-/*
-  Masque des lignes d'un titre [data-split] (scripts/core/page.js). Il coupe à la hauteur de
-  la ligne : on l'agrandit vers le bas pour les jambages (p, g, y), sans déplacer le texte.
-*/
+/* Masque agrandi vers le bas pour les jambages, sans déplacer le texte. */
 .split-line-mask {
   margin-bottom: -0.2em;
   padding-bottom: 0.2em;
 }
 
-/* Texte lu par les lecteurs d'écran, mais pas affiché */
 .visually-hidden {
   position: absolute;
   width: 1px;

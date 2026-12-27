@@ -1,16 +1,10 @@
-<!--
-  Page Contact (Figma « /contact », 126:479).
-  - Formulaire : l'attribut action du <form> reçoit l'URL du service d'envoi (POST FormData :
-    Formspree, Netlify, n8n…). Vide, rien n'est envoyé et le visiteur en est averti (contact.js).
-  - Onglet « rendez-vous » : la maquette ne le dessine pas. Remplacez .contact-booking par
-    l'agenda en ligne (iframe iClosed, Calendly, Cal.com…).
--->
+<!-- Formulaire : renseigner l'attribut action (POST FormData) ; vide, rien n'est envoyé et le visiteur
+     en est averti (contact.js). Onglet rendez-vous : remplacer .contact-booking par l'agenda en ligne. -->
 <section class="contact" data-component="contact">
   <h1 class="visually-hidden">Contact</h1>
 
   <div class="contact__grid">
-    <!-- Forme de la maquette, figée en image (1,5×) : en SVG, son grain et ses flous prenaient
-         environ 1 s à chaque redessin et bloquaient la page. -->
+    <!-- Image et non SVG : son grain et ses flous prenaient environ 1 s à chaque redessin. -->
     <img class="contact__blob" src="/images/contact/blob.webp" alt="" width="2413" height="2174" decoding="async" />
 
     <div class="contact__aside">

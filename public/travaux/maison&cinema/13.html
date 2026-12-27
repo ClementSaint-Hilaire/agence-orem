@@ -6,9 +6,8 @@
 <title>Maison &amp; Cinéma — Le son en 3D</title>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&display=swap">
 <script>
-/* Intégration au cas d'étude : la mise en page « écran large » (maquette 1440 × 970, même ratio
-   que les visuels) est réduite proportionnellement via --s ; en mobile, le parent passe
-   ?layout=compact puis envoie { type:'case-embed:layout', compact } pour masquer la zone de texte. */
+/* Intégré au cas d'étude : la mise en page 1440 × 970 est réduite via --s ; en mobile, le parent passe
+   ?layout=compact puis envoie { type:'case-embed:layout', compact }. */
 (function(){
   var d = document.documentElement, W = 1440, H = 970;
   if (/[?&]layout=compact(&|$)/.test(location.search)) d.classList.add('is-compact');
@@ -30,7 +29,6 @@
 :root{--s:1;--s-ui:1}
 html,body{margin:0;height:100%;overflow:hidden;background:#FAFAF9}
 
-/* Tout est préfixé .mca pour cohabiter avec la section audiovisuelle sur la même page. */
 .mca{
   --mca-bg:#FAFAF9;--mca-surface:#FFFFFF;--mca-ink:#4A0A05;--mca-ink-2:rgba(74,10,5,.6);
   --mca-stroke-2:rgba(74,10,5,.3);--mca-bg-2:#B2BDC4;--mca-btn-c:#F7F3F3;--mca-halo:rgba(74,10,5,.1);
@@ -43,7 +41,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#FAFAF9}
 .mca button{font:inherit;color:inherit}
 .mca :focus-visible{outline:2px solid var(--mca-ink);outline-offset:2px}
 
-/* Maquette Figma « Frame 138 » : colonne accordéon 1fr | maquette 3D 2fr */
 .mca__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);height:100%;padding:calc(32px * var(--s))}
 .mca__list-area{display:flex;align-items:center;gap:24px;min-width:0;min-height:0;zoom:var(--s)}
 .mca__arrows{display:flex;flex-direction:column;gap:24px;flex-shrink:0}
@@ -62,7 +59,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#FAFAF9}
 .mca__body>div{overflow:hidden;min-height:0}
 .mca__body p{margin:-4px 16px 16px;font-family:var(--mca-font);font-weight:450;font-size:15px;line-height:1.2;letter-spacing:-.15px;color:var(--mca-ink-2)}
 
-/* Scène 3D */
 .mca__stage{position:relative;min-width:0;min-height:0;overflow:hidden}
 .mca__canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .mca__canvas:active{cursor:grabbing}
@@ -86,12 +82,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#FAFAF9}
 .mca__hs[data-state="occluded"]{opacity:.15;pointer-events:none}
 .mca__hs[data-state="off"]{opacity:0;pointer-events:none}
 
-/* Annotations techniques qui accompagnent les animations */
 .mca__label{position:absolute;left:0;top:0;padding:3px 6px 4px;background:var(--mca-surface);color:var(--mca-ink);box-shadow:0 0 0 1px rgba(74,10,5,.12);
   font-family:var(--mca-font);font-weight:500;font-size:12px;line-height:1.2;white-space:nowrap;opacity:0;will-change:transform,opacity}
 .mca.is-fallback .mca__canvas,.mca.is-fallback .mca__layer,.mca.is-fallback .mca__reset{display:none}
 
-/* Mobile : seule la maquette 3D reste visible */
 html.is-compact .mca__inner{grid-template-columns:minmax(0,1fr);padding:12px}
 html.is-compact .mca__list-area{display:none}
 html.is-compact .mca__actions{zoom:1}
@@ -178,12 +172,11 @@ const CONFIG = {
   positionnement: { pos:[2.48,1.3,-3.55],   normal:null,     parts:BEDS.concat(TOPS), stagger:true, view:{az:6, polar:40, target:[0,1.2,0.1], zoom:0.94} },
   calibration:    { pos:[0,1.24,0.7],       normal:null,     parts:['mic','micpts','screen'], view:{az:14, polar:64, target:[0,1.4,-1.3], zoom:0.84} },
 };
-const SHOW_LABELS = true;                  // petites annotations techniques pendant les animations
+const SHOW_LABELS = true;
 const DEFAULT_VIEW = { az:40, polar:62 };
-const INITIAL_ID = 'absorption';           // savoir-faire ouvert au chargement
+const INITIAL_ID = 'absorption';
 const COL = { bg:0xFAFAF9, line:0xB2BDC4, hi:0x4A0A05, hiCss:'#4A0A05' };
 
-/* ------------------------------------------------------------------ Interface */
 const $ = s => root.querySelector(s);
 const stage = $('.mca__stage'), hsLayer = $('[data-layer="hotspots"]');
 const rm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -240,7 +233,6 @@ root.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', ()
 root.addEventListener('keydown', e => { if (e.key === 'Escape' && selectedId) select(null); });
 select(INITIAL_ID, false);
 
-/* ------------------------------------------------------------------ Chargement de three.js (une seule fois par page) */
 function loadThree(){
   if (window.__mcThree) return window.__mcThree;
   const base = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
@@ -258,7 +250,6 @@ loadThree().then(() => {
   if (!gl) root.classList.add('is-fallback');
 }).catch(() => root.classList.add('is-fallback'));
 
-/* ------------------------------------------------------------------ 3D */
 function init3D(){
   const T = window.THREE;
   if (!T || !T.OrbitControls || !T.LineSegments2 || !T.LineMaterial) return null;
@@ -278,9 +269,8 @@ function init3D(){
   const clamp = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x;
   const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
-  const MLP = V(0, 1.08, 0.7);                        // position d'écoute principale (oreilles)
+  const MLP = V(0, 1.08, 0.7);
 
-  /* ---------- Outils de dessin ---------- */
   const P = {}, occluders = [];
   const FILL = new T.MeshBasicMaterial({ color:COL.bg, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1 });
   const part = k => P[k] || (P[k] = { solid:[], dash:[], fills:[], hls:[], parent:scene, boost:0, glow:0 });
@@ -335,18 +325,15 @@ function init3D(){
     return t;
   }
 
-  /* ---------- Pièce ---------- */
   frame('room', -3, 3, 0, 3, -4, 4);
-  box('room', [0, 0.15, 2.9], [6, 0.3, 2.2], true);               // estrade
+  box('room', [0, 0.15, 2.9], [6, 0.3, 2.2], true);
   for (let z = -3; z <= 3; z++) seg('ceiling', [-3,3,z], [3,3,z], true);
 
-  /* ---------- Porte ---------- */
   rectX('door', 3, 2.7, 3.5, 0, 2.1); rectX('door', 3.3, 2.7, 3.5, 0, 2.1);
   for (const z of [2.7, 3.5]) { seg('door', [3,2.1,z], [3.3,2.1,z]); seg('door', [3,0,z], [3.3,0,z]); }
   rectX('door', 3.16, 2.74, 3.46, 0.02, 2.07);
   seg('door', [3.16,0.95,2.82], [3.16,1.12,2.82]);
 
-  /* ---------- Isolation : boîte dans la boîte ---------- */
   frame('isolation', -3.12, 3.12, -0.12, 3.12, -4.12, 4.12, true);
   rectX('isolation', 3.12, 2.64, 3.56, 0, 2.16, true);
   for (const x of [-2.25,-0.75,0.75,2.25]) for (const z of [-3,-1,1,3]) box('isolation', [x,-0.06,z], [0.18,0.1,0.18]);
@@ -355,12 +342,10 @@ function init3D(){
   hlPlane('isolation', [0,1.5,-4.06], 6.12, 3, null, 0.28, hatch(6.12,3));
   hlPlane('isolation', [0,1.5, 4.06], 6.12, 3, null, 0.28, hatch(6.12,3));
 
-  /* ---------- Écran ---------- */
   rectZ('screen', -3.86, -2.1, 2.1, 0.8, 2.6);
   box('screen', [0,1.7,-3.9], [4.5,2.1,0.06]);
   hlPlane('screen', [0,1.7,-3.855], 4.2, 1.8, null, 0.05);
 
-  /* ---------- Absorption : panneaux muraux et nuage au plafond ---------- */
   const PANELS = [[-2.6,1.1],[-1.25,1.1],[0.1,1.1],[2.2,0.9]];
   for (const s of [-1, 1]) for (const [z, w] of PANELS) {
     box('absorb', [s*2.96, 1.45, z], [0.08, 1.6, w]);
@@ -370,7 +355,6 @@ function init3D(){
   box('absorb', [0,2.86,-0.6], [3,0.08,2.4]);
   hlPlane('absorb', [0,2.818,-0.6], 3, 2.4, [-HALF,0,0], 0.12);
 
-  /* ---------- Diffuseur (mur arrière) : puits de profondeurs différentes ---------- */
   const wells = [], NX = 8, NY = 5, DX0 = -1.2, DY0 = 0.95, CW = 0.3, ZB = 3.97;
   box('diffuser', [0,1.7,3.985], [2.44,1.54,0.03]);
   for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
@@ -382,7 +366,6 @@ function init3D(){
   }
   hlPlane('diffuser', [0,1.7,3.966], 2.4, 1.5, null, 0.08);
 
-  /* ---------- Pièges à basses (angles, du sol au plafond) ---------- */
   for (const [cx, cz, sx, sz] of [[-3,-4,1,1],[3,-4,-1,1],[-3,4,1,-1],[3,4,-1,-1]]) {
     const b = [cx + sx*0.5, cz], c = [cx, cz + sz*0.5];
     for (const y of [0, 3]) poly('bass', [[cx,y,cz],[b[0],y,b[1]],[c[0],y,c[1]]], true);
@@ -391,7 +374,6 @@ function init3D(){
     hlQuad('bass', [[b[0],0,b[1]],[c[0],0,c[1]],[c[0],3,c[1]],[b[0],3,b[1]]], 0.14);
   }
 
-  /* ---------- Enceintes (groupes orientables) ---------- */
   const SPK = {};
   function speaker(k, pos, ac, build, neutral, aim){
     const g = new T.Group(); g.position.set(pos[0], pos[1], pos[2]); scene.add(g);
@@ -418,7 +400,6 @@ function init3D(){
   for (const [k, x, z] of [['spk_TFL',-2,-1],['spk_TFR',2,-1],['spk_TRL',-2,2.4],['spk_TRR',2,2.4]]) speaker(k, [x,2.99,z], [0,0,0], topSpk, 0, false);
   const SPKS = Object.values(SPK);
 
-  /* ---------- Fauteuils ---------- */
   function seat(x, y0, z){
     for (const s of [-1, 1]) box('seats', [x+s*0.4, y0+0.31, z], [0.1,0.62,0.9], true);
     box('seats', [x, y0+0.22, z-0.02], [0.7,0.44,0.82], true);
@@ -428,7 +409,6 @@ function init3D(){
   [-0.9, 0, 0.9].forEach(x => seat(x, 0, 0.6));
   [-1.35, -0.45, 0.45, 1.35].forEach(x => seat(x, 0.3, 2.9));
 
-  /* ---------- Micro de mesure et autres points de mesure ---------- */
   seg('mic', [0,0.6,0.7], [0,0.98,0.7]);
   for (const [x, z] of [[-0.13,0.62],[0.13,0.62],[0,0.84]]) seg('mic', [0,0.6,0.7], [x,0.44,z]);
   circle('mic', [0,0.98,0.7], 0.022, 'y', false, 12); circle('mic', [0,1.1,0.7], 0.022, 'y', false, 12);
@@ -438,7 +418,6 @@ function init3D(){
     seg('micpts', [x,y-0.1,z], [x,y+0.1,z]); seg('micpts', [x-0.1,y,z], [x+0.1,y,z]); seg('micpts', [x,y,z-0.1], [x,y,z+0.1]);
   }
 
-  /* ---------- Calques (o = opacité au repos, a = en surbrillance) ---------- */
   const STYLE = { ceiling:{o:.55}, isolation:{o:.6}, diffuser:{o:.7, a:.9}, bass:{o:.9}, mic:{o:0, a:1}, micpts:{o:0, a:.7} };
   const lineMats = [];
   for (const [k, p] of Object.entries(P)) {
@@ -457,9 +436,8 @@ function init3D(){
     p.hls.forEach(h => p.parent.add(h.mesh));
   }
 
-  /* ---------- Couche d'animation : traits et points à l'encre (fondu par multiplication) ---------- */
   const INK = new T.Color(COL.hi);
-  let A = 1;                                               // intensité globale du savoir-faire dessiné
+  let A = 1;
   function makeFx(max, width){
     const pos = new Float32Array(max*6), col = new Float32Array(max*6).fill(1);
     const g = new T.LineSegmentsGeometry(); g.setPositions(pos); g.setColors(col);
@@ -512,7 +490,6 @@ function init3D(){
   }
   const fxT = makeFx(5000, 1.2), fxB = makeFx(2500, 2.2), pts = makePts(300);
 
-  /* Étiquettes HTML projetées */
   const labelLayer = $('[data-layer="labels"]'), labels = [];
   let labelN = 0, size = { w:1, h:1 };
   const proj = V();
@@ -529,7 +506,6 @@ function init3D(){
     L.el.style.opacity = proj.z > 1 ? 0 : a.toFixed(3);
   }
 
-  /* Primitives d'animation */
   const X = V(1,0,0), Y = V(0,1,0);
   const lerpV = (a, b, t) => V().copy(a).lerp(b, t);
   const perp = d => { const r = Math.abs(d.y) > 0.8 ? X : Y; return V().copy(r).addScaledVector(d, -r.dot(d)).normalize(); };
@@ -593,16 +569,15 @@ function init3D(){
   for (const x of [-0.16, 0.16]) for (const y of [-0.575, 0.575]) for (const z of [-0.175, 0.175]) BOX_FS.push(V(x, y, z));
   const BOX_EDGES = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
 
-  /* ---------- Animations, une par savoir-faire (t = secondes depuis la sélection) ---------- */
   const FX = {
     absorption(t){
       const v = 1.3, lam = 0.42, ph = TAU * v * t / lam;
       for (const [k, axis, val] of [['spk_L','x',-2.92],['spk_R','x',2.92],['spk_C','y',2.82]]) {
         const a = SPK[k].w, { p, n } = reflectOn(a, axis, val), L = a.distanceTo(p);
-        sine(fxB, a, p, 0.085, lam, ph, 0.3, 0.95, 0.5);                      // onde incidente
+        sine(fxB, a, p, 0.085, lam, ph, 0.3, 0.95, 0.5);
         const din = V().subVectors(p, a).normalize(), out = V().copy(din).addScaledVector(n, -2 * din.dot(n));
-        sine(fxT, p, V().copy(p).addScaledVector(out, 1.3), 0.014, lam, ph, 0.55, 0, 0, L);   // réflexion très atténuée
-        for (let i = 0; i < 3; i++) {                                          // énergie dissipée dans le panneau
+        sine(fxT, p, V().copy(p).addScaledVector(out, 1.3), 0.014, lam, ph, 0.55, 0, 0, L);
+        for (let i = 0; i < 3; i++) {
           const f = (t * 0.9 + i / 3) % 1;
           ring(fxT, V().copy(p).addScaledVector(n, 0.006), 0.04 + 0.3 * f, axis, Math.pow(1 - f, 1.5) * 0.75, 40);
         }
@@ -644,7 +619,7 @@ function init3D(){
         dashed(fxT, p, V().copy(p).addScaledVector(n, 0.5), 0.4, 0.05, 0.04);
         arcBetween(fxT, p, n, V().subVectors(a, p).normalize(), 0.26, 0.55);
         arcBetween(fxT, p, n, V().subVectors(MLP, p).normalize(), 0.3, 0.55);
-        if (axis === 'x') {                                                     // source miroir
+        if (axis === 'x') {
           dashed(fxT, m, p, 0.35, 0.08, 0.06);
           const s = SPK[k], c = BOX_FS.map(q => { const w = q.clone().applyMatrix4(s.g.matrixWorld); w.x = 2 * val - w.x; return w; });
           for (const [i, j] of BOX_EDGES) dashed(fxT, c[i], c[j], 0.35, 0.05, 0.04);
@@ -734,7 +709,7 @@ function init3D(){
         if (k === 'spk_L' || k === 'spk_SL' || k === 'spk_RL') label(V().copy(MLP).addScaledVector(dh, 1.3).add(V(0, 0.1, 0)), Math.round(Math.abs(th) * 180 / Math.PI) + '°', 1);
       }
       for (const k of TOPS) dashed(fxT, SPK[k].w, MLP, 0.35, 0.09, 0.07, t * 0.5);
-      for (const k of ['spk_L','spk_R']) {                                       // empreinte au sol prévue
+      for (const k of ['spk_L','spk_R']) {
         const s = SPK[k], c = [[-0.16,-0.175],[0.16,-0.175],[0.16,0.175],[-0.16,0.175]].map(([a, b]) =>
           V(s.pos.x + a * Math.cos(s.rot) + b * Math.sin(s.rot), 0.01, s.pos.z - a * Math.sin(s.rot) + b * Math.cos(s.rot)));
         for (let i = 0; i < 4; i++) dashed(fxT, c[i], c[(i + 1) % 4], 0.5, 0.05, 0.035);
@@ -779,7 +754,6 @@ function init3D(){
   };
   const FREEZE = { absorption:0.9, diffusion:2.25, reflexion:1.25, atmos:2.6, basses:0.15, isolation:1.7, positionnement:3, calibration:7.2 };
 
-  /* Positionnement : les enceintes partent d'une implantation « naïve » puis rejoignent leur place et s'orientent */
   let seqP = 1, seqR = 1;
   const backOut = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
   function updateSpeakers(dt, now){
@@ -813,7 +787,6 @@ function init3D(){
     for (let i = labelN; i < labels.length; i++) labels[i].el.style.opacity = 0;
   }
 
-  /* ---------- Caméra et contrôles ---------- */
   const controls = new T.OrbitControls(camera, canvas);
   canvas.style.touchAction = 'pan-y';                     // le défilement vertical de la page reste possible sur mobile
   controls.target.copy(TARGET);
@@ -879,7 +852,6 @@ function init3D(){
     zoom = view.zoom || 1;
   }
 
-  /* ---------- Points d'intérêt ---------- */
   FEATURES.forEach(f => { f.vec = V(...f.pos); f.nvec = f.normal ? V(...f.normal) : null; f.state = ''; });
   const dir = V(), toCam = V(), ray = new T.Raycaster();
   let frameN = 0;
@@ -904,7 +876,6 @@ function init3D(){
     }
   }
 
-  /* ---------- Mise en évidence des calques ---------- */
   const cLine = new T.Color(COL.line), cHi = new T.Color(COL.hi), cTmp = new T.Color();
   function updateParts(dt){
     const now = performance.now();
@@ -926,7 +897,6 @@ function init3D(){
     }
   }
 
-  /* ---------- Boucle ---------- */
   let visible = true, last = performance.now();
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
   function loop(t){

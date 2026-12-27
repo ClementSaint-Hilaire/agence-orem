@@ -1,7 +1,6 @@
 import { gsap } from 'gsap'
 import { ease, reducedMotion } from '../core/motion.js'
 
-/** Vue « projet » : apparitions au scroll (ScrollTrigger). */
 export default function projet(container) {
   if (reducedMotion) return
 

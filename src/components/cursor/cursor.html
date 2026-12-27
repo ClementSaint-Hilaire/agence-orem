@@ -1,16 +1,3 @@
-<!--
-  Curseur du site : la flèche (public/cursor.svg), qui se transforme en étiquette au-dessus
-  d'un élément [data-cursor] (ex. data-cursor="découvrir" sur les cartes d'expertises), et en
-  trait sous un lien souligné (.link-line). data-cursor-icon en plus : un bouton avec icône (footer).
-  À inclure en fin de <body>, hors du container Barba : il reste à l'écran pendant les transitions.
-
-  La forme (path) est tracée par cursor.js, à la souris seulement : il remplace alors le pointeur
-  natif. Sur écran tactile, sans JS, au-dessus d'une iframe ou d'un champ de saisie, c'est le
-  pointeur natif qui s'affiche (la même flèche, cursor.css).
-
-  Deux calques, la même forme : le second se fond dans la page comme le lien survolé
-  (ex. la navbar, en mix-blend-mode: difference). Voir cursor.css.
--->
 <div class="cursor" aria-hidden="true">
   <div class="cursor__layer">
     <svg class="cursor__shape" width="1" height="1"><path class="cursor__path" /></svg>

@@ -1,17 +1,10 @@
-/*
-  Section « expertises » (Figma « expertises ») : en-tête sur 2 colonnes (titre · accroche),
-  puis une carte par expertise, sur 2 colonnes elles aussi.
-
-  Mode sombre, comme projets-fav : --ink et --muted sont redéfinis pour la section.
-*/
 .expertises {
-  --ink: var(--light); /* Figma : typography/primary */
-  --muted: var(--light-muted); /* Figma : typography/secondary */
+  --ink: var(--light);
+  --muted: var(--light-muted);
 
   display: flex;
   flex-direction: column;
   gap: 64px;
-  /* La maquette s'arrête au bas des cartes : 128 px dessous, comme projets-fav. */
   padding: 128px 32px;
   background: var(--dark);
   color: var(--ink);
@@ -34,26 +27,20 @@
 .expertises__title {
   margin: 0;
   font: inherit;
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   line-height: 1.1;
 }
 
 .expertises__intro {
   margin: 0;
   color: var(--muted);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
 }
 
-/*
-  « ou les deux. » : lien vers le contact. Les deux textes partagent la même case : au
-  survol, « ou les deux. » se fond en « nous contacter » et le trait de .link-line
-  (styles/base/links.css) se dessine dessous.
-  La case prend la largeur du plus long, « nous contacter » : le trait a donc sa longueur.
-*/
 .expertises__contact {
   display: inline-grid;
-  margin: -4px 0 -6px; /* annule le padding du trait : la ligne de texte ne bouge pas */
+  margin: -4px 0 -6px;
   color: var(--ink);
 }
 
@@ -92,29 +79,21 @@
   row-gap: 32px;
 }
 
-/* ─── Carte ─────────────────────────────────────────────────────────────── */
-
 .expertise-card {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 712 / 843.37; /* Figma : 712 × 843 à 1500 px de large */
+  aspect-ratio: 712 / 843.37;
   padding: 24px;
   overflow: clip;
-  border: 1px solid transparent; /* le cadre apparaît au survol (Figma : 1re carte) */
+  border: 1px solid transparent;
   text-align: center;
-  isolation: isolate; /* le fond (z-index: -1) reste sous le texte, dans la carte */
-  transition: border-color 0.6s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+  isolation: isolate;
+  transition: border-color 0.6s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/*
-  Fonds au survol — Figma « gradiant about » (Branding, bleu) et « gradiant offre dev »
-  (Site web, orange). Dans la maquette : des bandes de couleur unies sous un flou
-  d'arrière-plan de 175 px. Ici, pas d'image : le rendu Figma a été relevé ligne à ligne
-  puis écrit en dégradé (moins d'1 niveau d'écart sur 255), sans ses paliers 8 bits.
-  Net à toutes les tailles ; il s'étire sur la hauteur de la carte.
-*/
+/* Dégradés relevés sur la maquette (flou de 175 px), sans image : garder tous les paliers. */
 .expertise-card--branding {
   --expertise-bg: linear-gradient(
     rgb(3.5 3.5 3.5) 0%,
@@ -180,8 +159,6 @@
   );
 }
 
-/* Au survol, le fond apparaît en montant du bas de la carte (son haut est presque noir :
-   l'espace découvert pendant la montée ne se voit pas). */
 .expertise-card__bg {
   position: absolute;
   inset: 0;
@@ -191,7 +168,7 @@
   translate: 0 12%;
   transition:
     opacity 0.5s ease-out,
-    translate 1.2s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+    translate 1.2s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .expertise-card__body {
@@ -204,14 +181,14 @@
 .expertise-card__title {
   margin: 0;
   font: inherit;
-  font-size: 32px; /* Figma : New web typeramp/Title */
+  font-size: 32px;
   line-height: 1.1;
 }
 
 .expertise-card__text {
   max-width: 370px;
   color: var(--muted);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
 }
 
@@ -222,10 +199,6 @@
 .expertise-card__lead {
   color: var(--ink);
 }
-
-/* ─── Livrables ─────────────────────────────────────────────────────────── */
-/* Boîtes de taille nulle centrées sur leur point (comme les légendes du hero) :
-   « translate » reste libre pour l'apparition. */
 
 .expertise-card__words {
   margin: 0;
@@ -242,21 +215,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink); /* #f2f2f2 */
-  font-family: var(--font-secondary); /* Lexend Deca Light */
+  color: var(--ink);
+  font-family: var(--font-secondary);
   font-size: 13px;
   font-weight: 300;
   line-height: 1.2;
   white-space: nowrap;
   opacity: 0;
   translate: 0 8px;
-  /* En sortant : tous ensemble, vite. */
   transition:
     opacity 0.3s ease-out,
     translate 0.6s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-/* Survol (ou focus clavier) : le cadre se dessine, les livrables se posent un à un. */
 .expertise-card:focus-visible {
   outline: none;
 }
@@ -281,7 +252,6 @@
   transition-delay: calc(0.1s + var(--i) * 0.05s);
 }
 
-/* Écran tactile : pas de survol, la carte est affichée telle quelle. */
 @media (hover: none) {
   .expertise-card {
     border-color: var(--ink);
@@ -302,8 +272,6 @@
   }
 }
 
-/* ─── Responsive (pas de tablette ni de mobile dans la maquette) ───────── */
-
 @media (max-width: 720px) {
   .expertises {
     gap: 48px;
@@ -320,7 +288,6 @@
     row-gap: 12px;
   }
 
-  /* Plus haute : le texte passe sur plus de lignes, les livrables gardent leur place. */
   .expertise-card {
     aspect-ratio: 4 / 5;
   }

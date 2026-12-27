@@ -1,16 +1,5 @@
-<!--
-  Les cartes de la section projets-fav, une <li> par projet : chaque projet n'est écrit
-  qu'ici, même quand la section affiche la liste deux fois (accueil).
-
-  data-category : une ou plusieurs catégories séparées par des espaces, parmi les value des
-  filtres (projets-fav.html). Chaque carte ouvre son cas client (src/pages/travaux/<slug>.html),
-  en modale.
-
-  Props :
-  - copie    suffixe des identifiants, pour qu'ils restent uniques quand la liste est répétée
-  - repeter  non vide : répète les deux premiers projets pour faire 9 (3 rangées de 3, comme
-             la maquette de l'accueil). À retirer quand il y aura assez de projets.
--->
+<!-- repeter : répète les deux premiers projets pour faire 9 (3 rangées de 3, comme la maquette de
+     l'accueil). À retirer quand il y aura assez de projets. -->
 <li class="projets-fav__item" data-category="hotellerie">
   <!-- @include project-card copie="{{ copie }}" slug="eiffel-segur" href="/travaux/eiffel-segur.html" src="/images/projets/eiffel-segur/cover.webp"
        title="Hôtel Eiffel Segur"
