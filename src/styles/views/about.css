@@ -14,6 +14,11 @@
   margin: 0;
 }
 
+/* Même marge de navbar que sur Réalisations (--space). */
+.site-header[data-page='about'] {
+  padding-inline: var(--space);
+}
+
 /* La navbar (52 px) passe par-dessus la composition, comme dans la maquette (1500 × 900). */
 .agence {
   --ux: calc(100cqw / 1500);
