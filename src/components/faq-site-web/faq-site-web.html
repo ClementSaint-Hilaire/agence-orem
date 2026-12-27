@@ -1,0 +1,55 @@
+<!--
+  Section « faq » de la page Site web. Même data-component que components/faq : mêmes styles
+  et même JS, seuls les onglets et les questions changent.
+-->
+<section class="faq" data-component="faq" aria-labelledby="{{ id ?? faq }}-title">
+  <h2 class="visually-hidden" id="{{ id ?? faq }}-title">Questions fréquentes</h2>
+
+  <div class="faq__tabs" role="tablist" aria-label="Thèmes des questions">
+    <button class="faq__tab" type="button" role="tab" id="{{ id ?? faq }}-tab-enjeux" aria-controls="{{ id ?? faq }}-enjeux" aria-selected="true">Les enjeux</button>
+    <button class="faq__tab" type="button" role="tab" id="{{ id ?? faq }}-tab-methode" aria-controls="{{ id ?? faq }}-methode" aria-selected="false" tabindex="-1">La méthode</button>
+    <button class="faq__tab" type="button" role="tab" id="{{ id ?? faq }}-tab-performance" aria-controls="{{ id ?? faq }}-performance" aria-selected="false" tabindex="-1">La performance</button>
+  </div>
+
+  <div class="faq__panel" role="tabpanel" id="{{ id ?? faq }}-enjeux" aria-labelledby="{{ id ?? faq }}-tab-enjeux">
+    <!-- @include faq-item open="true" question="Comment savoir si votre site web actuel vous fait perdre des opportunités commerciales&nbsp;?" answer="
+      <p>Posez-vous trois questions. Un visiteur comprend-il ce que vous faites en quelques secondes&nbsp;? Votre site vous apporte-t-il des demandes de contact régulières&nbsp;? Osez-vous l’envoyer à un prospect important&nbsp;? Si l’une des réponses est non, votre site vous coûte probablement des clients.</p>
+    " -->
+    <!-- @include faq-item question="À quel moment une refonte de site web devient-elle une priorité pour une entreprise B2B&nbsp;?" answer="
+      <p>Quand votre site ne reflète plus votre activité&nbsp;: nouvelle offre, nouvelle cible, montée en gamme. Quand il ne vous apporte plus de demandes. Quand chaque modification passe par un prestataire. Ou au lancement de votre entreprise, pour partir sur une base solide plutôt que de refaire votre site un an plus tard.</p>
+    " -->
+    <!-- @include faq-item question="Pourquoi un beau site web ne suffit-il pas à convaincre et à convertir&nbsp;?" answer="
+      <p>Parce qu’un visiteur ne cherche pas un beau site&nbsp;: il cherche une réponse. Que faites-vous, est-ce pour lui, pourquoi vous faire confiance, comment vous contacter&nbsp;? Si ces réponses ne sont pas claires, le design ne sauve rien. Nous travaillons d’abord le message, puis la forme.</p>
+    " -->
+    <!-- @include faq-item question="Quelle différence entre un site vitrine classique et un site web vraiment utile pour le business&nbsp;?" answer="
+      <p>Un site vitrine classique présente votre entreprise. Un site utile la fait choisir. Il répond aux questions de vos clients, montre des preuves (cas clients, chiffres, témoignages) et guide chaque visiteur vers une prise de contact. Et il se mesure&nbsp;: vous savez combien de demandes il vous apporte.</p>
+    " -->
+  </div>
+
+  <div class="faq__panel" role="tabpanel" id="{{ id ?? faq }}-methode" aria-labelledby="{{ id ?? faq }}-tab-methode" hidden>
+    <!-- @include faq-item open="true" question="Comment concevez-vous un site web B2B qui aide vraiment à convaincre et à générer des demandes&nbsp;?" answer="
+      <p>Nous commençons par clarifier votre positionnement et vos messages&nbsp;: notre offre Conseil est incluse au démarrage. Nous définissons ensuite le rôle de chaque page, écrivons des textes qui répondent aux questions de vos clients, puis dessinons et développons le site autour d’un objectif simple&nbsp;: la prise de contact. Pour un site vitrine, comptez environ quatre semaines.</p>
+    " -->
+    <!-- @include faq-item question="Pourquoi concevoir un site web sur Webflow plutôt que sur WordPress ou un autre CMS&nbsp;?" answer="
+      <p>Pour ce que Webflow vous permet une fois le site livré. Vous modifiez un texte ou une image directement sur la page, sans risque de casser la mise en page. Aucune extension à mettre à jour&nbsp;: hébergement, sécurité et sauvegardes sont inclus. Et votre site est rapide par défaut, ce que Google apprécie.</p>
+    " -->
+    <!-- @include faq-item question="Le SEO fait-il partie de la conception du site web dès le départ&nbsp;?" answer="
+      <p>Oui. La structure des pages, les titres, les textes et les données techniques sont pensés pour Google dès le départ, et pour être cités par les assistants IA comme ChatGPT. En cas de refonte, nous migrons votre site sans perdre votre référencement&nbsp;: c’est ce que nous avons fait pour Huchet Demorge, en passant de WordPress à Webflow.</p>
+    " -->
+    <!-- @include faq-item question="Travaillez-vous page par page avec des objectifs précis&nbsp;?" answer="
+      <p>Oui. Chaque page répond à une question précise de vos clients&nbsp;: que faites-vous, est-ce pour moi, pourquoi vous, comment avancer. Nous écrivons et dessinons chaque page pour cette question, et nous plaçons vos preuves là où le visiteur hésite.</p>
+    " -->
+  </div>
+
+  <div class="faq__panel" role="tabpanel" id="{{ id ?? faq }}-performance" aria-labelledby="{{ id ?? faq }}-tab-performance" hidden>
+    <!-- @include faq-item open="true" question="Comment mesurez-vous la performance d’un site web au-delà du trafic&nbsp;?" answer="
+      <p>Nous installons Google Analytics, la Search Console et Tag Manager sur chaque site. Vous savez d’où viennent vos visiteurs, ce qu’ils lisent, sur quelles recherches Google vous apparaissez et, surtout, combien de demandes de contact votre site vous apporte. Le trafic seul ne veut rien dire&nbsp;: ce qui compte, ce sont vos demandes.</p>
+    " -->
+    <!-- @include faq-item question="Peut-on faire évoluer un site web progressivement sans tout refaire&nbsp;?" answer="
+      <p>Oui, c’est même le plus rentable. Votre site est construit en sections réutilisables&nbsp;: vous créez de nouvelles pages vous-même, à votre charte. Et avec notre offre Évolution, réservée à nos clients, nous améliorons votre site chaque mois à partir de vos chiffres, au lieu d’attendre une refonte complète.</p>
+    " -->
+    <!-- @include faq-item question="Comment un site web devient-il un vrai actif business pour une entreprise&nbsp;?" answer="
+      <p>Quand il vous apporte des demandes régulières, sans que vous ayez à le pousser. Le site du Crayon Groupe a généré plus de 1&nbsp;000 demandes qualifiées depuis sa mise en ligne, avec 70&nbsp;% de son trafic issu de Google, sans budget média. Un site bien construit continue de travailler pour vous, même quand vous ne parlez pas.</p>
+    " -->
+  </div>
+</section>

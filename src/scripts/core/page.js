@@ -18,7 +18,7 @@ import prestations from '@/components/prestations/prestations.js'
 
 // JS propre à chaque type de page (« vue »), indexé par data-barba-namespace.
 // Nouvelle vue : créez scripts/views/xxx.js puis ajoutez-la ici.
-const views = { about, branding, home, projet, travaux }
+const views = { about, branding, home, projet, travaux, 'site-web': branding } // Site web : même structure que Branding
 
 // JS des composants placés dans une page, indexé par leur data-component
 // (ex. <section data-component="projets-fav">). Même contrat qu'une vue : la fonction

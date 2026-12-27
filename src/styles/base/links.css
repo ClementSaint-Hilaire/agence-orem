@@ -60,3 +60,15 @@
   bottom: calc(var(--hit-b, var(--hit-extend)) * -1);
   left: calc(var(--hit-l, var(--hit-extend)) * -1);
 }
+
+/* Effet de pression (core/press.js) : l'échelle d'un bouton enfoncé. Un bouton peut avoir la
+   sienne en redéfinissant --press-scale dans son CSS. */
+:root {
+  --press-scale: 0.9;
+}
+
+/* Pendant l'effet, le bouton rétrécit mais pas sa zone de clic : sinon un clic près du bord
+   d'un bouton large serait perdu. */
+[data-pressed]::before {
+  scale: calc(1 / var(--press-scale));
+}

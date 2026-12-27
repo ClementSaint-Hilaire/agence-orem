@@ -25,10 +25,11 @@
   margin: 14vh calc(var(--gutter) * -1) 0;
 }
 
-/* Accueil, Réalisations et Branding : container sans marge, et marges latérales de --space. */
+/* Accueil, Réalisations, Branding et Site web : container sans marge, et marges latérales de --space. */
 [data-barba-namespace='home'] > .footer,
 [data-barba-namespace='realisations'] > .footer,
-[data-barba-namespace='branding'] > .footer {
+[data-barba-namespace='branding'] > .footer,
+[data-barba-namespace='site-web'] > .footer {
   --footer-x: var(--space);
 
   margin: 0;
@@ -141,8 +142,8 @@ html:not(.js) .footer__toggle {
 /* La navbar a le même bouton (.nav-cta, header.css). */
 .footer__cta {
   justify-content: center;
-  padding: 0 15px; /* 16 px avec le liseré : 129 px de large, comme la maquette */
-  border: 1px solid var(--white);
+  padding: 0 15.5px; /* 16 px avec le liseré : 129 px de large, comme la maquette */
+  border: 0.5px solid var(--white);
   white-space: nowrap;
 }
 

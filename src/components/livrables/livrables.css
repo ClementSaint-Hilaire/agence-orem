@@ -4,6 +4,8 @@
   les boutons en bas. Lignes dépliables : components/faq/faq.css, ici plus resserrées.
 */
 .livrables {
+  --inset: 13.76%; /* retrait de la liste dans sa colonne. Figma : 98 px sur 712 */
+
   display: flex;
   flex-direction: column;
   gap: 64px;
@@ -39,7 +41,8 @@
 .livrables__contact {
   --cursor-line: var(--accent);
 
-  justify-self: end;
+  justify-self: start;
+  margin-left: var(--inset); /* commence au même endroit que la liste */
 }
 
 .livrables__contact::after {
@@ -83,7 +86,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 32px;
-  padding-left: 13.76%; /* Figma : 98 px sur 712 */
+  padding-left: var(--inset);
 }
 
 /* Vide : avec space-between, la liste se place au milieu de la hauteur. */
@@ -131,7 +134,7 @@
   }
 
   .livrables__contact {
-    justify-self: start;
+    margin-left: 0;
   }
 
   .livrables__body {

@@ -4,7 +4,7 @@ import { SplitText } from 'gsap/SplitText'
 import { appear, reducedMotion } from '../core/motion.js'
 
 /**
- * Vue « branding » (src/pages/branding.html).
+ * Vue « branding » (src/pages/branding.html), aussi utilisée par « site-web » (site-web.html).
  *
  * - À l'arrivée, les visuels apparaissent un à un, du plus flou au plus net.
  * - Au scroll, parallaxe : chaque visuel avance selon sa profondeur (data-speed). En haut de
@@ -69,7 +69,8 @@ function highlight(section) {
 }
 
 // Le texte du manifeste passe du gris au blanc, lettre après lettre, au rythme du scroll. La
-// course finit au milieu de l'écran ; « clamp » la raccourcit quand la page s'arrête avant.
+// course commence quand le paragraphe est entièrement à l'écran et finit au tiers haut ;
+// « clamp » la raccourcit quand la page s'arrête avant.
 function spell(section) {
   const text = section.querySelector('.branding-manifesto__text')
 
@@ -85,6 +86,6 @@ function spell(section) {
     duration: 1,
     ease: 'none',
     stagger: 1,
-    scrollTrigger: { trigger: text, start: 'top 95%', end: 'clamp(center 50%)', scrub: 0.6 },
+    scrollTrigger: { trigger: text, start: 'top 70%', end: 'clamp(center 35%)', scrub: 0.6 },
   })
 }

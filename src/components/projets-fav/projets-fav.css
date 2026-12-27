@@ -95,6 +95,8 @@
 }
 
 .projets-fav__filter {
+  --press-scale: 0.95; /* effet de pression plus léger (core/press.js) */
+
   transition: color 0.4s;
 }
 
