@@ -1,10 +1,4 @@
-/**
- * Permet d'écrire src="@/scripts/main.js" ou href="@/styles/main.css" dans le HTML.
- *
- * Au build, Vite résout déjà l'alias. En dev, il ne le fait pas dans le HTML :
- * ce plugin le traduit en /@fs/… (chemin que Vite utilise pour servir un fichier
- * situé hors de sa racine, ici src/pages).
- */
+// Vite résout l'alias @/ au build, pas en dev dans le HTML : on le traduit en /@fs/…
 export default function htmlAlias({ replacement }) {
   let dev = false
 

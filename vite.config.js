@@ -9,15 +9,15 @@ const src = resolve(root, 'src')
 const pages = resolve(src, 'pages')
 
 export default defineConfig({
-  root: pages, // un fichier de src/pages = une URL du site
-  publicDir: resolve(root, 'public'), // copié tel quel (images, polices, favicon)
+  root: pages,
+  publicDir: resolve(root, 'public'),
   envDir: root,
   resolve: {
-    alias: { '@': src }, // @/scripts/…, @/styles/…, @/components/…
+    alias: { '@': src },
   },
   plugins: [
-    htmlComponents({ dir: resolve(src, 'components') }), // d'abord les composants…
-    htmlAlias({ replacement: src }), // …puis les @/ qu'ils contiennent
+    htmlComponents({ dir: resolve(src, 'components') }), // avant htmlAlias, qui traite aussi leurs @/
+    htmlAlias({ replacement: src }),
   ],
   build: {
     outDir: resolve(root, 'dist'),
@@ -26,8 +26,6 @@ export default defineConfig({
   },
 })
 
-// Toutes les pages .html de src/pages, sous-dossiers compris.
-// Ajouter une page = créer le fichier, rien d'autre à déclarer.
 function findPages(dir) {
   return Object.fromEntries(
     readdirSync(dir, { recursive: true })

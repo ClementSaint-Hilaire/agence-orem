@@ -1,10 +1,5 @@
-/*
-  Modale « Notre méthodologie » (src/pages/agence/methodologie.html) — Figma « modale process ».
-  Trois colonnes : la vidéo reste au centre de l'écran, les étapes montent au scroll, l'une
-  après l'autre, à gauche puis à droite. Lecture de la vidéo : core/videos.js.
-*/
 .methode {
-  --step: clamp(360px, 68svh, 611px); /* d'une étape à la suivante (maquette : 611 px) */
+  --step: clamp(360px, 68svh, 611px);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -13,13 +8,11 @@
   letter-spacing: -0.01em;
 }
 
-/* La vidéo et les étapes occupent la même case : les unes défilent autour de l'autre. */
 .methode > * {
   grid-area: 1 / 1;
 }
 
-/* Un écran de haut, collé en haut : la vidéo y est centrée. Le décalage la place, à
-   l'ouverture, au milieu de la partie visible de la modale, comme dans la maquette. */
+/* Le margin-top négatif place la vidéo, à l'ouverture, au milieu de la partie visible de la modale. */
 .methode__media {
   position: sticky;
   top: 0;
@@ -27,7 +20,7 @@
   align-self: start;
   display: flex;
   align-items: center;
-  width: calc((100% - 16px) / 3); /* colonne du milieu */
+  width: calc((100% - 16px) / 3);
   height: 100vh;
   height: 100svh;
   margin-top: -113px;
@@ -36,7 +29,7 @@
 .methode__video {
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover; /* vidéo verticale sur fond noir : on en garde le carré central */
+  object-fit: cover;
 }
 
 .methode__steps {
@@ -60,19 +53,18 @@
 .methode__title {
   margin: 0;
   color: var(--white);
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.1;
 }
 
 .methode__text {
   margin: 0;
-  color: var(--light-muted); /* Figma : typography/secondary */
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  color: var(--light-muted);
+  font-size: 13px;
   line-height: 1.2;
 }
 
-/* Pas de mobile dans la maquette : la vidéo reste en haut, les étapes passent dessous. */
 @media (max-width: 720px) {
   .methode {
     --step: 40svh;
@@ -89,7 +81,6 @@
     background: var(--dark);
   }
 
-  /* Fondu sous la vidéo : les étapes s'y effacent */
   .methode__media::after {
     content: '';
     position: absolute;

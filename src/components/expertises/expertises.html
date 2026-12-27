@@ -1,22 +1,8 @@
-<!--
-  Section « expertises » (Figma « expertises ») : titre et accroche, puis une carte par expertise.
-  Comportement : expertises.js (apparition au scroll).
-
-  Chaque carte est un lien vers l'offre.
-  Au survol ou au focus, son cadre et son fond en dégradé apparaissent (bleu pour Branding,
-  orange pour Site web : expertises.css), et ses livrables (annotations de la maquette)
-  se posent autour du texte, comme les légendes du hero. Sur écran tactile, tout est
-  affiché d'emblée.
-  À la souris, le curseur du site devient l’étiquette « découvrir » au-dessus des cartes
-  (data-cursor : components/cursor).
-  Livrables : --x et --y placent le centre du mot dans la carte (en %), --i fixe l'ordre
-  d'apparition. Gardez-les hors de la bande centrale (entre 32 % et 68 % de hauteur),
-  réservée au texte.
--->
+<!-- Livrables : --x, --y = centre du mot dans la carte (en %), --i = ordre d'apparition. Les garder
+     hors de la bande centrale (32 % à 68 % de hauteur), réservée au texte. -->
 <section class="expertises" data-component="expertises" aria-labelledby="expertises-title">
   <div class="expertises__head">
     <h2 class="expertises__title" id="expertises-title">Le même niveau, partout où l’on vous voit.</h2>
-    <!-- « ou les deux. » mène au contact : au survol, il cède la place à « nous contacter », souligné. -->
     <p class="expertises__intro">Une nouvelle identité, un nouveau site, <a class="expertises__contact link-line" href="/contact.html"><span>ou les deux.</span> <span>nous contacter</span></a></p>
   </div>
 

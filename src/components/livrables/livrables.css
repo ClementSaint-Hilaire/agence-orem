@@ -1,10 +1,5 @@
-/*
-  Section « livrables » (Figma « livrables branding ») : en-tête sur 2 colonnes, puis le
-  visuel (712 × 843 dans la maquette) et la liste des livrables, centrée en hauteur, avec
-  les boutons en bas. Lignes dépliables : components/faq/faq.css, ici plus resserrées.
-*/
 .livrables {
-  --inset: 13.76%; /* retrait de la liste dans sa colonne. Figma : 98 px sur 712 */
+  --inset: 13.76%;
 
   display: flex;
   flex-direction: column;
@@ -13,7 +8,7 @@
   background: var(--dark);
   color: var(--light);
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -32,38 +27,33 @@
 
 .livrables__title {
   margin: 0;
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.1;
 }
 
-/* Seul le trait est orange : celui du curseur du site (--cursor-line), et celui du clavier. */
 .livrables__contact {
   --cursor-line: var(--accent);
 
   justify-self: start;
-  margin-left: var(--inset); /* commence au même endroit que la liste */
+  margin-left: var(--inset);
 }
 
 .livrables__contact::after {
   background: var(--accent);
 }
 
-/* ─── Visuel ────────────────────────────────────────────────────────────── */
-
 .livrables__visual {
   position: relative;
   overflow: hidden;
 }
 
-/* Hauteur de la maquette, sans la fixer : si la liste est plus haute, le visuel la suit. */
 .livrables__visual::before {
   content: '';
   display: block;
   padding-top: calc(843.372 / 712 * 100%);
 }
 
-/* Une seule image à la fois, remplacée d'un coup, sans fondu. */
 .livrables__image {
   position: absolute;
   inset: 0;
@@ -77,8 +67,6 @@
 .livrables__image.is-active {
   visibility: visible;
 }
-
-/* ─── Liste et boutons ──────────────────────────────────────────────────── */
 
 .livrables__aside {
   display: flex;
@@ -120,8 +108,6 @@
   gap: 10px;
 }
 
-/* ─── Écran étroit (pas de tablette ni de mobile dans la maquette) ──────── */
-
 @media (max-width: 900px) {
   .livrables {
     gap: 48px;
@@ -143,7 +129,6 @@
     gap: 16px;
   }
 
-  /* Reste en haut de l'écran pendant qu'on parcourt la liste : on voit l'image changer. */
   .livrables__visual {
     position: sticky;
     top: 0;

@@ -1,12 +1,8 @@
-<!--
-  Calques des transitions, hors du container Barba.
-  À inclure en fin de <body>, après le <main> : Barba prend le premier [data-barba="container"]
-  du document, et la page gardée derrière une modale (.modal-backdrop) en est un aussi.
--->
+<!-- À inclure après le <main> : Barba prend le premier [data-barba="container"] du document, et la
+     page gardée derrière une modale (.modal-backdrop) en est un aussi. -->
 <div class="curtain" aria-hidden="true"></div>
 <div class="flip-layer" aria-hidden="true"></div>
 
-<!-- Fond des cas clients (modales) : la page d'où on vient, figée et floutée (scripts/core/modal-backdrop.js) -->
 <div class="modal-backdrop" aria-hidden="true" inert>
   <div class="modal-backdrop__page"></div>
   <div class="modal-backdrop__veil"></div>

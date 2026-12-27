@@ -6,11 +6,7 @@
   <body data-barba="wrapper">
     <!-- @include header -->
 
-    <!--
-      Modale ouverte depuis la page Agence (a-propos.html). namespace « travaux » : elle
-      s'affiche par-dessus la page d'où l'on vient (mêmes transitions, bouton fermer et
-      touche Échap qu'un cas client).
-    -->
+    <!-- namespace « travaux » : cette page s'affiche en modale, comme un cas client. -->
     <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Foire aux questions">
       <article class="case modale" aria-labelledby="modale-title">
         <div class="case-close-rail">
@@ -20,7 +16,6 @@
         </div>
 
         <h1 class="visually-hidden" id="modale-title">Foire aux questions</h1>
-        <!-- Design de la section « faq » (components/faq), sans onglets ; une question = un faq-item. -->
         <section class="faq" data-component="faq" aria-labelledby="faq-title">
           <h2 class="visually-hidden" id="faq-title">Questions fréquentes</h2>
 

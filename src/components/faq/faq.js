@@ -3,27 +3,18 @@ import { updateHitAreas } from '@/scripts/core/hit-areas.js'
 import { reducedMotion } from '@/scripts/core/motion.js'
 
 /**
- * Section « faq » (faq.html) : onglets et questions dépliables. La modale FAQ de la page
- * Agence (pages/agence/faq.html) en reprend le design, sans onglets.
- *
- * Au clic, le script ne change que des attributs (aria-selected, aria-expanded, hidden) :
- * l'affichage et les animations sont dans faq.css. Une seule question dépliée à la fois par
- * panneau.
- *
- * La hauteur de la section est fixe : chaque panneau réserve la place de l'onglet le plus haut
- * avec sa plus longue réponse dépliée, pour que la suite de la page ne bouge jamais.
+ * Hauteur de section fixe : chaque panneau réserve celle de l'onglet le plus haut avec sa plus
+ * longue réponse dépliée, pour que la suite de la page ne bouge jamais.
  */
 export default function faq(section) {
   const tabs = [...section.querySelectorAll('[role="tab"]')]
 
-  // Les questions ont bougé : repères de scroll et zones de clic à recalculer.
   const refresh = () => {
     ScrollTrigger.refresh()
     updateHitAreas()
   }
 
-  // Hauteur d'un panneau avec sa plus longue réponse dépliée. La question dépliée a moins de
-  // marge en bas (faq.css) : on la compte repliée, soit quelques pixels réservés en plus.
+  // La question dépliée a moins de marge en bas (faq.css) : comptée repliée, quelques pixels en plus.
   const tallest = (panel) => {
     let closed = 0
     let longest = 0
@@ -39,7 +30,6 @@ export default function faq(section) {
   const panels = [...section.querySelectorAll('.faq__panel')]
   let height = 0
 
-  // Renvoie true si la hauteur réservée a changé.
   const fixHeight = () => {
     // Les onglets masqués sont affichés le temps de la mesure : synchrone, rien ne se voit.
     const hidden = panels.filter((panel) => panel.hidden)
@@ -52,8 +42,7 @@ export default function faq(section) {
     return true
   }
 
-  // Tout de suite, avant les repères de scroll de la page ; puis à chaque fois qu'un texte
-  // change de taille (largeur d'écran, chargement de la police).
+  // Tout de suite, avant les repères de scroll de la page.
   fixHeight()
   const observer = new ResizeObserver(() => fixHeight() && refresh())
   for (const text of section.querySelectorAll('.faq-item__label, .faq-item__content')) observer.observe(text)
@@ -68,8 +57,6 @@ export default function faq(section) {
     refresh()
   }
 
-  // La réponse qui se replie au-dessus remonte la question cliquée : on la garde à l'écran,
-  // sous la navbar (surtout sur mobile, où les réponses sont longues).
   let frame = 0
   const keepVisible = (question) => {
     const floor = Math.min(question.getBoundingClientRect().top, 80)
@@ -94,10 +81,9 @@ export default function faq(section) {
     const above = questions.slice(0, questions.indexOf(question))
     if (above.some((other) => other.getAttribute('aria-expanded') === 'true')) keepVisible(question)
     for (const other of questions) other.setAttribute('aria-expanded', open && other === question)
-    if (reducedMotion) refresh() // sinon : à la fin de la transition
+    if (reducedMotion) refresh()
   }
 
-  // Clavier : les flèches passent d'un onglet à l'autre.
   const onKeydown = (e) => {
     const index = tabs.indexOf(e.target)
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]

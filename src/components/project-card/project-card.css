@@ -1,4 +1,3 @@
-/* Carte de projet (Figma « projets-fav ») : visuel, puis nom et résumé. Au survol, les images du cas défilent (project-card.js). */
 .project-card {
   display: flex;
   flex-direction: column;
@@ -10,8 +9,7 @@
   border-radius: 0;
 }
 
-/* Survol : les images du cas sont empilées dans le visuel, une seule visible à la fois
-   (project-card.js). Le reset donne display: block aux img, ce qui annule [hidden]. */
+/* Le reset donne display: block aux img, ce qui annulerait [hidden]. */
 .project-card__media > img[hidden] {
   display: none;
 }
@@ -21,7 +19,7 @@
   flex-direction: column;
   gap: 8px;
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -33,7 +31,6 @@
   font: inherit;
 }
 
-/* Le nom prend la couleur du texte ; le résumé, --muted (redéfini par la section qui contient la carte). */
 .project-card__description {
   color: var(--muted);
 }

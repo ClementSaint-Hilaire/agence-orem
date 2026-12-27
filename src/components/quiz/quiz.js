@@ -1,24 +1,16 @@
 import { updateHitAreas } from '@/scripts/core/hit-areas.js'
 import { reducedMotion } from '@/scripts/core/motion.js'
 
-// Phrase de résultat : du seuil le plus haut au plus bas, le premier atteint l'emporte.
+// Du seuil le plus haut au plus bas : le premier atteint l'emporte.
 const VERDICTS = [
   [17.5, 'Votre image est à la hauteur. Reste à la faire rayonner.'],
   [10, 'Votre image commence à prendre du retard sur votre entreprise.'],
   [0, 'Vous avez clairement besoin d’une mise à jour…'],
 ]
 
-const PAUSE = 400 // ms : le temps de voir sa réponse cochée avant qu'elle ne laisse la place
+const PAUSE = 400
 const mobile = window.matchMedia('(max-width: 720px)') // même limite que quiz.css
 
-/**
- * Questionnaire (quiz.html) : répondre fait passer à la question suivante, puis la note sur 20
- * s'affiche après la dernière.
- *
- * Chaque question porte data-state : « done » (répondue), « active » ou « next » (à venir, non
- * cliquable). quiz.css en tire l'affichage : opacités sur ordinateur, où les réponses déjà
- * données restent modifiables, et une seule question à l'écran sur mobile.
- */
 export default function quiz(root) {
   const form = root.querySelector('.quiz__form')
   const questions = [...root.querySelectorAll('.quiz__question')]
@@ -31,7 +23,7 @@ export default function quiz(root) {
   const behavior = reducedMotion ? 'instant' : 'smooth'
   let current = 0
   let timer = 0
-  let arrows = false // la sélection vient d'être déplacée aux flèches du clavier
+  let arrows = false
 
   const render = () => {
     questions.forEach((question, i) => {
@@ -50,7 +42,6 @@ export default function quiz(root) {
     const question = questions[current]
     question.querySelector('.quiz__label').focus({ preventScroll: true })
 
-    // Mobile : la question est seule, en haut. Ordinateur : elle vient au milieu de l'écran.
     if (mobile.matches) return window.scrollTo({ top: 0, behavior })
     const { top, height } = question.getBoundingClientRect()
     const offset = top + height / 2 - innerHeight / 2
@@ -64,7 +55,7 @@ export default function quiz(root) {
     result.querySelector('.quiz__value').textContent = score.toLocaleString('fr-FR')
     result.querySelector('.quiz__verdict').textContent = VERDICTS.find(([min]) => score >= min)[1]
     form.hidden = true
-    header.classList.add('visually-hidden') // le résultat est seul à l'écran
+    header.classList.add('visually-hidden')
     result.hidden = false
     status.textContent = 'Résultat'
     updateHitAreas()
@@ -72,18 +63,17 @@ export default function quiz(root) {
     result.focus({ preventScroll: true })
   }
 
-  // Une réponse est validée. Modifier une réponse plus haut ne fait pas bouger la progression.
   const commit = (question) => {
     const index = questions.indexOf(question)
     if (index !== current) return
     clearTimeout(timer)
     if (index === questions.length - 1) timer = setTimeout(showResult, PAUSE)
     else if (mobile.matches) timer = setTimeout(go, PAUSE, index + 1)
-    else go(index + 1) // la suite s'allume aussitôt
+    else go(index + 1)
   }
 
-  // Un clic, un appui ou Espace valide. Les flèches, elles, ne font que déplacer la sélection
-  // (le navigateur émet pourtant un clic) : Entrée ou Espace la valide ensuite.
+  // Les flèches ne font que déplacer la sélection, mais le navigateur émet pourtant un clic : seuls
+  // un clic, un appui, Espace ou Entrée valident.
   const onClick = (e) => {
     if (!arrows && e.target.matches('input')) commit(e.target.closest('.quiz__question'))
   }
@@ -96,7 +86,6 @@ export default function quiz(root) {
     commit(e.target.closest('.quiz__question'))
   }
   const onSubmit = (e) => e.preventDefault()
-  // « Accepter mon sort » ferme la modale, comme la croix.
   const onAccept = () => root.querySelector('[data-case-close]').click()
   const onPrev = () => {
     clearTimeout(timer)

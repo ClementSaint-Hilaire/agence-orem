@@ -1,4 +1,3 @@
-/* Container Barba : le contenu qui change à chaque page */
 [data-barba='container'] {
   min-height: 100vh;
   background: var(--bg); /* le fond clair des pages vit ici, le body reste noir */

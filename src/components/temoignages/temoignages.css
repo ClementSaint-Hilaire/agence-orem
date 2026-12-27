@@ -1,10 +1,6 @@
-/*
-  Carrousel « temoignages » (Figma « add section », 1480 × 897) : les diapositives sont
-  superposées, chacune sur 2 colonnes (texte · visuel). Les barres sont communes.
-*/
 .temoignages {
-  --inset: 64px; /* retrait de la colonne de texte : les barres passent à droite du logo */
-  --duration: 14s; /* temps d'affichage d'une diapositive */
+  --inset: 64px;
+  --duration: 14s;
 
   position: relative;
   display: grid;
@@ -16,8 +12,6 @@
   font-weight: 400;
 }
 
-/* ─── Diapositives ──────────────────────────────────────────────────────── */
-/* Passage net d'une diapositive à l'autre : ni fondu ni transition. */
 .temoignages__slide {
   --ink: var(--light);
   --muted: var(--light-muted);
@@ -57,7 +51,7 @@
 }
 
 .temoignages__spacer {
-  height: 5px; /* place des barres */
+  height: 5px;
 }
 
 .temoignages__text {
@@ -90,7 +84,6 @@
   margin: 0;
 }
 
-/* Taille réglée aussi sur la hauteur : le plus long témoignage doit tenir à l’écran. */
 .temoignages__quote {
   margin: 0;
   font-family: var(--font-primary);
@@ -155,9 +148,8 @@
   font-weight: 300;
 }
 
-/* Au survol, la flèche s'élève en diagonale. */
 .temoignages__quiz img {
-  transition: translate 0.6s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+  transition: translate 0.6s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .temoignages__quiz:focus-visible img {
@@ -170,8 +162,6 @@
   }
 }
 
-/* Le visuel est un lien vers le cas client : à la souris, le curseur du site y devient
-   l'étiquette « Découvrir le cas client » (data-cursor, components/cursor). */
 .temoignages__media {
   min-height: 0;
 }
@@ -186,8 +176,6 @@
 .temoignages__slide--nuit .temoignages__visual {
   object-fit: fill;
 }
-
-/* ─── Barres de progression ─────────────────────────────────────────────── */
 
 .temoignages__bars {
   position: absolute;
@@ -249,7 +237,6 @@
   }
 }
 
-/* Page gardée derrière une modale : le carrousel s'arrête. */
 .modal-backdrop .temoignages.is-auto .temoignages__bar.is-active .temoignages__fill {
   animation-play-state: paused;
 }
@@ -265,8 +252,6 @@
   }
 }
 
-/* ─── Mobile (absent de la maquette) : visuel au-dessus du texte ────────── */
-
 @media (max-width: 720px) {
   .temoignages {
     min-height: 680px;
@@ -276,7 +261,7 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     row-gap: 32px;
-    padding: 96px var(--space) var(--space); /* sous la navbar et les barres */
+    padding: 96px var(--space) var(--space);
   }
 
   .temoignages__media {
@@ -296,7 +281,7 @@
   }
 
   .temoignages__bars {
-    top: 72px; /* sous la navbar */
+    top: 72px;
     left: var(--space);
     right: var(--space);
     width: auto;

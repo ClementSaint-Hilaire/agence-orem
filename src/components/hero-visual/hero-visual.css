@@ -1,11 +1,6 @@
-/*
-  Visuel de la composition d'accueil (Figma « hero partie 2 »).
-  --x, --y, --w, --h : unités de maquette, converties avec --ux, --uy et --u
-  (définies sur .hero__stage, styles/views/home.css).
-  Pas de transform en CSS : GSAP s'en sert pour la parallaxe (scripts/views/home.js).
-*/
+/* Pas de transform en CSS sur .hero-visual : GSAP s'en sert pour la parallaxe. */
 .hero-visual {
-  --hover-scale: 1.03; /* agrandissement au survol */
+  --hover-scale: 1.03;
 
   position: absolute;
   left: calc(50% + var(--x) * var(--ux) - var(--w) * var(--u) / 2);
@@ -18,7 +13,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out, comme le trait de la navbar */
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .hero-visual__frame > img {
@@ -28,14 +23,12 @@
   object-fit: cover;
 }
 
-/* ─── Fragment du logo, posé à l'extérieur d'un coin ─────────────────────── */
-
 .hero-visual__dot {
   position: absolute;
 }
 
 .hero-visual__dot > img {
-  max-width: none; /* taille propre du SVG */
+  max-width: none;
 }
 
 .hero-visual[data-corner='tl'] .hero-visual__dot { right: 100%; bottom: 100%; }
@@ -46,8 +39,6 @@
 .is-flip-x { transform: scaleX(-1); }
 .is-flip-y { transform: scaleY(-1); }
 .is-rot-180 { transform: rotate(180deg); }
-
-/* ─── Survol : l'image grandit depuis le coin de son fragment, qui reste en place ── */
 
 .hero-visual[data-corner='tl'] .hero-visual__frame { transform-origin: 0 0; }
 .hero-visual[data-corner='tr'] .hero-visual__frame { transform-origin: 100% 0; }
@@ -67,7 +58,7 @@
 
 @media (hover: hover) {
   .hero-visual:hover {
-    z-index: 1; /* passe au-dessus de ses voisins en grandissant */
+    z-index: 1;
   }
 
   .hero-visual:hover .hero-visual__frame {
@@ -81,21 +72,17 @@
   }
 }
 
-/* ─── Variantes (réglages propres à certaines images dans la maquette) ──── */
-
-/* Bulles : image contenue sur fond noir, plus large que le cadre qui la rogne */
 .hero-visual--bubbles .hero-visual__frame > img {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 115.479%; /* 199.779 / 173 */
+  width: 115.479%;
   margin-left: -57.74%;
   object-fit: contain;
   background: #000;
   border-radius: 12px;
 }
 
-/* Voile blanc à 3 % au-dessus de l'image */
 .hero-visual--build .hero-visual__frame::after {
   content: '';
   position: absolute;

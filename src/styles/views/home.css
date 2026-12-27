@@ -1,12 +1,8 @@
-/* Vue « home » (src/pages/index.html) — Figma « / » : hero partie 1 → hero partie 2 */
-
 [data-barba-namespace='home'] {
   padding: 0;
   background: var(--dark);
 }
 
-/* Marge latérale et écart entre les colonnes : --space (styles/base/variables.css).
-   La navbar est hors du container : header.js lui pose data-page="<namespace>". */
 .site-header[data-page='home'],
 [data-barba-namespace='home'] .projets-fav,
 [data-barba-namespace='home'] .expertises,
@@ -22,13 +18,10 @@
   column-gap: var(--space);
 }
 
-/* Les témoignages, placés entre les projets, vont d'un bord à l'autre de l'écran. */
 [data-barba-namespace='home'] .projets-fav > .temoignages {
   margin-inline: calc(var(--space) * -1);
 }
 
-/* Entre les expertises et la faq : moitié moins d'écart que sur les autres pages
-   (64 + 64 px au lieu de 128 + 128). */
 [data-barba-namespace='home'] .expertises {
   padding-bottom: 64px;
 }
@@ -38,12 +31,10 @@
 }
 
 @media (max-width: 720px) {
-  /* Cartes empilées (encadrées sur écran tactile) : même écart qu'avec les bords. */
   [data-barba-namespace='home'] .expertises__list {
     row-gap: var(--space);
   }
 
-  /* Même moitié sur petit écran : 48 + 64 px au lieu de 96 + 128. */
   [data-barba-namespace='home'] .expertises {
     padding-bottom: 48px;
   }
@@ -57,13 +48,8 @@
   overflow: hidden;
 }
 
-/*
-  Zone de la composition, sous la navbar (52 px dans la maquette).
-  Les éléments y sont placés en unités de maquette (1500 × 800, origine au centre) :
-  - --ux, --uy : positions, étirées pour occuper tout l'écran ;
-  - --u        : tailles, sans déformation.
-  Les unités cqw/cqh se rapportent à cette zone (container-type).
-*/
+/* Unités de la maquette (1500 × 800, origine au centre) : --ux, --uy pour les positions, --u pour
+   les tailles, sans déformation. */
 .hero__stage {
   --ux: calc(100cqw / 1500);
   --uy: calc(100cqh / 800);
@@ -74,14 +60,11 @@
   container-type: size;
 }
 
-/* Pas de mobile dans la maquette : les visuels restent lisibles sur un écran étroit. */
 @media (max-width: 720px) {
   .hero__stage {
     --u: calc(100cqw / 860);
   }
 }
-
-/* ─── Partie 1 : le symbole au centre ───────────────────────────────────── */
 
 .hero__logo {
   --logo-w: max(48px, calc(65.6921 * var(--u)));
@@ -93,25 +76,18 @@
   width: var(--logo-w);
   height: calc(var(--logo-w) * 64 / 65.6921);
   max-width: none;
-  overflow: visible; /* une bulle qui dépasse sa taille en apparaissant n'est pas rognée */
+  overflow: visible;
 }
 
-/* Sans JS, pas d'intro : on affiche directement la partie 2. */
 html:not(.js) .hero__logo {
   display: none;
 }
 
-/* ─── Titre et légendes ─────────────────────────────────────────────────── */
-/* Boîtes de hauteur (ou de largeur) nulle centrées sur leur point : le texte déborde
-   également des deux côtés, sans transform CSS (réservé à la parallaxe). */
+/* Boîtes de taille nulle centrées sur leur point : le texte déborde des deux côtés sans transform,
+   réservé à la parallaxe. */
 
-/*
-  Le titre est au centre optique de la zone sous la navbar (hauteur de l'écran moins la
-  navbar) : centré horizontalement, et un peu au-dessus du centre géométrique
-  (--optical-lift, part de la hauteur de la zone), là où l'œil situe le milieu.
-  0.1em : la ligne est centrée sur sa boîte, mais les minuscules (de la ligne de base à
-  la hauteur d'x de Trykker) se trouvent 0,1 em plus bas : on les remonte d'autant.
-*/
+/* Centre optique : un peu au-dessus du centre (--optical-lift), et 0.1em car les minuscules de
+   Trykker sont sous le milieu de leur boîte. */
 .hero__title {
   --optical-lift: 0.02;
 
@@ -124,11 +100,11 @@ html:not(.js) .hero__logo {
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  column-gap: 0.25em; /* l'espace entre les deux segments */
+  column-gap: 0.25em;
   margin: 0;
   color: var(--light);
   font-family: var(--font-primary);
-  font-size: clamp(18px, calc(20 * var(--u)), 28px); /* Figma : New web typeramp/Headline */
+  font-size: clamp(18px, calc(20 * var(--u)), 28px);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -147,14 +123,13 @@ html:not(.js) .hero__logo {
   margin: 0;
   color: var(--light-muted);
   font-family: var(--font-secondary);
-  font-size: clamp(11px, calc(11 * var(--u)), 14px); /* Figma : New web typeramp/Caption */
+  font-size: clamp(11px, calc(11 * var(--u)), 14px);
   font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-/* Le padding du trait (4 px dessus, 6 px dessous) décale le texte : on le recentre sur son point. */
 .hero__caption > .link-line {
   margin-top: 2px;
 }

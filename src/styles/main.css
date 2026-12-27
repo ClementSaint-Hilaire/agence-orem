@@ -1,7 +1,4 @@
-/*
-  Point d'entrée des styles (chargé par le composant head).
-  Ordre : base → composants → vues. Un nouveau fichier CSS = une ligne ici.
-*/
+/* L'ordre des imports compte : base → composants → vues. */
 
 @import './base/fonts.css';
 @import './base/variables.css';

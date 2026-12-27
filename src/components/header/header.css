@@ -1,4 +1,3 @@
-/* Navbar (Figma « navbar ») — hors du container Barba */
 .site-header {
   position: fixed;
   inset: 0 0 auto;
@@ -12,11 +11,10 @@
   font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  mix-blend-mode: difference; /* lisible sur la page claire comme sur les fonds sombres */
+  mix-blend-mode: difference;
 }
 
-/* La bande transparente entre le logo et les liens laisse passer les clics vers la page
-   (ex. les barres du carrousel « temoignages »). */
+/* La bande transparente entre le logo et les liens laisse passer les clics. */
 .site-header {
   pointer-events: none;
 }
@@ -25,20 +23,16 @@
   pointer-events: auto;
 }
 
-/* Premier chargement : cachée jusqu'à la fin de l'entrée de la page (header.js) */
 .is-loading .site-header {
   visibility: hidden;
 }
 
-/* Cas client (modale) : la navbar s'efface avec la page de fond (scripts/transitions/modal.js) */
 .site-header {
   transition:
     opacity 0.5s,
     visibility 0.5s;
 }
 
-/* Une page peut changer la marge de la navbar (data-page, posé par header.js) : elle glisse
-   jusqu'à la nouvelle marge en douceur (power4.inOut, scripts/core/motion.js). */
 @media (prefers-reduced-motion: no-preference) {
   .site-header {
     transition:
@@ -60,9 +54,6 @@
   height: 40px;
 }
 
-/* ─── Logo ──────────────────────────────────────────────────────────────── */
-/* Au survol, le symbole remplace le mot « Orem » et suit la souris sur sa largeur (header.js).
-   Superposé à lui, à la même hauteur : la place occupée par le logo ne change pas. */
 .site-header__symbol {
   position: absolute;
   top: 0;
@@ -74,13 +65,10 @@
   pointer-events: none;
 }
 
-/* Bulles cachées tant que le logo n'est pas survolé (et sans JS) */
 .site-header__symbol .logo-symbol__bubble {
   opacity: 0;
   visibility: hidden;
 }
-
-/* ─── Liens ─────────────────────────────────────────────────────────────── */
 
 .nav {
   position: relative;
@@ -89,13 +77,10 @@
   gap: 24px;
 }
 
-/* .nav-link porte aussi .link-line (styles/base/links.css) : trait au survol.
-   Celui que dessine le curseur du site est orange (components/cursor). */
 .nav-link {
   --cursor-line: var(--accent);
 }
 
-/* Trait persistant sous le lien de la page en cours : header.js le place dans le lien actif */
 .nav-indicator {
   position: absolute;
   left: 0;
@@ -109,13 +94,10 @@
   opacity: 0;
 }
 
-/* Survolé à la souris, le lien actif reçoit le trait du curseur du site (components/cursor), au
-   même endroit : il remplace celui-ci, qui ne doit pas dépasser autour. */
+/* Le trait du curseur remplace celui-ci, qui ne doit pas dépasser autour. */
 .has-cursor .nav-link:hover > .nav-indicator {
   visibility: hidden;
 }
-
-/* ─── Séparateur et CTA ─────────────────────────────────────────────────── */
 
 .nav-divider {
   user-select: none;
@@ -125,13 +107,11 @@
   display: flex;
   align-items: center;
   height: 26px;
-  /* Padding horizontal = padding vertical : l'espace laissé au-dessus et au-dessous du texte (1lh) */
   padding: 0 calc((26px - 1lh) / 2);
   background: var(--white);
   color: var(--black);
 }
 
-/* Pas de version mobile dans la maquette : on garde le logo et le CTA. */
 @media (max-width: 720px) {
   .site-header {
     padding-inline: var(--gutter);

@@ -1,9 +1,3 @@
-<!--
-  Questionnaire « Mon image est-elle seulement à niveau ? » (page diagnostic.html).
-  Figma « modale quizz » (118:115). Ordinateur : les 8 questions à la suite ; mobile : une seule à
-  la fois. Répondre fait passer à la suivante ; comportement et phrases de résultat : quiz.js.
-  Dans chaque question, la première réponse (value="1") compte des points, la seconde (value="0") non.
--->
 <article class="case quiz" data-component="quiz" aria-labelledby="quiz-title">
   <div class="case-close-rail">
     <a class="case-close" href="/" aria-label="Fermer le questionnaire" data-case-close>
@@ -97,7 +91,6 @@
       </div>
     </form>
 
-    <!-- Résultat, Figma 119:173 : il remplace le titre, la progression et les questions. -->
     <div class="quiz__result" tabindex="-1" hidden>
       <div class="quiz__summary">
         <p class="quiz__score"><span class="quiz__value">0</span> <span class="quiz__max">/20</span></p>

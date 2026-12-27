@@ -2,26 +2,12 @@ import { gsap } from 'gsap'
 import { playIntro } from '../core/page.js'
 import { ease } from '../core/motion.js'
 
-/**
- * Transition de continuité (« shared element »).
- *
- * Un élément [data-shared="x"] de la page quittée se transforme en l'élément
- * [data-shared="x"] de la page d'arrivée : carte → en-tête de projet, en-tête → carte
- * au retour, aperçu « projet suivant » → en-tête du projet suivant…
- *
- * Principe : une copie de l'élément source est figée en position fixe dans .flip-layer
- * (hors du container Barba, donc elle survit au changement de page), l'ancienne page
- * s'efface autour d'elle, puis la copie est animée jusqu'à la place et la taille de
- * l'élément cible. À la fin, la cible prend le relais et la copie disparaît.
- *
- * NB : l'attribut s'appelle data-shared et pas data-flip-id, car GSAP Flip pose
- * lui-même des data-flip-id sur les éléments qu'il anime (ex. le trait du menu).
- */
+// data-shared et non data-flip-id : GSAP Flip pose lui-même des data-flip-id (ex. trait du menu).
 
 // data-shared vide = pas partagé (composant media appelé sans prop « shared »)
 const SHARED = '[data-shared]:not([data-shared=""])'
 
-let running = null // { clone, target } entre leave et enter
+let running = null
 
 export const sharedElementTransition = {
   name: 'shared-element',
@@ -52,15 +38,12 @@ export const sharedElementTransition = {
   },
 }
 
-// ─── Copie figée et morphing (aussi utilisés par les cas clients : modal.js) ────
-
 const CORNERS = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius']
 const cornersOf = (el) => {
   const style = getComputedStyle(el)
   return Object.fromEntries(CORNERS.map((corner) => [corner, style[corner]]))
 }
 
-/** Fige une copie de l'élément à sa place, dans .flip-layer, et masque l'original. */
 export function freezeClone(el) {
   const rect = el.getBoundingClientRect()
   const clone = el.cloneNode(true)
@@ -82,12 +65,6 @@ export function freezeClone(el) {
   return clone
 }
 
-/**
- * Amène la copie à la place, à la taille et aux coins de la cible, mesurée maintenant.
- * La cible est masquée pendant le trajet ; à l'arrivée, elle prend le relais et la copie
- * disparaît : d'un coup, ou en fondu de fadeOut secondes si elle ne lui ressemble pas.
- * ready : promesse à attendre avant ce relais (ex. l'image de la cible, scripts/core/images.js).
- */
 export function morphClone(clone, target, { fadeOut = 0, ready, onComplete, ...vars } = {}) {
   const rect = target.getBoundingClientRect()
   target.style.visibility = 'hidden'
@@ -115,11 +92,6 @@ export function morphClone(clone, target, { fadeOut = 0, ready, onComplete, ...v
   })
 }
 
-/**
- * Cherche une paire d'éléments partagés entre la page quittée et la suivante.
- * 1. Le lien cliqué contient un [data-shared] → c'est lui (ex. carte de projet).
- * 2. Sinon (menu, bouton retour…) → le premier [data-shared] visible à l'écran.
- */
 export function findSharedElement({ trigger, current, next }) {
   if (!next?.container) return null
 
@@ -148,8 +120,6 @@ function isMostlyVisible(el) {
   return height > 0 && visible >= Math.min(height, innerHeight) * 0.4
 }
 
-// Place le scroll pour que la cible soit à l'écran : haut de page si elle commence
-// dans le premier écran (en-tête), sinon centrée (carte de la grille au retour).
 function scrollToShow(el) {
   const { top, height } = el.getBoundingClientRect()
   const y = top + scrollY

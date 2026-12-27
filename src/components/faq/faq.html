@@ -1,12 +1,4 @@
-<!--
-  Section « faq » (Figma « 123:191 ») : trois onglets, puis des questions dépliables
-  (composant faq-item). Réutilisable sur toute page avec @include faq.
-  Comportement : faq.js.
-
-  Props :
-  - id   préfixe des identifiants, « faq » par défaut (à changer si la section est deux fois
-         sur la même page).
--->
+<!-- id : préfixe des identifiants (« faq » par défaut), à changer si la section est deux fois sur la page. -->
 <section class="faq" data-component="faq" aria-labelledby="{{ id ?? faq }}-title">
   <h2 class="visually-hidden" id="{{ id ?? faq }}-title">Questions fréquentes</h2>
 

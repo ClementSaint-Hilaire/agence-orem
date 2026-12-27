@@ -1,10 +1,5 @@
-<!--
-  Section « livrables » de la page Site web (Figma « livrables website », 148:1763). Même
-  data-component que components/livrables : mêmes styles et même JS.
-  L'en-tête n'est pas dans la maquette : titre repris de Branding, à remplacer.
-
-  Un livrable = une image de .livrables__visual + un faq-item, dans le même ordre.
--->
+<!-- Un livrable = une image de .livrables__visual + un faq-item, dans le même ordre.
+     Titre repris de Branding, à remplacer. -->
 <section class="livrables" data-component="livrables" aria-labelledby="livrables-title">
   <div class="livrables__head">
     <h2 class="livrables__title" id="livrables-title">Une identité qui vous ressemble. Des outils pour la faire vivre.</h2>
@@ -12,7 +7,6 @@
   </div>
 
   <div class="livrables__body">
-    <!-- Sur écran étroit, le visuel reste à l'écran au-dessus de la liste (data-sticky : core/modal-backdrop.js). -->
     <div class="livrables__visual" data-sticky>
       <img class="livrables__image is-active" src="/images/site-web/livrables/identite-graphique.webp" alt="Charte graphique Maison &amp; Cinéma : palette de couleurs, typographies et iconographie" loading="lazy" decoding="sync" style="object-position: 50% 27%" />
       <img class="livrables__image" src="/images/site-web/livrables/identite-verbale.webp" alt="Livret ouvert sur ses pages typographiques" loading="lazy" decoding="sync" />

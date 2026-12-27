@@ -1,0 +1,9 @@
+// Déploiement Cloudflare (`npx wrangler deploy`) : publie le site construit par `npm run build`.
+// Limite Cloudflare : 25 Mio par fichier (penser à compresser les vidéos).
+{
+  "name": "agence-orem",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist"
+  }
+}

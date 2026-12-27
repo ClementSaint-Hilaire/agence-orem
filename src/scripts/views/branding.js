@@ -3,20 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { appear, reducedMotion } from '../core/motion.js'
 
-/**
- * Vue « branding » (src/pages/branding.html), aussi utilisée par « site-web » (site-web.html).
- *
- * - À l'arrivée, les visuels apparaissent un à un, du plus flou au plus net.
- * - Au scroll, parallaxe : chaque visuel avance selon sa profondeur (data-speed). En haut de
- *   page, la composition est exactement celle de la maquette.
- * - Plus bas, les constats s'allument un à un au fil du scroll.
- * - En fin de page, le texte du manifeste s'allume lettre après lettre.
- *
- * Rien de tout cela avec « Réduire les animations ». Tweens et ScrollTriggers sont créés dans
- * le gsap.context() de la page et annulés quand on la quitte.
- */
-
-const COMPACT_SPEED = 0.4 // écran étroit : les visuels restent près de leur place, hors du texte
+const COMPACT_SPEED = 0.4
 
 export default function branding(container, { intro } = {}) {
   if (reducedMotion) return
@@ -24,7 +11,6 @@ export default function branding(container, { intro } = {}) {
   const hero = container.querySelector('.branding-hero')
   const visuals = [...hero.querySelectorAll('.branding-hero__visual')]
 
-  // Du plus flou (le fond) au plus net (le premier plan), d'après le --blur de chaque visuel.
   const blur = (visual) => Number(visual.style.getPropertyValue('--blur'))
   const byBlur = [...visuals].sort((a, b) => blur(b) - blur(a))
   gsap.set(visuals, appear.from)
@@ -35,8 +21,6 @@ export default function branding(container, { intro } = {}) {
   spell(container.querySelector('.branding-manifesto'))
 }
 
-// data-speed : part du scroll ajoutée au déplacement du visuel, de 0 (haut de page) à la sortie
-// du hero.
 function parallax(hero, visuals) {
   const compact = window.matchMedia('(max-width: 900px)')
 
@@ -50,7 +34,6 @@ function parallax(hero, visuals) {
   }
 }
 
-// Le trajet de la liste à travers le milieu de l'écran est partagé en parts égales.
 function highlight(section) {
   const items = [...section.querySelectorAll('.branding-pains__item')]
   const update = ({ progress }) => {
@@ -68,9 +51,7 @@ function highlight(section) {
   })
 }
 
-// Le texte du manifeste passe du gris au blanc, lettre après lettre, au rythme du scroll. La
-// course commence quand le paragraphe est entièrement à l'écran et finit au tiers haut ;
-// « clamp » la raccourcit quand la page s'arrête avant.
+// « clamp » raccourcit la course quand la page s'arrête avant.
 function spell(section) {
   const text = section.querySelector('.branding-manifesto__text')
 

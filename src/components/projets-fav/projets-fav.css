@@ -1,18 +1,9 @@
-/*
-  Section « projets favoris » (Figma « projets-fav ») : en-tête sur 3 colonnes
-  (titre · affichage · filtres), puis les cartes (components/project-card).
-
-  Mode sombre, comme le hero : --ink et --muted sont redéfinis pour la section,
-  les cartes s'en servent. Pour le mode clair de la maquette :
-  --ink: var(--black), --muted: var(--dark-muted), --placeholder: var(--light),
-  fond var(--light), et retirer le filtre des icônes (plus bas).
-*/
 .projets-fav {
-  --ink: var(--light); /* Figma : typography/primary */
-  --muted: var(--light-muted); /* Figma : typography/secondary */
-  --placeholder: #121212; /* fond d'une image pas encore chargée */
-  --thumb-w: 230px; /* largeur des images de la vue liste ; leur hauteur suit leurs proportions */
-  --gap: 64px; /* entre l'en-tête et les projets */
+  --ink: var(--light);
+  --muted: var(--light-muted);
+  --placeholder: #121212;
+  --thumb-w: 230px;
+  --gap: 64px;
 
   display: flex;
   flex-direction: column;
@@ -36,13 +27,11 @@
 .projets-fav__title {
   margin: 0;
   font-family: var(--font-primary);
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
-
-/* ─── Boutons (affichage et filtres) ────────────────────────────────────── */
 
 .projets-fav__view,
 .projets-fav__filter {
@@ -77,7 +66,6 @@
   opacity: 0.5;
 }
 
-/* Icônes exportées en #000012 : ramenées au #f2f2f2 du texte (même filtre que le logo, scripts/views/home.js). */
 .projets-fav__view > img {
   filter: brightness(0) invert(0.95);
 }
@@ -87,21 +75,19 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 4px;
-  max-width: 27.5em; /* retour à la ligne après « Médias et agences, », comme dans la maquette */
+  max-width: 27.5em;
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
 .projets-fav__filter {
-  --press-scale: 0.95; /* effet de pression plus léger (core/press.js) */
+  --press-scale: 0.95;
 
   transition: color 0.4s;
 }
 
-/* Énumération : une virgule après chaque filtre, un point après le dernier
-   (« Marques et créateurs. » sur l'accueil, « Archives. » sur la page Réalisations). */
 .projets-fav__filter::after {
   content: ',';
 }
@@ -124,16 +110,14 @@
   }
 }
 
-/* Lien à la place des filtres (prop lien) */
 .projets-fav__all {
   justify-self: start;
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
 
-/* Seul le trait est orange : celui du curseur du site (--cursor-line), et celui du clavier. */
 .projets-fav__all {
   --cursor-line: var(--accent);
 }
@@ -146,9 +130,6 @@
   display: none;
 }
 
-/* ─── Projets ───────────────────────────────────────────────────────────── */
-
-/* Les images passent au-dessus des textes quand ils se croisent (changement d'affichage). */
 .projets-fav .project-card__media {
   z-index: 1;
 }
@@ -166,11 +147,6 @@
   align-content: start; /* rangées collées en haut quand la hauteur est figée (changement d'affichage) */
 }
 
-/*
-  Affichage en liste (Figma « projets-fav — liste ») : nom et résumé dans la 1re colonne,
-  puis la vignette du projet suivie des images de son cas, à faire défiler horizontalement.
-  44 px entre deux cas, sans trait.
-*/
 .projets-fav[data-view='list'] .projets-fav__list {
   display: flex;
   flex-direction: column;
@@ -188,10 +164,6 @@
   grid-area: 1 / 1;
 }
 
-/*
-  Vignette et autres images du projet défilent ensemble, dans un bandeau posé par
-  projets-fav.js. En grille, il ne compte pas pour la mise en page.
-*/
 .projets-fav__strip {
   display: contents;
 }
@@ -205,16 +177,15 @@
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  overscroll-behavior-x: contain; /* en bout de course, pas de « page précédente » au trackpad */
+  overscroll-behavior-x: contain;
 }
 
 .projets-fav[data-view='list'] .project-card__media {
-  grid-area: 1 / 1; /* au-dessus des autres images, qui sortent de derrière elle */
+  grid-area: 1 / 1;
   width: var(--thumb-w);
-  aspect-ratio: auto; /* la hauteur est celle de l'image */
+  aspect-ratio: auto;
 }
 
-/* En liste, l'image garde ses proportions au lieu de remplir un cadre (media.css). */
 .projets-fav[data-view='list'] .project-card__media > img,
 .projets-fav__shot > img {
   position: static;
@@ -223,21 +194,20 @@
 }
 
 .projets-fav[data-view='list'] .project-card__media > img {
-  aspect-ratio: auto 1620 / 1095; /* place réservée tant qu'elle n'est pas chargée */
+  aspect-ratio: auto 1620 / 1095;
 }
 
-/* Autres images du projet (ajoutées par projets-fav.js), seulement en liste */
 .projets-fav__more {
   display: none;
 }
 
 .projets-fav[data-view='list'] .projets-fav__more {
   grid-area: 1 / 2;
-  position: relative; /* repère des images, pour les ranger derrière la vignette */
+  position: relative;
   display: flex;
-  align-items: flex-start; /* les images n'ont pas toutes la même hauteur */
+  align-items: flex-start;
   gap: 12px;
-  overflow: clip; /* une image rangée côté vignette (animation) ne dépasse pas */
+  overflow: clip;
 }
 
 .projets-fav__shot {
@@ -246,14 +216,9 @@
   background: var(--placeholder);
 }
 
-/* Accueil : les témoignages coupent les projets en deux, avec une rangée d'écart (32 px)
-   au-dessus et la marge de la page (--space, 20 px) en dessous. Leur pleine largeur :
-   styles/views/home.css. */
 .projets-fav > .temoignages {
   margin-block: calc(32px - var(--gap)) calc(var(--space) - var(--gap));
 }
-
-/* ─── Responsive (pas de tablette ni de mobile dans la maquette) ───────── */
 
 @media (max-width: 1024px) {
   .projets-fav[data-view='grid'] .projets-fav__list {
@@ -270,7 +235,6 @@
     padding: 96px var(--gutter);
   }
 
-  /* Titre en haut ; filtres et boutons d'affichage côte à côte en dessous */
   .projets-fav__head {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
@@ -294,7 +258,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Liste : nom et résumé, puis la vignette et les autres images en dessous */
   .projets-fav[data-view='list'] .project-card {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 16px;

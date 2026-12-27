@@ -1,9 +1,6 @@
 /*
-  Zone de clic élargie : exception en cas de superposition.
-  Le CSS (base/links.css) fait déborder chaque bouton de --hit-extend. Ici, pour chaque côté,
-  si un bouton voisin est plus proche que 2 × l'extension, les deux se partagent l'écart
-  (moitié chacun) : leurs zones invisibles ne se chevauchent jamais.
-  Écrit --hit-t / --hit-r / --hit-b / --hit-l sur chaque bouton.
+  Deux boutons voisins se partagent l'écart : leurs zones de clic élargies ne se chevauchent jamais.
+  HIT_SELECTOR doit rester identique à la liste de styles/base/links.css.
 */
 export const HIT_SELECTOR =
   "button, [role='button'], .link-line, .nav-cta, .case-close, .site-header__logo, .projets-fav__filter, .projets-fav__view, .temoignages__cta, .temoignages__quiz, .quiz__option, .quiz__cta, .modale__cta, .branding-btn"
@@ -11,6 +8,7 @@ export const HIT_SELECTOR =
 const SIDES = ['t', 'r', 'b', 'l']
 let frame = 0
 let lastMove = 0
+let calm = 0
 
 function update() {
   frame = 0
@@ -25,7 +23,6 @@ function update() {
     const out = { t: ext, r: ext, b: ext, l: ext }
     for (const { el: other, r: b } of items) {
       if (other === el || el.contains(other) || other.contains(el)) continue
-      // Se font-ils face sur l'autre axe (avec la marge d'extension) ?
       const sameRow = a.top - ext < b.bottom + ext && b.top - ext < a.bottom + ext
       const sameCol = a.left - ext < b.right + ext && b.left - ext < a.right + ext
       if (sameRow) {
@@ -49,13 +46,19 @@ export function updateHitAreas() {
   if (!frame) frame = requestAnimationFrame(update)
 }
 
+// Pendant une animation de hauteur, la page change de taille à chaque image : on attend la fin.
+function updateWhenCalm() {
+  clearTimeout(calm)
+  calm = setTimeout(updateHitAreas, 150)
+}
+
 export function initHitAreas() {
   updateHitAreas()
-  window.addEventListener('resize', updateHitAreas)
+  window.addEventListener('resize', updateWhenCalm)
   window.addEventListener('load', updateHitAreas)
   document.fonts?.ready.then(updateHitAreas)
-  new ResizeObserver(updateHitAreas).observe(document.body)
-  // Les boutons bougent (header, animations) : on recalcule, au plus 4 fois par seconde.
+  new ResizeObserver(updateWhenCalm).observe(document.body)
+  // Les boutons bougent (header, animations) sans que la page change de taille.
   window.addEventListener(
     'pointermove',
     () => {

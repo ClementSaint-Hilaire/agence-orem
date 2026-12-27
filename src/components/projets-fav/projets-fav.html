@@ -1,25 +1,3 @@
-<!--
-  Section « projets favoris » (Figma « projets-fav ») : titre, choix de l'affichage
-  (grille ou liste), filtres par secteur, puis les cartes de projet (composant projets-liste).
-  Comportement : projets-fav.js (filtres et affichage animés avec GSAP Flip, apparition au scroll).
-
-  Les projets sont écrits dans projets-liste.html. Chacun est un <li data-category="…">, et
-  le filtre « tous » affiche tout.
-  En liste, la vignette est suivie des images de la galerie du cas d'étude (rien à renseigner),
-  et le défilement au survol est coupé.
-
-  Props :
-  - heading   balise du titre : h2 par défaut (accueil), h1 quand la section fait la page (Réalisations)
-  - archives  « true » : ajoute le filtre « Archives » et les projets archivés (page Réalisations
-              seulement). Un projet archivé est un <li data-category="archives"> (ou « marques archives »
-              pour qu'il réponde aussi à son secteur), placé dans le bloc @if archives … @endif de la liste.
-  - temoignages « true » (accueil) : le carrousel de témoignages coupe les projets en deux blocs
-              de 9 cartes (Figma « layout »). Les filtres et l'affichage agissent sur les deux.
-  - repeter   « true » : complète à 9 cartes (voir projets-liste)
-  - titre     titre de la section, « La valeur, rendue visible. » par défaut
-  - vue       « list » : en liste à l'arrivée (page Branding) ; en grille par défaut
-  - lien      URL : remplace les filtres par le lien « Voir toutes nos réalisations » (page Branding)
--->
 <section class="projets-fav" data-component="projets-fav" data-view="{{ vue ?? grid }}" aria-labelledby="projets-fav-title">
   <div class="projets-fav__head">
     <{{ heading ?? h2 }} class="projets-fav__title" id="projets-fav-title">{{ titre ?? La valeur, rendue visible. }}</{{ heading ?? h2 }}>
@@ -34,11 +12,9 @@
     </div>
 
     <!-- @if lien -->
-    <!-- Page Branding : ce lien prend la place des filtres (masqués par le CSS). -->
     <a class="projets-fav__all link-line" href="{{ lien }}">Voir toutes nos réalisations</a>
     <!-- @endif -->
 
-    <!-- Ponctuation (virgules, point final) ajoutée par le CSS : elle suit le dernier filtre affiché. -->
     <div class="projets-fav__filters" role="group" aria-label="Filtrer par secteur">
       <button class="projets-fav__filter" type="button" value="tous" aria-pressed="true">Tous</button>
       <button class="projets-fav__filter" type="button" value="hotellerie" aria-pressed="false">Hôtellerie et gastronomie</button>

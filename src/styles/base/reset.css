@@ -8,7 +8,6 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Barres de défilement masquées sur tout le site (le défilement reste actif). */
 * {
   scrollbar-width: none;
 }
@@ -26,7 +25,6 @@ body {
   line-height: 1.5;
 }
 
-/* Sélection de texte orange sur tout le site. */
 ::selection {
   background: var(--accent);
   color: var(--white);

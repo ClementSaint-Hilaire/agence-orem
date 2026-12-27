@@ -1,14 +1,8 @@
-/*
-  Modale « Nos niveaux de prestation » (Figma « modale niveaux de prestation », 138:1567) :
-  les deux offres, puis leur comparatif sur deux colonnes, ligne à ligne.
-  Cadre, voile flou et bouton fermer : modale.css, views/travaux.css et case-head.css.
-*/
 .prestations {
-  /* Maquette : 94 px et 74 px depuis le bord de la modale, filet de 1 px compris (travaux.css). */
   padding: 93px calc(min(74px, 7.4vw) - 1px) 64px;
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
-  line-height: 16px; /* 1,2 arrondi au pixel, comme Figma : les cotes tombent juste */
+  font-size: 13px;
+  line-height: 16px;
   letter-spacing: -0.01em;
   text-align: center;
 }
@@ -21,13 +15,11 @@
   font-weight: 400;
 }
 
-/* ─── Les deux offres ───────────────────────────────────────────────────── */
-
 .prestations__offers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px 12px;
-  margin-bottom: 40px; /* jusqu'au filet */
+  margin-bottom: 40px;
 }
 
 .prestations__offer {
@@ -50,7 +42,6 @@
   object-fit: cover;
 }
 
-/* Le visuel noir se détache du fond par un filet. */
 .prestations__offer--accent .prestations__visual {
   border: 1px solid #ffffff1a;
 }
@@ -63,35 +54,26 @@
 
 .prestations__level {
   display: block;
-  white-space: pre; /* comme Figma : l’espace après « : » compte dans le centrage */
+  white-space: pre;
   color: var(--light-muted);
 }
 
-/* Bouton de la maquette : 8 px autour du texte, plus haut que ceux de la page. */
 .prestations .branding-btn {
   justify-content: center;
-  min-width: 156px; /* largeur de la maquette */
+  min-width: 156px;
   height: auto;
   padding: 7px;
 }
 
-/* Les deux boutons des offres restent alignés, quelle que soit la longueur du texte. */
 .prestations__offer .branding-btn {
   margin-top: auto;
 }
 
-/* Au bas de la modale, centré. */
 .prestations__end {
   width: max-content;
   margin-inline: auto;
 }
 
-/* ─── Comparatif ────────────────────────────────────────────────────────── */
-
-/*
-  Noms des colonnes : absents de la maquette, ils n'apparaissent qu'une fois collés en haut
-  de l'écran (prestations.js). Leur hauteur est l'écart de la maquette entre filet et titre.
-*/
 .prestations__columns {
   position: sticky;
   top: 0;
@@ -119,18 +101,15 @@
   margin: 0;
 }
 
-/* Comme dans la maquette, le filet ne prend pas de hauteur. */
 .prestations__offers + .prestations__rule {
   margin-top: -1px;
 }
 
-/* Titre d'une partie. */
 .prestations .prestations__title {
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   line-height: 1.1;
 }
 
-/* Titre d'un groupe de caractéristiques. */
 .prestations .prestations__subtitle {
   margin-top: 40px;
   margin-bottom: 8px;
@@ -147,7 +126,6 @@
   padding: 0;
 }
 
-/* Lignes de la maquette : 32 px de contenu, 32 px entre elles. */
 .prestations__table {
   --row-space: 16px;
 }
@@ -167,7 +145,6 @@
   color: var(--light-muted);
 }
 
-/* « Inclus » : le nom suffit. */
 .prestations__cell[data-value='Inclus'] .prestations__value,
 .prestations__cell[data-value='non'] :is(.prestations__name, .prestations__value) {
   position: absolute;
@@ -178,13 +155,11 @@
   white-space: nowrap;
 }
 
-/* Non inclus : un tiret, et « nom, non inclus » pour les lecteurs d'écran. */
 .prestations__cell[data-value='non']::after {
   content: '—';
   color: var(--light-muted);
 }
 
-/* Les livrables gardent le rythme de la maquette, les caractéristiques sont plus serrées. */
 .prestations__table--dense {
   --row-space: 8px;
 }
@@ -193,7 +168,6 @@
   height: calc(16px + 2 * var(--row-space));
 }
 
-/* Les marges des lignes de bord ne s'ajoutent pas aux écarts entre les blocs. */
 .prestations__deliverables {
   margin: 24px 0 48px;
 }
@@ -224,8 +198,6 @@
   list-style: none;
 }
 
-/* ─── Écran étroit (pas de tablette ni de mobile dans la maquette) ──────── */
-
 @media (max-width: 720px) {
   .prestations {
     padding: 80px 16px 40px;
@@ -241,16 +213,11 @@
     padding: 24px 0;
   }
 
-  /*
-    Les noms des colonnes se logent sous le bouton fermer, resté à l'écran. La marge négative
-    évite que cette hauteur creuse l'écart sous le filet tant qu'ils ne sont pas collés.
-  */
   .prestations__columns {
     height: 92px;
     margin-top: -52px;
   }
 
-  /* Les textes passent à la ligne : les noms d'une même ligne restent à la même hauteur. */
   .prestations__cell {
     vertical-align: top;
   }

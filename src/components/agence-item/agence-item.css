@@ -1,9 +1,4 @@
-/*
-  Élément de la page Agence (agence-item.html).
-  --x, --y, --w, --h : unités de la maquette, converties avec --ux, --uy (positions, étirées
-  pour occuper l'écran) et --u (tailles, sans déformation), définies sur .agence
-  (styles/views/about.css). Le centre du visuel garde sa place relative dans l'écran.
-*/
+/* --x, --y, --w, --h : px de la maquette (1500 × 900) ; --ux, --uy, --u : views/about.css. */
 .agence-item {
   position: absolute;
   left: calc(50% + (var(--x) + var(--w) / 2 - 750) * var(--ux) - var(--w) * var(--u) / 2);
@@ -17,7 +12,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out, comme sur l'accueil */
+  transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .agence-item__frame > img {
@@ -37,7 +32,6 @@
   rotate: 90deg;
 }
 
-/* Intitulé sur le visuel (prop mark), un peu sous son centre comme dans la maquette. */
 .agence-item__mark {
   position: absolute;
   top: calc(50% + 3 * var(--u));
@@ -58,15 +52,15 @@
   width: calc(var(--caption-w) * var(--u));
   display: flex;
   flex-direction: column;
-  align-items: center; /* un nom plus large que son visuel déborde des deux côtés */
+  align-items: center;
   gap: 2px;
   font-family: var(--font-secondary);
-  font-size: var(--caption-size); /* Figma : New web typeramp/Caption */
+  font-size: var(--caption-size);
   font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  transition: translate 0.8s cubic-bezier(0.19, 1, 0.22, 1); /* suit le visuel qui grandit au scroll */
+  transition: translate 0.8s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .agence-item--left .agence-item__caption {
@@ -74,10 +68,8 @@
 }
 
 .agence-item__role {
-  color: var(--light-muted); /* Figma : typography/secondary */
+  color: var(--light-muted);
 }
-
-/* ─── Survol : le visuel grandit, comme sur la hero de l'accueil (hero-visual.css) ── */
 
 .agence-item:focus-visible {
   z-index: 1;
@@ -99,10 +91,7 @@
   }
 }
 
-/*
-  ─── Scroll : l'élément désigné grandit davantage (scripts/views/about.js) ──
-  Après le survol, pour qu'il ne rétrécisse pas quand la souris passe dessus.
-*/
+/* Après le survol, pour que l'élément ne rétrécisse pas quand la souris passe dessus. */
 .agence-item.is-active {
   --scroll-scale: 1.2;
   z-index: 1;
@@ -112,7 +101,6 @@
   transform: scale(var(--scroll-scale));
 }
 
-/* La légende descend d'autant que le bas du visuel. */
 .agence-item.is-active .agence-item__caption {
   translate: 0 calc(var(--h) * var(--u) * (var(--scroll-scale) - 1) / 2);
 }
@@ -124,7 +112,6 @@
   }
 }
 
-/* Pas de mobile dans la maquette : les éléments se rangent sur deux colonnes. */
 @media (max-width: 720px) {
   .agence-item {
     position: static;

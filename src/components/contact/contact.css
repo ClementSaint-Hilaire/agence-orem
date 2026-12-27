@@ -1,9 +1,3 @@
-/*
-  Page Contact (contact.html) — Figma « /contact » (maquette 1500 × 1023) : deux colonnes.
-  Leurs bords extérieurs sont ceux de la navbar ; témoignage et logos vont du haut au bas de la
-  carte. L'ensemble est centré dans la hauteur de l'écran. Sur un écran bas, le champ Message,
-  puis les écarts et la marge de la carte se resserrent : la page tient sans défiler dès 660 px.
-*/
 .contact {
   /* Hauteur qui manque à la carte (700 px + 2 × 64 px) : elle se resserre d'autant. */
   --short: max(0px, 828px - 100svh);
@@ -14,13 +8,13 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow: hidden; /* le fond déborde de tous les côtés */
+  overflow: hidden;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 64px 0; /* égales : le milieu du contenu est celui de l'écran */
+  padding: 64px 0;
   color: var(--light);
   font-family: var(--font-primary);
-  font-size: 13px; /* Figma : New web typeramp/paragraph */
+  font-size: 13px;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -37,7 +31,6 @@
   margin-inline: auto;
 }
 
-/* Grande forme bleutée, centrée sur la grille : elle grandit avec elle (1608 px à 1500). */
 .contact__blob {
   position: absolute;
   top: 50%;
@@ -53,11 +46,9 @@
 .contact__aside,
 .contact__main {
   position: relative;
-  z-index: 1; /* au-dessus du fond, même réordonnés (écrans étroits) */
+  z-index: 1;
   min-width: 0;
 }
-
-/* ─── Témoignage et clients ─────────────────────────────────────────────── */
 
 .contact__aside {
   display: flex;
@@ -75,11 +66,11 @@
 }
 
 .contact__quote {
-  max-width: 610px; /* 600 dans la maquette ; le navigateur compose Trykker un peu plus large */
+  max-width: 610px;
   margin: 0;
-  font-size: clamp(24px, min(2.14vw, 4svh), 32px); /* Figma : New web typeramp/Title */
+  font-size: clamp(24px, min(2.14vw, 4svh), 32px);
   line-height: 1.1;
-  hanging-punctuation: first; /* le guillemet ouvrant déborde : les lettres restent alignées */
+  hanging-punctuation: first;
 }
 
 .contact__quote p + p {
@@ -111,9 +102,7 @@
 }
 
 .contact__clients {
-  max-width: 586px; /* largeur visible du bandeau dans la maquette */
-  /* Les logos (19 px) sont centrés dans un bandeau de 31 : on le descend de la différence pour
-     qu'ils posent sur le bas de la carte. */
+  max-width: 586px;
   margin-bottom: -6px;
   display: flex;
   flex-direction: column;
@@ -123,15 +112,15 @@
 .contact__caption {
   color: var(--light-muted);
   font-family: var(--font-secondary);
-  font-size: 11px; /* Figma : New web typeramp/Caption */
+  font-size: 11px;
   font-weight: 300;
 }
 
 .contact__caption--faint {
-  color: #f2f2f259; /* Figma : typography/tertiary */
+  color: #f2f2f259;
 }
 
-/* Bandeau : deux jeux de logos identiques, on avance d'un jeu puis on recommence. */
+/* Deux jeux de logos identiques : on avance d'un jeu puis on recommence. */
 .contact__marquee {
   overflow: hidden;
   opacity: 0.6;
@@ -140,7 +129,7 @@
 .contact__track {
   display: flex;
   width: max-content;
-  animation: contact-marquee 20s linear infinite; /* Figma : animation-marquee, deux fois plus lent */
+  animation: contact-marquee 20s linear infinite;
 }
 
 @keyframes contact-marquee {
@@ -184,7 +173,7 @@
   object-fit: cover;
 }
 
-/* Cadrages de la maquette : le pictogramme de certains logos est rogné. */
+/* Recadrages de la maquette : le pictogramme de certains logos est rogné. */
 .contact-logos__item--1 {
   width: 96px;
 }
@@ -224,13 +213,11 @@
   object-fit: fill;
 }
 
-/* ─── Carte du formulaire ───────────────────────────────────────────────── */
-
 .contact__main {
   display: flex;
   align-items: center;
-  justify-content: flex-end; /* la carte s'arrête au bord droit de la navbar */
-  padding-left: clamp(24px, 17vw - 127px, 128px); /* 128 px à 1500, la carte reste large ensuite */
+  justify-content: flex-end;
+  padding-left: clamp(24px, 17vw - 127px, 128px);
 }
 
 .contact__card {
@@ -238,9 +225,9 @@
   flex-direction: column;
   gap: var(--card-gap);
   width: 100%;
-  max-width: 522px; /* largeur dans la maquette */
-  padding: clamp(20px, 39px - (var(--short) - 132px) / 2, 39px) 29px; /* 40 × 30 avec le liseré */
-  border: 1px solid #ffffff1a; /* Figma : stroke/tertiary */
+  max-width: 522px;
+  padding: clamp(20px, 39px - (var(--short) - 132px) / 2, 39px) 29px;
+  border: 1px solid #ffffff1a;
   background: #000000cc;
 }
 
@@ -258,15 +245,13 @@
 }
 
 .contact__headline {
-  font-size: 20px; /* Figma : New web typeramp/Headline */
+  font-size: 20px;
   line-height: 1.1;
 }
 
 .contact__headline .is-muted {
   color: var(--light-muted);
 }
-
-/* ─── Choix : formulaire ou rendez-vous ─────────────────────────────────── */
 
 .contact-switch {
   display: flex;
@@ -313,7 +298,6 @@
   mask-image: url('/images/contact/calendar.svg');
 }
 
-/* Les deux panneaux occupent la même case : la carte garde sa hauteur en changeant d'onglet. */
 .contact__panels {
   display: grid;
 }
@@ -326,8 +310,6 @@
 .contact__panels > .is-inactive {
   visibility: hidden;
 }
-
-/* ─── Formulaire ────────────────────────────────────────────────────────── */
 
 .contact-form {
   display: flex;
@@ -360,7 +342,7 @@
   border-radius: 0;
   background: var(--dark-secondary);
   color: var(--light);
-  font-family: var(--font-secondary); /* Figma : Paragraph */
+  font-family: var(--font-secondary);
   font-size: 14px;
   font-weight: 400;
   font-feature-settings: 'case' 1;
@@ -375,7 +357,7 @@
 }
 
 .contact-field ::placeholder {
-  color: #f2f2f233; /* Figma : typography/quaternary */
+  color: #f2f2f233;
 }
 
 .contact-field input:focus-visible,
@@ -427,7 +409,6 @@
   cursor: default;
 }
 
-/* Agenda en ligne à brancher (contact.html) */
 .contact-booking {
   display: flex;
   align-items: center;
@@ -437,12 +418,9 @@
   text-align: center;
 }
 
-/* ─── Écrans étroits (pas de version mobile dans la maquette) ───────────── */
-
-/* Une colonne : le formulaire d'abord, puis le témoignage et les clients. */
 @media (max-width: 900px) {
   .contact {
-    --short: 0px; /* la page défile : rien à resserrer */
+    --short: 0px;
 
     justify-content: flex-start;
     padding: 74px 0 48px;

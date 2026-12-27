@@ -1,7 +1,6 @@
 import { gsap } from 'gsap'
 import { playIntro } from '../core/page.js'
 
-/** Utilisée seule quand l'utilisateur a activé « réduire les animations ». */
 export const fadeTransition = {
   name: 'fade',
 

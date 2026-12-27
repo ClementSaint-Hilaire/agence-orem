@@ -1,9 +1,5 @@
-/*
-  Lien souligné au survol (navbar, légendes de l'accueil) : texte, 5 px d'espace, trait de 1 px.
-  À la souris, c'est le curseur du site qui devient ce trait (components/cursor, .has-cursor) :
-  celui du CSS ne sert qu'au clavier (focus), au toucher et sans JS. Il se dessine alors de
-  gauche à droite, puis repart vers la droite.
-*/
+/* À la souris, le curseur du site devient ce trait (.has-cursor) : celui-ci sert au clavier, au
+   toucher et sans JS. */
 .link-line {
   position: relative;
   padding: 4px 0 6px;
@@ -17,7 +13,7 @@
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); /* expo.out */
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .link-line:focus-visible::after {
@@ -38,11 +34,8 @@
   }
 }
 
-/*
-  Zone de clic élargie (invisible) : chaque bouton / lien-bouton déborde de --hit-extend de
-  chaque côté (≈ 40 px en plus au total) sans changer sa taille visible. Le pseudo-élément
-  ::before capte le clic ; il n'a aucun rendu. Les cartes (project-card, case…) sont exclues.
-*/
+/* Zone de clic élargie, invisible (cartes exclues). Sélecteurs identiques à HIT_SELECTOR
+   (scripts/core/hit-areas.js). */
 :root {
   --hit-extend: 20px;
 }
@@ -61,14 +54,12 @@
   left: calc(var(--hit-l, var(--hit-extend)) * -1);
 }
 
-/* Effet de pression (core/press.js) : l'échelle d'un bouton enfoncé. Un bouton peut avoir la
-   sienne en redéfinissant --press-scale dans son CSS. */
+/* Échelle d'un bouton enfoncé, lue par core/press.js. */
 :root {
   --press-scale: 0.9;
 }
 
-/* Pendant l'effet, le bouton rétrécit mais pas sa zone de clic : sinon un clic près du bord
-   d'un bouton large serait perdu. */
+/* La zone de clic ne rétrécit pas avec le bouton enfoncé. */
 [data-pressed]::before {
   scale: calc(1 / var(--press-scale));
 }
