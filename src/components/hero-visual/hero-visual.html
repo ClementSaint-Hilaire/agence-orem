@@ -1,9 +1,9 @@
 <!-- x, y : centre du visuel depuis le centre de la maquette (1500 × 800) ; w, h : sa taille. -->
-<a class="hero-visual {{ class }}" href="{{ href }}" data-corner="{{ corner }}" style="--x: {{ x }}; --y: {{ y }}; --w: {{ w }}; --h: {{ h }}" data-depth="{{ depth }}">
+<div class="hero-visual {{ class }}" data-corner="{{ corner }}" style="--x: {{ x }}; --y: {{ y }}; --w: {{ w }}; --h: {{ h }}" data-depth="{{ depth }}">
   <div class="hero-visual__frame">
     <img src="{{ src }}" alt="{{ label }}" decoding="async" />
   </div>
   <span class="hero-visual__dot" aria-hidden="true">
     <img class="{{ flip }}" src="{{ dot }}" alt="" />
   </span>
-</a>
+</div>

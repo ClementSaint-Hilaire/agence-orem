@@ -45,17 +45,6 @@
 .hero-visual[data-corner='bl'] .hero-visual__frame { transform-origin: 0 100%; }
 .hero-visual[data-corner='br'] .hero-visual__frame { transform-origin: 100% 100%; }
 
-.hero-visual:focus-visible {
-  z-index: 1;
-  outline: none;
-}
-
-.hero-visual:focus-visible .hero-visual__frame {
-  transform: scale(var(--hover-scale));
-  outline: 1px solid var(--light);
-  outline-offset: 4px;
-}
-
 @media (hover: hover) {
   .hero-visual:hover {
     z-index: 1;
