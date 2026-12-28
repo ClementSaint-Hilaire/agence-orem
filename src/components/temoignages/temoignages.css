@@ -219,6 +219,15 @@
   transform: none;
 }
 
+/* Diapositive claire : les barres passent en noir pour rester lisibles. */
+.temoignages:has(.temoignages__slide--clair.is-active) .temoignages__track {
+  background: #00001226;
+}
+
+.temoignages:has(.temoignages__slide--clair.is-active) .temoignages__fill {
+  background: var(--black);
+}
+
 .temoignages.is-auto .temoignages__bar.is-active .temoignages__fill {
   animation: temoignages-fill var(--duration) linear both paused;
 }
