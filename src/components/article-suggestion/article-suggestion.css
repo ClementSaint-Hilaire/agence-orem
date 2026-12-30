@@ -1,0 +1,45 @@
+.article-suggestion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article-suggestion__media {
+  --placeholder: var(--dark-secondary);
+
+  aspect-ratio: 244 / 174.825;
+  border-radius: 0;
+}
+
+.article-suggestion__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.2;
+  text-wrap: balance;
+  transition: color 0.4s;
+}
+
+.article-suggestion:focus-visible {
+  outline: none;
+}
+
+.article-suggestion:focus-visible .article-suggestion__title {
+  color: var(--light);
+}
+
+.article-suggestion:focus-visible .article-suggestion__media {
+  outline: 1px solid var(--light);
+  outline-offset: -1px; /* à l'intérieur : la liste qui défile couperait le reste */
+}
+
+@media (hover: hover) {
+  .article-suggestion:hover .article-suggestion__title {
+    color: var(--light);
+  }
+}

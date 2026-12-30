@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Nos partenaires — Orem" description="L'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!-- namespace « travaux » : cette page s'affiche en modale, comme un cas client. -->
+    <main class="modale-page" data-barba="container" data-barba-namespace="travaux" data-title="Nos partenaires">
+      <article class="case modale" aria-labelledby="modale-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/a-propos.html" aria-label="Fermer" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <div class="partenaires">
+          <h1 class="partenaires__title" id="modale-title">Nos partenaires de confiance</h1>
+
+          <!-- Site d’un partenaire : ajouter href="https://…" à sa ligne. -->
+          <ul class="partenaires__list">
+            <!-- @include partenaire-row nom="Nathan Poncet" role="Photographe" -->
+            <!-- @include partenaire-row nom="Nathanaël Mpondo" role="Expert Prise de parole en public" -->
+            <!-- @include partenaire-row nom="Massinissa Laouchedi" role="Web designer &amp; Développeur Webflow" -->
+          </ul>
+        </div>
+        <!-- @include modale-cta texte="Devenir partenaire" -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

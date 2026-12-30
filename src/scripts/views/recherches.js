@@ -14,14 +14,27 @@ export default function recherches(container) {
   const content = container.querySelector('.recherches-content')
   const ctx = gsap.context(() => {})
 
+  function press(value) {
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.value === value))
+  }
+
   function apply(value) {
     for (const item of items) item.hidden = value !== ALL && item.dataset.category !== value
+  }
+
+  // /recherches.html?categorie=branding : la catégorie d'un article y mène.
+  const asked = new URLSearchParams(location.search).get('categorie')
+  if (filters.some((filter) => filter.value === asked)) {
+    press(asked)
+    apply(asked)
   }
 
   const onClick = (e) => {
     const button = e.target.closest('.recherches-filter')
     if (!button || button.getAttribute('aria-pressed') === 'true') return
-    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button))
+    press(button.value)
+    // L'adresse ne doit pas garder une catégorie qu'on a quittée.
+    history.replaceState(history.state, '', button.value === ALL ? location.pathname : `?categorie=${button.value}`)
     if (reducedMotion) return apply(button.value)
 
     ctx.add(() => {

@@ -206,3 +206,9 @@ html:not(.js) .footer__toggle {
     gap: 32px 12px;
   }
 }
+
+@media (max-width: 720px) {
+  .footer__ctas {
+    flex-direction: row;
+  }
+}

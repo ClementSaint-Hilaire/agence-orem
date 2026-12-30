@@ -6,10 +6,11 @@ export function updateNav(namespace, { animate = true } = {}) {
   document.querySelector('.site-header')?.setAttribute('data-page', namespace)
 
   const links = [...document.querySelectorAll('[data-nav]')]
-  const active = links.find((link) => link.dataset.nav.split(' ').includes(namespace))
+  const isActive = (link) => link.dataset.nav.split(' ').includes(namespace)
+  const active = links.find(isActive) // celui de la navbar, avant le menu mobile dans la page
 
   for (const link of links) {
-    link.classList.toggle('is-active', link === active)
+    link.classList.toggle('is-active', isActive(link))
     link.toggleAttribute('aria-current', new URL(link.href).pathname === location.pathname)
     if (link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'page')
   }
@@ -27,6 +28,14 @@ export function updateNav(namespace, { animate = true } = {}) {
 export function initLogoHover() {
   const logo = document.querySelector('.site-header__logo')
   if (!logo) return
+
+  // Sur mobile, le symbole est affiché en permanence (header.css) : rien à révéler au survol.
+  gsap.matchMedia().add('(min-width: 721px)', () => logoHover(logo))
+}
+
+function logoHover(logo) {
+  const listeners = new AbortController()
+  const on = (type, listener) => logo.addEventListener(type, listener, { signal: listeners.signal })
 
   const word = logo.querySelector('img')
   const symbol = logo.querySelector('.site-header__symbol')
@@ -63,20 +72,26 @@ export function initLogoHover() {
   }
   const keyboardFocus = () => logo.matches(':focus-visible')
 
-  logo.addEventListener('pointerenter', (e) => {
+  on('pointerenter', (e) => {
     if (e.pointerType !== 'mouse') return
     const x = under(e)
     slide(x, x)
     show()
   })
-  logo.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && slide(under(e)))
-  logo.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !keyboardFocus() && hide())
-  logo.addEventListener('focus', () => {
+  on('pointermove', (e) => e.pointerType === 'mouse' && slide(under(e)))
+  on('pointerleave', (e) => e.pointerType === 'mouse' && !keyboardFocus() && hide())
+  on('focus', () => {
     if (!keyboardFocus()) return
     slide(0, 0)
     show()
   })
-  logo.addEventListener('blur', hide)
+  on('blur', hide)
+
+  return () => {
+    listeners.abort()
+    stop()
+    gsap.set([word, symbol, ...bubbles], { clearProps: 'all' })
+  }
 }
 
 const TOP_ZONE = 80

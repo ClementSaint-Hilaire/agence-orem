@@ -77,12 +77,18 @@ export default function projetsFav(section) {
     const to = heights()
     for (const { strip } of shown) strip.scrollLeft = 0
     const visible = shown.map(({ shots }) => shots.filter(onScreen))
+    // Flip sort aussi le texte de la carte : sans rangées figées, la galerie remonterait à sa place
+    // (mobile : texte au-dessus des images).
+    const boxes = shown.map(({ item }) => item.querySelector('.project-card'))
+    const rows = boxes.map((box) => getComputedStyle(box).gridTemplateRows)
+    gsap.set(boxes, { gridTemplateRows: (i) => rows[i] })
     for (const shots of visible) gsap.set(shots, { x: behindThumb, autoAlpha: 0 })
 
     const tl = gsap
       .timeline({ onComplete: refresh })
       .add(resize(lists, from, to), 0)
       .add(Flip.from(state, { duration: 1.1, ease: ease.morph, absolute: true }), 0)
+      .set(boxes, { clearProps: 'gridTemplateRows' })
 
     visible.forEach((shots, row) => {
       const at = 0.85 + row * 0.05

@@ -14,12 +14,28 @@ import quiz from '@/components/quiz/quiz.js'
 import faq from '@/components/faq/faq.js'
 import footer from '@/components/footer/footer.js'
 import contact from '@/components/contact/contact.js'
+import contactForm from '@/components/contact-form/contact-form.js'
 import livrables from '@/components/livrables/livrables.js'
+import article from '@/components/article/article.js'
+import articleDock from '@/components/article-dock/article-dock.js'
 import prestations from '@/components/prestations/prestations.js'
 
 const views = { about, branding, home, projet, recherches, travaux, 'site-web': branding }
 
-const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer, contact, livrables, prestations }
+const components = {
+  'projets-fav': projetsFav,
+  expertises,
+  temoignages,
+  quiz,
+  faq,
+  footer,
+  contact,
+  'contact-form': contactForm,
+  livrables,
+  prestations,
+  article,
+  'article-dock': articleDock,
+}
 
 const pages = new WeakMap()
 

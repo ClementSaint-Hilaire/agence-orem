@@ -1,10 +1,10 @@
-import { ensureBackdrop, parkedPath } from '../core/modal-backdrop.js'
+import { ensureBackdrop, isParked, parkedPath } from '../core/modal-backdrop.js'
 import { autoplayVideos } from '../core/videos.js'
 import { syncEmbeds } from '../core/embeds.js'
 
 export default function travaux(container) {
   const close = container.querySelector('[data-case-close]')
-  const hero = container.querySelector('.case-head__media > img')
+  const hero = container.querySelector(':is(.case-head__media, .article__cover) > img')
 
   ensureBackdrop(hero?.getAttribute('src'))
   document.documentElement.classList.add('is-modal')
@@ -13,7 +13,7 @@ export default function travaux(container) {
   if (origin && close) close.href = origin
 
   const onKeydown = (e) => {
-    if (e.key === 'Escape' && !e.defaultPrevented) close?.click()
+    if (e.key === 'Escape' && !e.defaultPrevented && !isParked(container)) close?.click()
   }
   document.addEventListener('keydown', onKeydown)
 

@@ -45,6 +45,18 @@
 .faq__panel {
   width: 100%;
   max-width: 600px;
+  min-height: var(--faq-height, auto); /* calculée par faq.js */
+}
+
+/* Mobile : le footer suit la dernière question, sans hauteur réservée. */
+@media (max-width: 720px) {
+  .faq:has(+ .footer) {
+    padding-bottom: 32px;
+  }
+
+  .faq:has(+ .footer) > .faq__panel {
+    min-height: 0;
+  }
 }
 
 .faq-item {

@@ -31,9 +31,15 @@
   pointer-events: none;
 }
 
+/* Modale ouverte par-dessus un article : le fond de l'article reste visible derrière lui. */
+.modal-backdrop + .modal-backdrop {
+  background: none;
+}
+
 .modal-backdrop__page {
   position: absolute;
   inset: 0;
+  isolation: isolate; /* un article gardé (z-index : 1) reste sous le voile */
 }
 
 .modal-backdrop__page > img {

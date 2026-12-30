@@ -45,7 +45,10 @@ export default function home(container, { intro, firstLoad } = {}) {
 
   const parallax = createParallax([...visuals.map((v) => v.el), title, ...captions])
 
-  if (!firstLoad) {
+  // Hero masquée sur mobile (views/home.css) : sans intro, sinon la navbar attendrait sa fin.
+  const heroHidden = window.matchMedia('(max-width: 720px)').matches
+
+  if (!firstLoad || heroHidden) {
     gsap.set(logo, { autoAlpha: 0 })
     parallax.enable()
     return parallax.destroy

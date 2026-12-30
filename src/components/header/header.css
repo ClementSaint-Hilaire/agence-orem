@@ -117,9 +117,12 @@ html:not(.is-modal) .site-header.is-hovered + .header-veil::after {
   pointer-events: none;
 }
 
-.site-header__symbol .logo-symbol__bubble {
-  opacity: 0;
-  visibility: hidden;
+/* Au-dessus de 720 px, le symbole n'apparaît qu'au survol du logo (header.js). */
+@media (min-width: 721px) {
+  .site-header__symbol .logo-symbol__bubble {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 .nav {
@@ -164,6 +167,15 @@ html:not(.is-modal) .site-header.is-hovered + .header-veil::after {
   color: var(--black);
 }
 
+.site-header__toggle {
+  display: none;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
 @media (max-width: 720px) {
   .site-header {
     padding-inline: var(--gutter);
@@ -171,5 +183,24 @@ html:not(.is-modal) .site-header.is-hovered + .header-veil::after {
 
   .nav {
     display: none;
+  }
+
+  .js .site-header__toggle {
+    display: flex;
+  }
+
+  /* Le symbole seul, au centre de l'écran quelle que soit la largeur des deux boutons. */
+  .site-header__logo {
+    position: absolute;
+    inset: 0;
+    height: 28px;
+    aspect-ratio: 65.6921 / 64;
+    margin: auto;
+  }
+
+  /* Le mot reste dans la page : son alt est le nom du lien. */
+  .site-header__logo > img {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }

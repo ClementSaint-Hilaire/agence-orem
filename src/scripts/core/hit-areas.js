@@ -15,6 +15,7 @@ function update() {
   const ext = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hit-extend')) || 20
   const items = []
   for (const el of document.querySelectorAll(HIT_SELECTOR)) {
+    if (el.closest('[data-barba="container"][inert]')) continue // page sous le menu mobile
     const r = el.getBoundingClientRect()
     if (r.width && r.height) items.push({ el, r })
   }

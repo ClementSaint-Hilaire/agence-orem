@@ -7,6 +7,7 @@ import { SplitText } from 'gsap/SplitText'
 import { isMounted, mountPage, unmountPage } from './core/page.js'
 import { reducedMotion } from './core/motion.js'
 import { initHeaderScroll, initHeaderVeil, initLogoHover, pauseHeaderScroll, updateNav } from '@/components/header/header.js'
+import { closeMenu, initMobileMenu } from '@/components/menu-mobile/menu-mobile.js'
 import { initCursor, lockCursor } from '@/components/cursor/cursor.js'
 import { initHitAreas, updateHitAreas } from './core/hit-areas.js'
 import { initPress } from './core/press.js'
@@ -25,6 +26,8 @@ initHeaderScroll()
 initHeaderVeil()
 
 initLogoHover()
+
+initMobileMenu()
 
 initCursor()
 
@@ -54,6 +57,7 @@ barba.hooks.beforeEnter(async ({ next, trigger }) => {
 })
 
 barba.hooks.afterEnter(() => {
+  closeMenu()
   ScrollTrigger.refresh()
   updateHitAreas()
 })

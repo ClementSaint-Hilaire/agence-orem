@@ -32,22 +32,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 93px;
   margin: 0;
-  padding: 24px;
+  padding: 12px 24px;
   border: 1px solid var(--rule);
 }
 
 .recherches-head__title {
   grid-column: 2;
-  min-height: 0;
   padding: 0;
   border: 0;
 }
 
-/* 80 px de haut ; plus petit, à proportions égales, si la place manque. */
+/* Toute la largeur de sa colonne : ses bords sont ceux des blocs voisins et de l'article central.
+   Sur une seule ligne, sa hauteur est aussi celle des deux blocs. */
 .recherches-head__title > img {
-  width: min(100%, 80px * 329.243 / 42.9705);
+  width: 100%;
   height: auto;
 }
 
@@ -167,23 +166,6 @@
   margin-inline: calc(var(--space) * -1);
 }
 
-/* Modale d'un article : cadre d'un cas client (travaux.css), jusqu'en bas de l'écran tant qu'elle est vide. */
-main.article-page {
-  display: flex;
-  flex-direction: column;
-}
-
-.case.article {
-  flex: 1;
-  border-radius: var(--case-radius) var(--case-radius) 0 0;
-}
-
-@media (min-width: 721px) {
-  .case.article {
-    border-bottom: 0;
-  }
-}
-
 /* Les filtres tiennent encore sur deux colonnes dans leur case. */
 @media (max-width: 1400px) {
   .recherches-head > .recherches-head__filters {
@@ -203,6 +185,7 @@ main.article-page {
 
   .recherches-head > :not(.recherches-head__title) {
     grid-row: 2;
+    min-height: 93px;
   }
 
   .recherches-head > .recherches-head__filters {

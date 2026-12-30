@@ -1,5 +1,4 @@
-<!-- Formulaire : renseigner l'attribut action (POST FormData) ; vide, rien n'est envoyé et le visiteur
-     en est averti (contact.js). Onglet rendez-vous : remplacer .contact-booking par l'agenda en ligne. -->
+<!-- Onglet rendez-vous : remplacer .contact-booking par l'agenda en ligne. -->
 <section class="contact" data-component="contact">
   <h1 class="visually-hidden">Contact</h1>
 
@@ -57,38 +56,9 @@
         </div>
 
         <div class="contact__panels">
-          <form class="contact-form" id="contact-panel-mail" role="tabpanel" aria-labelledby="contact-tab-mail" action="" method="post">
-            <div class="contact-form__fields">
-              <label class="contact-field">
-                <span>Prénom &amp; Nom</span>
-                <input name="name" type="text" autocomplete="name" placeholder="Steve Travail" required />
-              </label>
-              <label class="contact-field">
-                <span>Entreprise</span>
-                <input name="company" type="text" autocomplete="organization" placeholder="Orem" />
-              </label>
-              <label class="contact-field">
-                <span>Numéro de téléphone</span>
-                <input name="phone" type="tel" autocomplete="tel" placeholder="+33 123 456 789" />
-              </label>
-              <label class="contact-field">
-                <span>email</span>
-                <input name="email" type="email" autocomplete="email" placeholder="exemple@domaine.com" required />
-              </label>
-              <label class="contact-field contact-field--wide">
-                <span>Message</span>
-                <textarea name="message" placeholder="Parlez-nous de votre projet" required></textarea>
-              </label>
-            </div>
-
-            <div class="contact-form__footer">
-              <p class="contact-form__status" role="status"></p>
-              <button type="submit" class="contact-form__submit">
-                Envoyer
-                <img src="/images/contact/send.svg" alt="" width="16" height="16" />
-              </button>
-            </div>
-          </form>
+          <div id="contact-panel-mail" role="tabpanel" aria-labelledby="contact-tab-mail">
+            <!-- @include contact-form -->
+          </div>
 
           <div class="contact-booking is-inactive" id="contact-panel-booking" role="tabpanel" aria-labelledby="contact-tab-booking">
             <p>La prise de rendez-vous en ligne arrive bientôt.</p>

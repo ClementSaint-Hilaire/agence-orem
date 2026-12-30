@@ -3,7 +3,8 @@ import { playIntro } from '../core/page.js'
 import { priorityImages } from '../core/images.js'
 import { ease, reducedMotion } from '../core/motion.js'
 import { freezeClone } from './shared-element.js'
-import { backdropLayer, discard, hide, park, parkedFor, unpark, veil } from '../core/modal-backdrop.js'
+import { betweenArticles, isArticle, modalArticleTransition } from './modal-article.js'
+import { discard, layers, park, parkedFor, rewind, unpark, veil } from '../core/modal-backdrop.js'
 
 /**
  * Les règles « from » + « to » passent avant shared-element et instant, et servent aussi avec
@@ -11,10 +12,13 @@ import { backdropLayer, discard, hide, park, parkedFor, unpark, veil } from '../
  */
 
 const isCase = (page) => page?.namespace === 'travaux'
-const between = (fromCase, toCase) => ({
-  from: { custom: ({ current }) => isCase(current) === fromCase },
-  to: { custom: ({ next }) => isCase(next) === toCase },
-})
+const when = (rule) => ({ from: { custom: rule }, to: { custom: rule } })
+
+// Depuis un article, une autre modale (le profil de son auteur) s'ouvre par-dessus : la fermer y ramène.
+const opens = ({ current, next }) => isCase(next) && (!isCase(current) || (isArticle(current) && !isArticle(next)))
+const closes = ({ current, next }) => isCase(current) && (!isCase(next) || Boolean(parkedFor(next.url.href)))
+const follows = (data) =>
+  isCase(data.current) && isCase(data.next) && !opens(data) && !closes(data) && !betweenArticles(data)
 
 const SHORT = 0.3
 
@@ -23,14 +27,14 @@ let state = {}
 export const modalOpenTransition = {
   name: 'modal-open',
   sync: true,
-  ...between(false, true),
+  ...when(opens),
 
   beforeLeave({ current, next }) {
     gsap.set(next.container, reducedMotion ? { autoAlpha: 0 } : { y: () => innerHeight })
 
     // Page garée derrière la modale ; Barba retirera le remplaçant renvoyé par park().
+    current.container = park(current.container, current.url.href, { nested: isCase(current) })
     gsap.set(veil(), { autoAlpha: 0 })
-    current.container = park(current.container, current.url.href)
     window.scrollTo({ top: 0, behavior: 'instant' }) // sans effet à l'écran : la page garée est fixe
     document.documentElement.classList.add('is-modal')
   },
@@ -56,7 +60,7 @@ const SLIDE = 1.1
 export const modalNextTransition = {
   name: 'modal-next',
   sync: true,
-  ...between(true, true),
+  ...when(follows),
 
   beforeLeave({ trigger, next }) {
     // L'aperçu cliqué. Au retour arrière, trigger n'est pas un élément : rien ne monte.
@@ -134,7 +138,7 @@ export const modalNextTransition = {
 
 export const modalCloseTransition = {
   name: 'modal-close',
-  ...between(true, false),
+  ...when(closes),
 
   beforeLeave(data) {
     // Barba doit remettre la page gardée, et non la copie qu'il vient de charger.
@@ -142,17 +146,29 @@ export const modalCloseTransition = {
     if (page) data.next.container = page
     state = { back: Boolean(page) }
 
+    // Catégorie d'un article (/recherches.html?categorie=branding) : la page gardée revient filtrée, en
+    // haut. Une page neuve lit elle-même son adresse (views/recherches.js).
+    const category = data.trigger instanceof Element && new URL(data.trigger.href).searchParams.get('categorie')
+    if (page && category) state.filter = page.querySelector(`.recherches-filter[value="${CSS.escape(category)}"]`)
+
     // Fixée à l'écran là où on l'a laissée : la page perd sa hauteur et le scroll retombe à 0.
     gsap.set(data.current.container, { position: 'fixed', top: -scrollY, left: 0, width: '100%' })
   },
 
-  leave({ current }) {
-    const backdrop = state.back ? veil() : backdropLayer()
-    document.documentElement.classList.remove('is-modal')
+  leave({ current, next }) {
+    const backdrop = state.back ? veil() : layers()
+    if (!isCase(next)) document.documentElement.classList.remove('is-modal')
 
-    if (reducedMotion) return gsap.to([current.container, backdrop], { autoAlpha: 0, duration: SHORT })
+    state.filter?.click()
+
+    if (reducedMotion) {
+      if (state.filter) rewind()
+      return gsap.to([current.container, backdrop], { autoAlpha: 0, duration: SHORT })
+    }
 
     const timeline = gsap.timeline()
+    // Encore floutée, et une fois les anciens résultats effacés (views/recherches.js).
+    if (state.filter) timeline.call(rewind, null, 0.2)
 
     // Découpée à sa partie visible : sinon le contenu déjà lu reviendrait à l'écran pendant la descente.
     const card = current.container.querySelector('.case')
@@ -174,7 +190,6 @@ export const modalCloseTransition = {
     if (state.back) return unpark()
 
     discard()
-    hide()
     window.scrollTo({ top: 0, behavior: 'instant' })
     gsap.set(next.container, { autoAlpha: 0 })
   },
@@ -193,4 +208,4 @@ export const modalCloseTransition = {
   },
 }
 
-export const modalTransitions = [modalOpenTransition, modalNextTransition, modalCloseTransition]
+export const modalTransitions = [modalOpenTransition, modalArticleTransition, modalNextTransition, modalCloseTransition]
