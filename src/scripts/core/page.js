@@ -5,6 +5,7 @@ import about from '../views/about.js'
 import branding from '../views/branding.js'
 import home from '../views/home.js'
 import projet from '../views/projet.js'
+import recherches from '../views/recherches.js'
 import travaux from '../views/travaux.js'
 import projetsFav from '@/components/projets-fav/projets-fav.js'
 import expertises from '@/components/expertises/expertises.js'
@@ -16,7 +17,7 @@ import contact from '@/components/contact/contact.js'
 import livrables from '@/components/livrables/livrables.js'
 import prestations from '@/components/prestations/prestations.js'
 
-const views = { about, branding, home, projet, travaux, 'site-web': branding }
+const views = { about, branding, home, projet, recherches, travaux, 'site-web': branding }
 
 const components = { 'projets-fav': projetsFav, expertises, temoignages, quiz, faq, footer, contact, livrables, prestations }
 

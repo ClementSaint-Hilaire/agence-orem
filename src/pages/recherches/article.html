@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Article — Orem" description="Un article de The Orem Times, par l'agence Orem." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <!-- namespace « travaux » : cette page s'affiche en modale, comme un cas client. -->
+    <main class="article-page" data-barba="container" data-barba-namespace="travaux" data-title="Article">
+      <article class="case article" aria-labelledby="article-title">
+        <div class="case-close-rail">
+          <a class="case-close" href="/recherches.html" aria-label="Fermer l’article" data-case-close>
+            <img src="/images/icons/close.svg" alt="" width="44" height="44" />
+          </a>
+        </div>
+
+        <h1 class="visually-hidden" id="article-title">Article</h1>
+        <!-- Contenu à venir -->
+      </article>
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

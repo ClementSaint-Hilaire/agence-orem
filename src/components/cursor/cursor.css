@@ -2,6 +2,10 @@ html {
   cursor: url('/cursor.svg') 1 1, auto;
 }
 
+[data-cursor-shape='expand'] {
+  cursor: url('/cursor-expand.svg') 12 12, pointer;
+}
+
 .has-cursor,
 .has-cursor * {
   cursor: none !important;

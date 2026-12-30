@@ -3,7 +3,8 @@ import { reducedMotion } from '@/scripts/core/motion.js'
 
 /**
  * Une seule forme tracée en 4 coins (flèche, étiquette, trait d'un .link-line) : d'une forme à
- * l'autre, chaque coin glisse vers son équivalent.
+ * l'autre, chaque coin glisse vers son équivalent. L'icône « agrandir » en a deux (points, twin) :
+ * la flèche s'y dédouble.
  */
 
 const FOLLOW = 0.2
@@ -13,44 +14,70 @@ const HOVER_SCALE = 1.15
 const CLICKABLE = 'a[href], button:not(:disabled), [role="button"], summary, label:has(input:not(:disabled))'
 const NATIVE = 'iframe, input, textarea, select, [contenteditable]:not([contenteditable="false"])'
 
-// Tracé de public/cursor.svg (garder les deux identiques) : un départ, puis 4 fois un segment (L)
-// et une courbe (C). La pointe (1, 1) est ramenée à l'origine.
-const ARROW = [
+// Un tracé : un départ, puis 4 coins, chacun un segment (L) et deux courbes (C). corners() complète
+// ceux qui n'ont qu'une courbe par coin : la seconde est nulle.
+const corners = ([start, ...rest]) => [start, ...rest.flatMap((p, i) => (i % 4 === 3 ? [p, p, p, p] : [p]))]
+
+// Tracé de public/cursor.svg (garder les deux identiques). La pointe (1, 1) est ramenée à l'origine.
+const ARROW = corners([
   [4.6167, 15.1241],
   [0.51268, 0.985084], [0.422013, 0.672718], [0.74267, 0.399686], [1.03659, 0.538988],
   [14.3406, 6.84442], [14.6536, 6.99276], [14.6181, 7.4491], [14.2859, 7.54718],
   [8.74915, 9.18211], [8.33962, 9.30304], [8.00049, 9.5918], [7.81583, 9.97682],
   [5.3192, 15.1821], [5.16942, 15.4944], [4.71324, 15.4568], [4.6167, 15.1241],
-].map(([x, y]) => [x - 1, y - 1])
+]).map(([x, y]) => [x - 1, y - 1])
+
+// Tracé de public/cursor-expand.svg, centré sur la souris et élargi de 0,5 px : son contour de 1 px
+// est à l'extérieur du noir, celui du curseur à cheval sur le tracé. Réduit à la taille de la flèche
+// (EXPAND_SIZE). Coins dans l'ordre de ceux de la flèche : pointe, aile, creux, aile.
+const EXPAND_SIZE = 0.75
+const EXPAND = [
+  [
+    [11.997, 21.028],
+    [4.219, 21.028], [3.887, 21.028], [3.569, 20.896], [3.335, 20.662], [3.101, 20.428], [2.969, 20.11], [2.969, 19.778],
+    [2.969, 12], [2.969, 11.31], [3.529, 10.75], [4.219, 10.75], [4.909, 10.75], [5.469, 11.31], [5.469, 12],
+    ...Array(7).fill([6.082, 17.915]),
+    [11.997, 18.528], [12.687, 18.529], [13.245, 19.088], [13.245, 19.778], [13.245, 20.468], [12.687, 21.028], [11.997, 21.028],
+  ],
+  [
+    [11.997, 2.973],
+    [20.02, 2.996], [20.26, 3.044], [20.483, 3.162], [20.658, 3.338], [20.892, 3.572], [21.024, 3.89], [21.024, 4.222],
+    [21.024, 12], [21.024, 12.69], [20.465, 13.25], [19.774, 13.25], [19.084, 13.25], [18.526, 12.69], [18.526, 12],
+    ...Array(7).fill([18.056, 6.287]),
+    [11.997, 5.472], [11.307, 5.472], [10.747, 4.912], [10.747, 4.222], [10.747, 3.532], [11.307, 2.973], [11.997, 2.973],
+  ],
+].map((points) => points.map(([x, y]) => [(x - 12) * EXPAND_SIZE, (y - 12) * EXPAND_SIZE]))
 
 // Même tracé en rectangle ; des courbes de 0,01 px gardent les angles vifs.
 function box(l, t, r, b) {
   const e = 0.01
-  return [
+  return corners([
     [l, b - e],
     [l, t + e], [l, t], [l, t], [l + e, t],
     [r - e, t], [r, t], [r, t], [r, t + e],
     [r, b - e], [r, b], [r, b], [r - e, b],
     [l + e, b], [l, b], [l, b], [l, b - e],
-  ]
+  ])
 }
 
 function pathData(points) {
   const pt = ([x, y]) => `${+x.toFixed(3)} ${+y.toFixed(3)}`
   let d = `M${pt(points[0])}`
-  for (let i = 1; i < points.length; i += 4) {
-    d += `L${pt(points[i])}C${pt(points[i + 1])} ${pt(points[i + 2])} ${pt(points[i + 3])}`
+  for (let i = 1; i < points.length; i += 7) {
+    d += `L${pt(points[i])}C${points.slice(i + 1, i + 7).map(pt).join(' ')}`
   }
   return `${d}Z`
 }
 
 const mix = (a, b, t) => a + (b - a) * t
+const mixPoints = (a, b, t) => a.map(([x, y], i) => [mix(x, b[i][0], t), mix(y, b[i][1], t)])
 const rgba = (color) => [...(color.match(/[\d.]+/g) ?? [0, 0, 0, 0]).map(Number), 1].slice(0, 4)
 const css = ([r, g, b, a]) => `rgb(${r} ${g} ${b} / ${a})`
 
 function blend(a, b, t) {
   return {
-    points: a.points.map(([x, y], i) => [mix(x, b.points[i][0], t), mix(y, b.points[i][1], t)]),
+    points: mixPoints(a.points, b.points, t),
+    twin: a.twin || b.twin ? mixPoints(a.twin ?? a.points, b.twin ?? b.points, t) : null,
     fill: a.fill.map((v, i) => mix(v, b.fill[i], t)),
     stroke: a.stroke.map((v, i) => mix(v, b.stroke[i], t)),
     width: mix(a.width, b.width, t),
@@ -110,6 +137,8 @@ export function initCursor() {
     const hover = !!el.closest(CLICKABLE)
     const arrow = hover ? HOVER : POINTER
 
+    if (el.closest('[data-cursor-shape="expand"]')) return { kind: 'expand', hover }
+
     // data-cursor="" : la flèche, même sur un lien souligné.
     const zone = el.closest('[data-cursor]')
     if (zone) {
@@ -139,8 +168,10 @@ export function initCursor() {
       const points = box(left, bottom - target.height, right, bottom)
       return { points, fill: color, stroke: color, width: 0, text: 0, scale: 1, shadow: 0, blend: mode === 'normal' ? 0 : 1 }
     }
-    const points = ARROW.map(([ax, ay]) => [x + ax * scale, y + ay * scale])
-    return { points, fill, stroke, width: 1, text: 0, scale, shadow, blend: 0 }
+    // Flèche et icône « agrandir » : même style, seul le tracé change.
+    const parts = target.kind === 'expand' ? EXPAND : [ARROW]
+    const [points, twin] = parts.map((part) => part.map(([px, py]) => [x + px * scale, y + py * scale]))
+    return { points, twin, fill, stroke, width: 1, text: 0, scale, shadow, blend: 0 }
   }
 
   function update(el) {
@@ -221,7 +252,8 @@ export function initCursor() {
       blendLayer.style.opacity = v
     })
     paint('shadow', shape.shadow, (v) => layer.style.setProperty('--shadow', v))
-    const d = pathData(shape.points.map(([px, py]) => [px - x, py - y]))
+    const parts = shape.twin ? [shape.points, shape.twin] : [shape.points]
+    const d = parts.map((part) => pathData(part.map(([px, py]) => [px - x, py - y]))).join('')
     paint('d', d, (v) => paths.forEach((p) => p.setAttribute('d', v)))
     paint('fill', css(shape.fill), (v) => paths.forEach((p) => (p.style.fill = v)))
     paint('stroke', css(shape.stroke), (v) => paths.forEach((p) => (p.style.stroke = v)))

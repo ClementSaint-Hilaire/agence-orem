@@ -14,6 +14,8 @@
 @import '../components/media/media.css';
 @import '../components/project-card/project-card.css';
 @import '../components/projets-fav/projets-fav.css';
+@import '../components/article-card/article-card.css';
+@import '../components/article-row/article-row.css';
 @import '../components/expertises/expertises.css';
 @import '../components/temoignages/temoignages.css';
 @import '../components/faq/faq.css';
@@ -42,3 +44,4 @@
 @import './views/about.css';
 @import './views/branding.css';
 @import './views/site-web.css';
+@import './views/recherches.css';

@@ -21,6 +21,7 @@
 
 [data-barba-namespace='home'] > .footer,
 [data-barba-namespace='realisations'] > .footer,
+[data-barba-namespace='recherches'] > .footer,
 [data-barba-namespace='branding'] > .footer,
 [data-barba-namespace='site-web'] > .footer {
   --footer-x: var(--space);

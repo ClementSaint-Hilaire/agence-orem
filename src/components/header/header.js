@@ -102,6 +102,31 @@ export function initHeaderScroll() {
   header.addEventListener('focusin', revealHeader)
 }
 
+let veil = null
+let pointerY = Infinity
+
+/** Fond assombri et flouté quand la souris est dans la zone de la navbar (.header-veil). */
+export function initHeaderVeil() {
+  veil = document.querySelector('.header-veil')
+  if (!header || !veil) return
+
+  // Écouté sur le document : la navbar laisse passer la souris entre le logo et les liens.
+  const onPointer = (e) => {
+    pointerY = e.pointerType === 'mouse' ? e.clientY : Infinity
+    updateVeil()
+  }
+  for (const type of ['pointermove', 'pointerover']) document.addEventListener(type, onPointer, { passive: true })
+  document.addEventListener('pointerout', (e) => {
+    if (e.relatedTarget) return
+    pointerY = Infinity
+    updateVeil()
+  })
+}
+
+function updateVeil() {
+  if (veil) header.classList.toggle('is-hovered', !hidden && pointerY < veil.offsetHeight)
+}
+
 export function revealHeader() {
   held = false
   setHidden(false)
@@ -126,6 +151,7 @@ function onScroll() {
 function setHidden(value) {
   if (!header || value === hidden) return
   hidden = value
+  updateVeil()
 
   gsap.to(header, {
     yPercent: hidden ? -100 : 0,

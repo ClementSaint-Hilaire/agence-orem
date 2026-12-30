@@ -30,7 +30,9 @@
 .site-header {
   transition:
     opacity 0.5s,
-    visibility 0.5s;
+    visibility 0.5s,
+    mix-blend-mode 0.3s;
+  transition-behavior: allow-discrete;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -38,6 +40,7 @@
     transition:
       opacity 0.5s,
       visibility 0.5s,
+      mix-blend-mode 0.3s,
       padding-inline 0.8s cubic-bezier(0.76, 0, 0.24, 1);
   }
 }
@@ -45,6 +48,55 @@
 .is-modal .site-header {
   opacity: 0;
   visibility: hidden;
+}
+
+/* Souris dans la zone de la navbar (.is-hovered, header.js) : le fond s'assombrit et se floute.
+   La hauteur du voile est aussi celle de la zone. */
+.header-veil {
+  --veil-blur: 12px;
+
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 29;
+  height: 88px;
+  pointer-events: none;
+}
+
+/* Le fondu est sur chaque calque : sur le parent, il couperait le flou pendant l'animation. */
+.header-veil::before,
+.header-veil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+/* Le flou s'efface vers le bas, sinon son bord se verrait. */
+.header-veil::before {
+  -webkit-backdrop-filter: blur(var(--veil-blur));
+  backdrop-filter: blur(var(--veil-blur));
+  -webkit-mask-image: linear-gradient(#000 50%, transparent);
+  mask-image: linear-gradient(#000 50%, transparent);
+}
+
+.header-veil::after {
+  background: linear-gradient(rgb(0 0 0 / 1), rgb(0 0 0 / 0));
+}
+
+html:not(.is-modal) .site-header.is-hovered + .header-veil::before,
+html:not(.is-modal) .site-header.is-hovered + .header-veil::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Sur le voile, le texte reste clair : en difference, il se perdrait dans le gris d'un fond clair
+   assombri. */
+.site-header.is-hovered {
+  mix-blend-mode: normal;
 }
 
 .site-header__menu {

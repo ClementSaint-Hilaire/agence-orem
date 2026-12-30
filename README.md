@@ -20,6 +20,7 @@ agence-orem/
 │   ├── images/home/…              visuels et fragments du logo de l'accueil
 │   ├── fonts/                     → /fonts/…
 │   ├── cursor.svg                 flèche du curseur
+│   ├── cursor-expand.svg          icône « agrandir » du curseur, au-dessus d'un article
 │   └── favicon.svg
 │
 ├── src/
@@ -32,12 +33,14 @@ agence-orem/
 │   │   ├── branding/<slug>.html   → /branding/<slug>.html : les modales de la page Branding (niveaux de prestation)
 │   │   ├── site-web.html          → /site-web.html : l’offre Site web (même structure que Branding)
 │   │   ├── contact.html           → /contact.html : témoignage, logos clients et formulaire (composant contact)
+│   │   ├── recherches.html        → /recherches.html : « The Orem Times », la liste des articles
+│   │   ├── recherches/<slug>.html → /recherches/<slug>.html : un article, affiché en modale (article.html : modèle vide)
 │   │   ├── projets/alpha.html     → /projets/alpha.html
 │   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
 │   │
 │   ├── components/                HTML réutilisable, avec son CSS (et son JS si besoin)
 │   │   ├── head/                  <meta>, CSS et JS du site
-│   │   ├── header/                navbar (trait du lien actif, masquage au scroll : header.js)
+│   │   ├── header/                navbar (trait du lien actif, masquage au scroll, fond assombri et flouté à l’approche de la souris : header.js)
 │   │   ├── transition-layers/     écran de chargement + calques du morphing et des modales
 │   │   ├── cursor/                curseur du site : flèche, étiquette au-dessus d'un [data-cursor] (avec son JS)
 │   │   ├── media/                 visuel (image), élément partagé possible
@@ -46,6 +49,8 @@ agence-orem/
 │   │   ├── project-card/          carte de projet : visuel, nom, résumé (utilise media)
 │   │   ├── projets-fav/           section « projets favoris » : filtres, grille / liste (avec son JS)
 │   │   ├── projets-liste/         les cartes de cette section, une par projet (utilise project-card)
+│   │   ├── article-card/          carte d'article de la page Recherches (utilise media)
+│   │   ├── article-row/           une ligne du tableau des articles (utilise media)
 │   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
 │   │   ├── faq/                   section « questions fréquentes » : onglets et questions dépliables (avec son JS)
 │   │   ├── faq-item/              une question dépliable (utilisé par faq)
@@ -79,7 +84,7 @@ agence-orem/
 └── vite.config.js
 ```
 
-Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `branding`, `site-web` (qui partage la vue `branding`). Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `recherches`, `branding`, `site-web` (qui partage la vue `branding`). Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
 
 ## Composants HTML
 
@@ -150,6 +155,14 @@ Maquette Figma « /branding ». Des visuels flottent autour du titre et se dépl
 
 Maquette Figma « /about ». Chaque visuel (`agence-item`) grandit au survol, comme sur l'accueil, et ouvre sa modale : une page de `src/pages/agence/`, affichée comme un cas client (même principe que le questionnaire). Pour remplir une modale, écrivez son contenu dans l'`<article>` de sa page. Les positions `x`, `y`, `w`, `h` sont celles de la maquette (1500 × 900). Sous 720 px, les éléments se rangent sur deux colonnes.
 
+## Recherches (`/recherches.html`)
+
+Maquette Figma « /recherches ». Cinq articles à la une (`article-card`), puis un tableau (`article-row`). Les textes, dates et visuels sont encore ceux de la maquette, et tous les articles ouvrent la même modale vide, `pages/recherches/article.html`, au format d'un cas client.
+
+- **Ajouter un article** : copiez `pages/recherches/article.html`, puis ajoutez un `<li data-category="…">` à la une ou au tableau. `data-category` vaut `branding`, `developpement` ou `acquisition` (le `value` des filtres).
+- À la une, la place dépend du rang : le premier article visible est au centre, les suivants à gauche et à droite. Elle se recompose avec les filtres (`styles/views/recherches.css`).
+- La date des deux bandeaux est celle du jour (`[data-today]`, `scripts/views/recherches.js`).
+
 ## Cas clients (`/travaux/<slug>.html`)
 
 Maquette Figma « /travaux/{travaux} ». Un cas client s'affiche comme une **modale** : un cadre arrondi à 64 px des bords de l'écran sur les côtés et à 128 px au-dessus et au-dessous, qui monte du bas de l'écran et se pose sur la page d'où l'on vient, floutée. On fait défiler la modale ; le fond reste fixe. Le bouton fermer (en haut à droite, il reste à l'écran pendant le scroll) et la touche Échap ramènent à cette page, au même endroit et dans le même état (filtres, scroll). En bas, après 128 px, le haut de la modale suivante dépasse : « Voir le cas client suivant ».
@@ -205,6 +218,7 @@ Pour un visuel, le composant `media` pose `data-shared` à votre place : `<!-- @
 | `data-scroll-reveal` | Apparaît au scroll (vue projet) |
 | `data-barba-prevent` | Lien qui recharge la page normalement |
 | `data-cursor="texte"` | Au survol, à la souris, le curseur devient une étiquette portant ce texte (ex. « découvrir » sur les cartes d'expertises). `data-cursor=""` : il reste une flèche |
+| `data-cursor-shape="expand"` | Au survol, le curseur devient l'icône « agrandir » (`public/cursor-expand.svg`) |
 
 **JS d'une vue.** Créez `src/scripts/views/xxx.js`, puis déclarez-le dans `views` de `src/scripts/core/page.js`. Il s'exécute dans le `gsap.context()` de la page. Ses tweens, ScrollTriggers et SplitText sont donc annulés automatiquement quand on quitte la page. Renvoyez une fonction pour retirer vos propres écouteurs d'événements.
 

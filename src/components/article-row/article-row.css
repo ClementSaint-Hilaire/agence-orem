@@ -1,0 +1,84 @@
+/* Aussi la ligne des intitulés (.article-row--head). */
+.article-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) repeat(3, minmax(0, 1fr));
+  column-gap: 16px;
+  padding-block: 10px;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: color 0.4s;
+}
+
+.article-row--head {
+  padding-top: 0;
+  color: var(--light-muted);
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 300;
+}
+
+.article-row__cell {
+  min-width: 0;
+}
+
+/* Trait d'un sujet à l'autre, y compris une fois la liste filtrée. */
+.articles__item:not([hidden]) ~ .articles__item > .article-row {
+  border-top: 1px solid var(--rule);
+}
+
+.articles__item:nth-last-child(1 of :not([hidden])) > .article-row {
+  padding-bottom: 0;
+}
+
+.article-row__title {
+  margin: 0;
+  font: inherit;
+}
+
+.article-row:focus-visible {
+  outline: 1px solid var(--light);
+  outline-offset: -1px;
+}
+
+.article-row .article-card__media {
+  transition: opacity 0.4s;
+}
+
+/* L'article survolé reste clair, les autres s'effacent. */
+@media (hover: hover) {
+  .articles__list:has(.article-row:hover) .article-row:not(:hover) {
+    color: var(--light-muted);
+  }
+
+  .articles__list:has(.article-row:hover) .article-row:not(:hover) .article-card__media {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 720px) {
+  .article-row {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 12px 16px;
+  }
+
+  .article-row--head {
+    display: none;
+  }
+
+  .article-row__title {
+    grid-column: 1 / 3;
+  }
+
+  .article-row__cell:nth-child(2),
+  .article-row__cell:nth-child(3) {
+    grid-row: 2;
+    color: var(--light-muted);
+  }
+
+  .article-row__cell:last-child {
+    grid-area: 1 / 3 / 3 / 4;
+  }
+}
