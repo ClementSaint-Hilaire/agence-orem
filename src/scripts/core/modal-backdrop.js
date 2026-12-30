@@ -3,82 +3,112 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { unmountPage } from './page.js'
 
 /**
- * La page d'où s'ouvre un cas client n'est pas détruite : garée derrière la modale, elle reste
- * montée (écouteurs, gsap.context), seuls ses ScrollTriggers sont suspendus.
+ * La page d'où s'ouvre une modale n'est pas détruite : garée derrière elle, elle reste montée
+ * (écouteurs, gsap.context), seuls ses ScrollTriggers sont suspendus.
+ *
+ * Une modale peut s'ouvrir par-dessus un article, lui-même une modale : chaque page garée a son
+ * calque, posé sur le précédent. Le premier est celui de transition-layers.html.
  */
 
-export const backdropLayer = () => document.querySelector('.modal-backdrop')
-export const veil = () => document.querySelector('.modal-backdrop__veil')
-const slot = () => document.querySelector('.modal-backdrop__page')
+// Collés à l'écran, ils retomberaient à leur place d'origine une fois le scroll remis à 0.
+const STICKY = '[data-sticky], .case-close, .article-dock'
 
-let parked = null
+const parked = [] // de la plus ancienne à celle qui est juste derrière la modale
+const behind = () => parked.at(-1)
 
-const pathOf = (href) => {
-  const url = new URL(href, location.href)
-  return url.pathname + url.search
+const base = () => document.querySelector('.modal-backdrop')
+const topLayer = () => behind()?.layer ?? base()
+const slotOf = (layer) => layer.querySelector('.modal-backdrop__page')
+
+export const layers = () => document.querySelectorAll('.modal-backdrop')
+export const veil = () => topLayer().querySelector('.modal-backdrop__veil')
+
+// Sans les paramètres : /recherches.html?categorie=branding est la page Recherches déjà garée.
+const pathOf = (href) => new URL(href, location.href).pathname
+
+function addLayer() {
+  const below = topLayer()
+  const layer = below.cloneNode()
+  layer.append(...[...below.children].map((el) => el.cloneNode()))
+  below.after(layer)
+  return layer
 }
 
 /**
- * Gare la page sans qu'elle bouge à l'écran. Renvoie un élément de remplacement, que Barba
- * retirera du DOM à sa place.
+ * Gare la page sans qu'elle bouge à l'écran. nested : elle est elle-même une modale. Renvoie un
+ * élément de remplacement, que Barba retirera du DOM à sa place.
  */
-export function park(container, href) {
+export function park(container, href, { nested = false } = {}) {
   const y = scrollY
   const triggers = ScrollTrigger.getAll().filter((st) => st.trigger && container.contains(st.trigger))
   for (const st of triggers) st.disable(false) // garde l'état atteint (ex. cartes déjà ouvertes)
 
-  // Un [data-sticky] retomberait à sa place d'origine une fois le scroll remis à 0 : on le fige
-  // (il doit être le premier enfant de son parent).
-  const stuck = [...container.querySelectorAll('[data-sticky]')]
-  const offsets = stuck.map((el) => el.getBoundingClientRect().top - el.parentElement.getBoundingClientRect().top)
-  stuck.forEach((el, i) => Object.assign(el.style, { position: 'relative', top: `${offsets[i]}px` }))
+  const stuck = [...container.querySelectorAll(STICKY)]
+  const tops = stuck.map((el) => el.getBoundingClientRect().top)
 
+  const layer = nested ? addLayer() : base()
   container.style.translate = `0 ${-y}px` // « translate » : la propriété « transform » reste libre pour GSAP
-  slot().replaceChildren(container)
-  gsap.set(backdropLayer(), { autoAlpha: 1 })
+  slotOf(layer).replaceChildren(container)
+  gsap.set(layer, { autoAlpha: 1 })
 
-  parked = { container, scrollY: y, path: pathOf(href), triggers, stuck }
+  stuck.forEach((el, i) => {
+    Object.assign(el.style, { position: 'relative', top: 0 })
+    el.style.top = `${tops[i] - el.getBoundingClientRect().top}px`
+  })
+
+  parked.push({ container, layer, scrollY: y, path: pathOf(href), triggers, stuck })
   return document.createElement('div')
 }
 
+export const isParked = (el) => Boolean(el.closest('.modal-backdrop'))
+
 export function parkedPath() {
-  return parked?.path ?? null
+  return behind()?.path ?? null
 }
 
 export function parkedFor(href) {
-  return parked && parked.path === pathOf(href) ? parked.container : null
+  return behind()?.path === pathOf(href) ? behind().container : null
+}
+
+/** La page garée reviendra en haut, et non là où on l'a laissée. */
+export function rewind() {
+  behind().scrollY = 0
+  behind().container.style.translate = ''
 }
 
 export function unpark() {
-  const { container, scrollY: y, triggers, stuck } = parked
-  parked = null
+  const { container, layer, scrollY: y, triggers, stuck } = parked.pop()
   container.style.translate = ''
   for (const el of stuck) Object.assign(el.style, { position: '', top: '' })
   window.scrollTo({ top: y, behavior: 'instant' })
   for (const st of triggers) st.enable(false, false) // recalculés par le ScrollTrigger.refresh() de afterEnter
-  hide()
+  if (layer === base()) hide()
+  else layer.remove()
 }
 
 export function discard() {
-  if (!parked) return
-  unmountPage(parked.container)
-  parked.container.remove()
-  parked = null
+  for (const { container, layer } of parked.splice(0)) {
+    unmountPage(container)
+    container.remove()
+    if (layer !== base()) layer.remove()
+  }
+  hide()
 }
 
 export function ensureBackdrop(src) {
-  if (!slot().childElementCount && src) {
+  const slot = slotOf(topLayer())
+  if (!slot.childElementCount && src) {
     const img = new Image()
     img.src = src
     img.alt = ''
     img.decoding = 'async'
-    slot().replaceChildren(img)
+    slot.replaceChildren(img)
   }
-  gsap.set(backdropLayer(), { autoAlpha: 1 })
+  gsap.set(topLayer(), { autoAlpha: 1 })
 }
 
-export function hide() {
-  gsap.set(backdropLayer(), { autoAlpha: 0 })
+function hide() {
+  gsap.set(base(), { autoAlpha: 0 })
   gsap.set(veil(), { clearProps: 'opacity,visibility' })
-  if (!parked) slot().replaceChildren()
+  slotOf(base()).replaceChildren()
 }

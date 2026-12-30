@@ -1,0 +1,241 @@
+[data-barba-namespace='recherches'] {
+  --rule: #ffffff1a;
+  --columns-gap: 24px;
+
+  padding: 128px var(--space) 0;
+  background: var(--dark);
+  color: var(--light);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.site-header[data-page='recherches'] {
+  padding-inline: var(--space);
+}
+
+.recherches-head,
+.une {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: var(--columns-gap);
+}
+
+/* En-tête. Le titre vient en premier dans la page, au centre à l'écran. */
+.recherches-head {
+  padding-bottom: 24px;
+}
+
+.recherches-head > * {
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 12px 24px;
+  border: 1px solid var(--rule);
+}
+
+.recherches-head__title {
+  grid-column: 2;
+  padding: 0;
+  border: 0;
+}
+
+/* Toute la largeur de sa colonne : ses bords sont ceux des blocs voisins et de l'article central.
+   Sur une seule ligne, sa hauteur est aussi celle des deux blocs. */
+.recherches-head__title > img {
+  width: 100%;
+  height: auto;
+}
+
+.recherches-head > .recherches-head__filters {
+  grid-column: 1;
+  display: grid;
+  grid-template: repeat(2, auto) / repeat(2, max-content);
+  grid-auto-flow: column;
+  align-content: center;
+  justify-content: start;
+  gap: 8px 24px;
+}
+
+.recherches-head__links {
+  grid-column: 3;
+  gap: 24px;
+}
+
+.recherches-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ::before sert à la zone de clic (base/links.css) : la puce, en ::after, repasse devant le texte. */
+.recherches-filter::after {
+  content: '';
+  order: -1;
+  width: 4.23px;
+  height: 4px;
+  background: url('/images/recherches/puce.svg') center no-repeat;
+}
+
+.recherches-filter[aria-pressed='true']::after {
+  background-image: url('/images/recherches/puce-active.svg');
+}
+
+.recherches-filter:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 4px;
+}
+
+.recherches-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  margin-bottom: 24px;
+  border-block: 1px solid var(--rule);
+  color: var(--light-muted);
+}
+
+/* À la une : la place d'un article dépend de son rang parmi les articles visibles, pour que la
+   composition reste pleine une fois filtrée. */
+.une {
+  grid-template-rows: auto 1fr;
+  row-gap: 40px;
+  margin: 0;
+  padding: 0 0 128px;
+  list-style: none;
+}
+
+.une__item {
+  position: relative;
+}
+
+.une__item:nth-child(1 of :not([hidden])) {
+  grid-area: 1 / 2 / 3 / 3;
+}
+
+.une__item:nth-child(1 of :not([hidden])) .article-card__title {
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.une__item:nth-child(even of :not([hidden])) {
+  grid-column: 1;
+}
+
+.une__item:nth-child(2n + 3 of :not([hidden])) {
+  grid-column: 3;
+}
+
+/* Trait entre deux articles d'une même colonne. */
+.une__item:nth-child(n + 4 of :not([hidden]))::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 33.333%;
+  width: 33.333%;
+  border-top: 1px solid var(--rule);
+}
+
+.articles {
+  padding-block: 64px;
+}
+
+.articles__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* D'un bord à l'autre, malgré la marge de la page. */
+[data-barba-namespace='recherches'] > .footer {
+  margin-inline: calc(var(--space) * -1);
+}
+
+/* Les filtres tiennent encore sur deux colonnes dans leur case. */
+@media (max-width: 1400px) {
+  .recherches-head > .recherches-head__filters {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .recherches-head {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--columns-gap);
+  }
+
+  .recherches-head__title {
+    grid-column: 1 / -1;
+  }
+
+  .recherches-head > :not(.recherches-head__title) {
+    grid-row: 2;
+    min-height: 93px;
+  }
+
+  .recherches-head > .recherches-head__filters {
+    justify-content: center;
+  }
+
+  .recherches-head__links {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 1024px) {
+  .une {
+    grid-template: none / repeat(2, minmax(0, 1fr));
+    padding-bottom: 64px;
+  }
+
+  .une__item:nth-child(n of :not([hidden])) {
+    grid-area: auto;
+  }
+
+  .une__item:nth-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+  }
+
+  .une__item::before {
+    content: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  [data-barba-namespace='recherches'] {
+    padding-top: 96px;
+  }
+
+  .recherches-head,
+  .une {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recherches-head {
+    row-gap: 12px;
+  }
+
+  .recherches-head > *,
+  .recherches-head > :not(.recherches-head__title) {
+    grid-area: auto;
+  }
+
+  .articles {
+    padding-block: 0 48px;
+  }
+}

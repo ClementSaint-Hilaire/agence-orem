@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- @include head title="Recherches — Orem" description="The Orem Times : les actualités et les recherches de l'agence Orem en branding, développement et acquisition." -->
+  </head>
+  <body data-barba="wrapper">
+    <!-- @include header -->
+
+    <main data-barba="container" data-barba-namespace="recherches" data-title="Recherches">
+      <header class="recherches-head">
+        <h1 class="recherches-head__title" data-reveal>
+          <img src="/images/recherches/the-orem-times.svg" alt="The Orem Times" width="329.243" height="42.9705" />
+        </h1>
+
+        <!-- value : une des catégories de data-category, ou « tous ». -->
+        <div class="recherches-head__filters" role="group" aria-label="Filtrer par catégorie" data-reveal>
+          <button class="recherches-filter" type="button" value="tous" aria-pressed="true">Toutes les nouvelles</button>
+          <button class="recherches-filter" type="button" value="branding" aria-pressed="false">Branding</button>
+          <button class="recherches-filter" type="button" value="developpement" aria-pressed="false">Développement</button>
+          <button class="recherches-filter" type="button" value="acquisition" aria-pressed="false">Acquisition / SEO</button>
+        </div>
+
+        <div class="recherches-head__links" data-reveal>
+          <a class="link-line" href="#">Instagram</a>
+          <a class="link-line" href="#">LinkedIn</a>
+          <a class="link-line" href="#">Are.na</a>
+        </div>
+      </header>
+
+      <div class="recherches-bar" data-reveal>
+        <span>Dernières actualités</span>
+        <time data-today></time>
+      </div>
+
+      <div class="recherches-content">
+        <!-- Le premier article visible prend la place centrale, les suivants les côtés (views/recherches.css). -->
+        <ul class="une" role="list">
+          <li class="une__item" data-category="branding" data-reveal>
+            <!-- @include article-card slug="1" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Branding" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." priority="high" -->
+          </li>
+          <li class="une__item" data-category="developpement" data-reveal>
+            <!-- @include article-card slug="2" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Développement" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+          </li>
+          <li class="une__item" data-category="acquisition" data-reveal>
+            <!-- @include article-card slug="3" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Acquisition / SEO" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+          </li>
+          <li class="une__item" data-category="branding" data-reveal>
+            <!-- @include article-card slug="4" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Branding" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+          </li>
+          <li class="une__item" data-category="developpement" data-reveal>
+            <!-- @include article-card slug="5" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Développement" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+          </li>
+        </ul>
+
+        <section class="articles" aria-label="Tous les articles" data-reveal>
+          <div class="article-row article-row--head" aria-hidden="true">
+            <span class="article-row__cell">Titre</span>
+            <span class="article-row__cell">Catégorie</span>
+            <span class="article-row__cell">Date</span>
+            <span class="article-row__cell">Miniature</span>
+          </div>
+          <ul class="articles__list" role="list">
+            <li class="articles__item" data-category="branding">
+              <!-- @include article-row slug="6" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Branding" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+            </li>
+            <li class="articles__item" data-category="developpement">
+              <!-- @include article-row slug="7" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Développement" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+            </li>
+            <li class="articles__item" data-category="acquisition">
+              <!-- @include article-row slug="8" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Acquisition / SEO" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+            </li>
+            <li class="articles__item" data-category="branding">
+              <!-- @include article-row slug="9" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Branding" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+            </li>
+            <li class="articles__item" data-category="developpement">
+              <!-- @include article-row slug="10" href="/recherches/article.html" src="/images/recherches/clavier.webp" categorie="Développement" date="2026-05-16" jour="16/05/2026" title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." -->
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="recherches-bar">
+        <img src="/images/recherches/the-orem-times-pied.svg" alt="The Orem Times" width="91.945" height="12" />
+        <time data-today></time>
+      </div>
+
+      <!-- @include footer -->
+    </main>
+
+    <!-- @include transition-layers -->
+    <!-- @include cursor -->
+  </body>
+</html>

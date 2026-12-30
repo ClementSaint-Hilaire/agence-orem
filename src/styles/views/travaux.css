@@ -45,7 +45,7 @@
 
 @media (max-width: 720px) {
   [data-barba-namespace='travaux'] {
-    --case-margin: 12px;
+    --case-margin: 0px;
     --case-radius: 32px;
     --case-padding: 16px;
   }

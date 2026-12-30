@@ -1,0 +1,17 @@
+<!-- Progression de lecture d'un article, fixée au bas de l'écran ; devient le formulaire de contact en
+     fin d'article. Rien à renseigner : les chapitres sont les <h2> de .article__text (article-dock.js). -->
+<div class="article-dock-rail">
+  <div class="article-dock" data-component="article-dock" data-state="mini" hidden>
+    <div class="article-dock__zone">
+      <div class="article-dock__panel">
+        <div class="article-dock__form" inert>
+          <!-- @include contact-form -->
+        </div>
+        <nav class="article-dock__chapters" aria-label="Chapitres de l’article">
+          <ol class="article-dock__track" role="list"></ol>
+        </nav>
+        <div class="article-dock__ruler" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</div>

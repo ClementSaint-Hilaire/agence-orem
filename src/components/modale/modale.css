@@ -43,7 +43,7 @@ main.modale-page {
   outline-offset: 2px;
 }
 
-.modale > :is(.modale__inner, .profil, .methode, .faq) {
+.modale > :is(.modale__inner, .profil, .partenaires, .methode, .faq) {
   padding-bottom: 72px;
 }
 
@@ -53,7 +53,7 @@ main.modale-page {
 }
 
 @media (max-width: 720px) {
-  .modale > :is(.modale__inner, .profil, .faq) {
+  .modale > :is(.modale__inner, .profil, .partenaires, .faq) {
     padding-bottom: 40px;
   }
 

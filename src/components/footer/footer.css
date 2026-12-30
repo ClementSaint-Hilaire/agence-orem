@@ -21,6 +21,7 @@
 
 [data-barba-namespace='home'] > .footer,
 [data-barba-namespace='realisations'] > .footer,
+[data-barba-namespace='recherches'] > .footer,
 [data-barba-namespace='branding'] > .footer,
 [data-barba-namespace='site-web'] > .footer {
   --footer-x: var(--space);
@@ -203,5 +204,11 @@ html:not(.js) .footer__toggle {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     gap: 32px 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .footer__ctas {
+    flex-direction: row;
   }
 }

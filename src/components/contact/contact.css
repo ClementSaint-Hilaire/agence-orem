@@ -2,6 +2,8 @@
   /* Hauteur qui manque à la carte (700 px + 2 × 64 px) : elle se resserre d'autant. */
   --short: max(0px, 828px - 100svh);
   --card-gap: clamp(28px, 54px - (var(--short) - 80px) / 2, 54px);
+  --form-gap: var(--card-gap);
+  --message-height: max(80px, 160px - var(--short));
   --side: 32px; /* marge latérale de la navbar (header.css) */
 
   position: relative;
@@ -311,104 +313,6 @@
   visibility: hidden;
 }
 
-.contact-form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--card-gap);
-}
-
-.contact-form__fields {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 10px;
-}
-
-.contact-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.contact-field--wide {
-  grid-column: 1 / -1;
-}
-
-.contact-field input,
-.contact-field textarea {
-  width: 100%;
-  height: 41px;
-  padding: 12px 10px;
-  border: 0;
-  border-radius: 0;
-  background: var(--dark-secondary);
-  color: var(--light);
-  font-family: var(--font-secondary);
-  font-size: 14px;
-  font-weight: 400;
-  font-feature-settings: 'case' 1;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.contact-field textarea {
-  display: block;
-  height: max(80px, 160px - var(--short));
-  resize: none;
-}
-
-.contact-field ::placeholder {
-  color: #f2f2f233;
-}
-
-.contact-field input:focus-visible,
-.contact-field textarea:focus-visible {
-  outline: 1px solid var(--light-muted);
-  outline-offset: -1px;
-}
-
-.contact-field input:user-invalid,
-.contact-field textarea:user-invalid {
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
-}
-
-.contact-form__footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
-}
-
-.contact-form__status {
-  margin-right: auto !important;
-  color: var(--light-muted);
-}
-
-.contact-form__submit {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-  height: 26px;
-  padding: 0 4px 0 7px;
-  border: 0;
-  background: var(--white);
-  color: var(--black);
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
-}
-
-.contact-form__submit:focus-visible {
-  outline: 1px solid var(--light);
-  outline-offset: 2px;
-}
-
-.contact-form__submit:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
 .contact-booking {
   display: flex;
   align-items: center;
@@ -458,17 +362,5 @@
 @media (max-width: 520px) {
   .contact__card {
     padding: 23px 15px;
-  }
-
-  .contact-form__fields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Au doigt : sous 16 px, iOS zoome sur le champ qui prend le focus. */
-@media (pointer: coarse) {
-  .contact-field input,
-  .contact-field textarea {
-    font-size: 16px;
   }
 }

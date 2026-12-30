@@ -4,7 +4,8 @@ import { reducedMotion } from '@/scripts/core/motion.js'
 
 /**
  * Hauteur de section fixe : chaque panneau réserve celle de l'onglet le plus haut avec sa plus
- * longue réponse dépliée, pour que la suite de la page ne bouge jamais.
+ * longue réponse dépliée, pour que la suite de la page ne bouge jamais (sauf sur mobile avant le
+ * footer : voir faq.css).
  */
 export default function faq(section) {
   const tabs = [...section.querySelectorAll('[role="tab"]')]
@@ -38,7 +39,7 @@ export default function faq(section) {
     for (const panel of hidden) panel.hidden = true
     if (next === height) return false
     height = next
-    for (const panel of panels) panel.style.minHeight = `${height}px`
+    section.style.setProperty('--faq-height', `${height}px`)
     return true
   }
 

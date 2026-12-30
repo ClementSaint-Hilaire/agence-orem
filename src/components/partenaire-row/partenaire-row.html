@@ -1,0 +1,8 @@
+<!-- href : le site du partenaire, ouvert dans un nouvel onglet ; absent = lien à venir. -->
+<li>
+  <a class="partenaire-row" href="{{ href ?? # }}" <!-- @if href -->target="_blank" rel="noopener"<!-- @endif -->>
+    <span class="partenaire-row__name">{{ nom }}</span>
+    <span class="partenaire-row__role">{{ role }}</span>
+    <span class="partenaire-row__icon" aria-hidden="true"></span>
+  </a>
+</li>

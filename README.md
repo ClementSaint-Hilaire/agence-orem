@@ -20,24 +20,28 @@ agence-orem/
 │   ├── images/home/…              visuels et fragments du logo de l'accueil
 │   ├── fonts/                     → /fonts/…
 │   ├── cursor.svg                 flèche du curseur
+│   ├── cursor-expand.svg          icône « agrandir » du curseur, au-dessus d'un article
 │   └── favicon.svg
 │
 ├── src/
 │   ├── pages/                     1 fichier = 1 URL
 │   │   ├── index.html             → /
 │   │   ├── a-propos.html          → /a-propos.html : la page Agence, une composition d'éléments cliquables
-│   │   ├── agence/<slug>.html     → /agence/<slug>.html : les modales de la page Agence (les trois profils, la FAQ, le manifeste et la méthodologie ; « Nos réalisations » est vide)
+│   │   ├── agence/<slug>.html     → /agence/<slug>.html : les modales de la page Agence (les trois profils, la FAQ, le manifeste, la méthodologie et les partenaires ; « Nos réalisations » est vide)
 │   │   ├── realisations.html      → /realisations.html : la section projets-fav seule, avec le filtre « Archives »
 │   │   ├── branding.html          → /branding.html : l’offre Branding
 │   │   ├── branding/<slug>.html   → /branding/<slug>.html : les modales de la page Branding (niveaux de prestation)
 │   │   ├── site-web.html          → /site-web.html : l’offre Site web (même structure que Branding)
 │   │   ├── contact.html           → /contact.html : témoignage, logos clients et formulaire (composant contact)
+│   │   ├── recherches.html        → /recherches.html : « The Orem Times », la liste des articles
+│   │   ├── recherches/<slug>.html → /recherches/<slug>.html : un article, affiché en modale (article.html : modèle ; article-2.html : second modèle, au texte provisoire)
 │   │   ├── projets/alpha.html     → /projets/alpha.html
 │   │   └── travaux/<slug>.html    → /travaux/<slug>.html : un cas client, affiché en modale
 │   │
 │   ├── components/                HTML réutilisable, avec son CSS (et son JS si besoin)
 │   │   ├── head/                  <meta>, CSS et JS du site
-│   │   ├── header/                navbar (trait du lien actif, masquage au scroll : header.js)
+│   │   ├── header/                navbar (sur mobile : bouton Menu et symbole au centre ; trait du lien actif, masquage au scroll, fond assombri et flouté à l’approche de la souris : header.js)
+│   │   ├── menu-mobile/           menu plein écran de la navbar sur mobile, inclus par header (avec son JS) ; un lien ajouté à l’un s’ajoute à l’autre
 │   │   ├── transition-layers/     écran de chargement + calques du morphing et des modales
 │   │   ├── cursor/                curseur du site : flèche, étiquette au-dessus d'un [data-cursor] (avec son JS)
 │   │   ├── media/                 visuel (image), élément partagé possible
@@ -46,6 +50,11 @@ agence-orem/
 │   │   ├── project-card/          carte de projet : visuel, nom, résumé (utilise media)
 │   │   ├── projets-fav/           section « projets favoris » : filtres, grille / liste (avec son JS)
 │   │   ├── projets-liste/         les cartes de cette section, une par projet (utilise project-card)
+│   │   ├── article-card/          carte d'article de la page Recherches (utilise media)
+│   │   ├── article-row/           une ligne du tableau des articles (utilise media)
+│   │   ├── article/               contenu de la modale d'un article (CSS, et JS du bouton « copier le lien »)
+│   │   ├── article-suggestion/    un article suggéré à la fin d'un autre (utilise media)
+│   │   ├── article-dock/          progression de lecture d'un article, chapitres, puis formulaire de contact en fin d'article (avec son JS)
 │   │   ├── expertises/            section « expertises » : branding et site web, livrables au survol (avec son JS)
 │   │   ├── faq/                   section « questions fréquentes » : onglets et questions dépliables (avec son JS)
 │   │   ├── faq-item/              une question dépliable (utilisé par faq)
@@ -55,10 +64,13 @@ agence-orem/
 │   │   ├── prestations/           modale « Nos niveaux de prestation » : deux offres et leur comparatif (avec son JS)
 │   │   ├── prestation-*/          une ligne et les en-têtes de ce comparatif
 │   │   ├── contact/               page Contact : témoignage, logos, formulaire / rendez-vous (avec son JS)
+│   │   ├── contact-form/          le formulaire, partagé par la page Contact et les articles (avec son JS) ; l'adresse d'envoi se renseigne ici, dans `action`
 │   │   ├── contact-logos/         un jeu de logos clients (utilisé deux fois par contact)
 │   │   ├── agence-item/           visuel légendé de la page Agence, qui ouvre une modale
-│   │   ├── modale/                format des modales de la page Agence (CSS seul)
+│   │   ├── modale/                format des modales de la page Agence et des articles (CSS seul)
 │   │   ├── profil/                modales des membres de l’équipe (CSS seul ; leurs réalisations viennent de projets-liste)
+│   │   ├── partenaires/           modale « Nos partenaires » (CSS seul)
+│   │   ├── partenaire-row/        une ligne de cette modale : `nom`, `role`, et `href` vers le site du partenaire
 │   │   ├── methode/               modale « Notre méthodologie » : vidéo au centre, étapes au scroll (CSS seul)
 │   │   ├── hero-visual/           visuel de l'accueil + son fragment du logo
 │   │   ├── next-project/          lien « Projet suivant » (utilise media)
@@ -71,15 +83,15 @@ agence-orem/
 │   │
 │   └── scripts/
 │       ├── main.js                point d'entrée : Barba + cycle de vie des pages
-│       ├── core/                  montage des pages, réglages d'animation, fond des modales
-│       ├── transitions/           modal, shared-element, instant, fade
+│       ├── core/                  montage des pages, réglages d'animation, fond des modales, listes à glisser
+│       ├── transitions/           modal, modal-article, shared-element, instant, fade
 │       └── views/                 JS propre à un type de page
 │
 ├── plugins/                       plugins Vite du projet (composants HTML, alias @/)
 └── vite.config.js
 ```
 
-Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `branding`, `site-web` (qui partage la vue `branding`). Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
+Une **vue** est un type de page, identifié par `data-barba-namespace` : `home`, `realisations`, `projet`, `travaux`, `about`, `contact`, `recherches`, `branding`, `site-web` (qui partage la vue `branding`). Toutes les pages projet partagent la vue `projet`, donc `scripts/views/projet.js` et `styles/views/projet.css`.
 
 ## Composants HTML
 
@@ -137,6 +149,7 @@ Pour un nouveau projet, déposez son image dans `public/images/projets/<slug>/` 
 - Les légendes sont des liens `.link-line` : même trait au survol que la navbar (`styles/base/links.css`). Une classe à réutiliser pour tout lien souligné au survol : à la souris, c'est le curseur du site qui se transforme en ce trait (`components/cursor`).
 - `data-depth` : intensité de la parallaxe (1 = référence). On peut le mettre aussi sur le titre et les légendes.
 - Avec « Réduire les animations » activé ou sans JS, la composition finale s'affiche directement.
+- Sur mobile (720 px et moins), la hero est masquée et son intro ne se joue pas : la page commence aux projets. Seul son `h1` reste dans la page, invisible, pour Google et les lecteurs d'écran (`styles/views/home.css`, `scripts/views/home.js`).
 
 ## Site web (`/site-web.html`)
 
@@ -149,6 +162,18 @@ Maquette Figma « /branding ». Des visuels flottent autour du titre et se dépl
 ## Agence (`/a-propos.html`)
 
 Maquette Figma « /about ». Chaque visuel (`agence-item`) grandit au survol, comme sur l'accueil, et ouvre sa modale : une page de `src/pages/agence/`, affichée comme un cas client (même principe que le questionnaire). Pour remplir une modale, écrivez son contenu dans l'`<article>` de sa page. Les positions `x`, `y`, `w`, `h` sont celles de la maquette (1500 × 900). Sous 720 px, les éléments se rangent sur deux colonnes.
+
+## Recherches (`/recherches.html`)
+
+Maquette Figma « /recherches ». Cinq articles à la une (`article-card`), puis un tableau (`article-row`). Les textes, dates et visuels sont encore ceux de la maquette, et tous les articles ouvrent la même modale, `pages/recherches/article.html` (maquette Figma « modale article »).
+
+- **Ajouter un article** : copiez `pages/recherches/article.html`, puis ajoutez un `<li data-category="…">` à la une ou au tableau. `data-category` vaut `branding`, `developpement` ou `acquisition` (le `value` des filtres).
+- **Contenu d'un article** : dans `.article__text`, des `<h2>` et des `<p>` sans classe, les espacements suivent. Le visuel d'en-tête est au format 1950 × 1200 ; en arrivée directe sur l'article, il sert aussi de fond flouté.
+- **Progression et chapitres** (`article-dock`) : rien à renseigner, les chapitres sont les `<h2>` du texte, précédés d'une « Introduction ». Les graduations hautes marquent leur début. Au survol, la règle vise un chapitre et un clic y mène. Dès que les suggestions sont dépassées, le bloc s'étend en formulaire de contact et la page descend jusqu'à lui (remonter interrompt et referme), dans une place réservée sous les suggestions (`--dock-space`, `article.css`).
+- **Suggestions** (liste à défilement horizontal, qui se glisse aussi à la souris : `scripts/core/drag-scroll.js`) : une ligne `article-suggestion` par article (`href`, `title`, `src`). `src` est le visuel d'en-tête de l'article suggéré : au clic, la vignette grandit jusqu'à le devenir. Sans `src`, le cadre reste gris et le visuel y apparaît en chemin. Un article ne doit pas se suggérer lui-même (même URL : le navigateur recharge la page). Pour l'instant, les deux modèles se suggèrent l'un l'autre.
+- **Auteur et catégorie** : deux liens `.article__link`. Le nom de l'auteur (en tête et en fin d'article) mène à sa modale, `/agence/<slug>.html`, qui s'ouvre par-dessus l'article ; la fermer rend l'article au même endroit. La catégorie mène à `/recherches.html?categorie=<catégorie>` (`branding`, `developpement` ou `acquisition`) : la modale se ferme et la liste s'affiche filtrée, en haut de page. Cette adresse marche aussi en accès direct.
+- À la une, la place dépend du rang : le premier article visible est au centre, les suivants à gauche et à droite. Elle se recompose avec les filtres (`styles/views/recherches.css`).
+- La date des deux bandeaux est celle du jour (`[data-today]`, `scripts/views/recherches.js`).
 
 ## Cas clients (`/travaux/<slug>.html`)
 
@@ -178,7 +203,7 @@ Chaque carte de l'accueil (`projets-fav`) ouvre son cas. Il y a une page par pro
 - Un chemin qui contient `&` (`maison&cinema`) s'écrit `&amp;` dans le HTML.
 - `<!-- @include case-gallery wide="…" left="…" right="…" -->` donne la galerie de la maquette (un grand visuel, deux carrés). Sans images, ses cadres restent vides, en gris clair.
 
-Comment ça marche : la page quittée n'est pas détruite, elle est « garée » derrière la modale (`scripts/core/modal-backdrop.js`) puis remise en place à la fermeture. En arrivée directe sur un cas client, le fond est son visuel d'en-tête, flouté. Le flou et l'assombrissement se règlent avec `--backdrop-blur` et `--backdrop-shade` (`transition-layers.css`).
+Comment ça marche : la page quittée n'est pas détruite, elle est « garée » derrière la modale (`scripts/core/modal-backdrop.js`) puis remise en place à la fermeture. Une modale ouverte depuis un article se pose par-dessus lui : l'article est garé à son tour, sur son propre calque. En arrivée directe sur un cas client, le fond est son visuel d'en-tête, flouté. Le flou et l'assombrissement se règlent avec `--backdrop-blur` et `--backdrop-shade` (`transition-layers.css`).
 
 ## Images, polices, chemins
 
@@ -190,10 +215,13 @@ Comment ça marche : la page quittée n'est pas détruite, elle est « garée »
 | Navigation | Transition |
 | --- | --- |
 | Vers, entre ou depuis un cas client (vue `travaux`) | **modal** : comme une vraie modale, elle monte du bas de l'écran pendant que la page se floute, et redescend à la fermeture (la page revient telle quelle). L'aperçu du cas suivant monte en haut, comme un défilement, et s'efface sur son en-tête. Aussi avec « Réduire les animations », en fondus |
+| D'un article à un autre (suggestions, retour arrière) | **modal-article** : la modale reste ouverte. Son contenu s'efface, la vignette cliquée devient le visuel du nouvel article, le haut de la modale redescend à sa place et le titre monte ligne par ligne. Rythme : constantes en tête de `modal-article.js`. Avec « Réduire les animations », un fondu (modal) |
 | Premier chargement du site | **first-load** : écran noir, puis entrée de la page sans glissement (d'un coup sur l'accueil, qui démarre sur le logo ; en fondu ailleurs). La navbar arrive une fois l'animation d'entrée terminée |
-| Un même `data-shared="x"` est présent sur la page quittée **et** sur la suivante | **shared-element** : le visuel se transforme en sa version sur la page suivante |
+| Un même `data-shared="x"` est visible sur la page quittée **et** en haut de la suivante | **shared-element** : le visuel se transforme en sa version sur la page suivante |
 | Tout le reste | **instant** : la page s'affiche directement, puis joue son entrée |
 | « Réduire les animations » activé dans le système | **fade** : fondu court |
+
+Une page s'ouvre toujours en haut, quelle que soit la transition : une animation ne doit jamais décider de la position de défilement. Seule exception, la fermeture d'une modale, qui rend la page là où on l'avait laissée.
 
 Pour un visuel, le composant `media` pose `data-shared` à votre place : `<!-- @include media shared="alpha" src="…" -->`.
 
@@ -205,6 +233,7 @@ Pour un visuel, le composant `media` pose `data-shared` à votre place : `<!-- @
 | `data-scroll-reveal` | Apparaît au scroll (vue projet) |
 | `data-barba-prevent` | Lien qui recharge la page normalement |
 | `data-cursor="texte"` | Au survol, à la souris, le curseur devient une étiquette portant ce texte (ex. « découvrir » sur les cartes d'expertises). `data-cursor=""` : il reste une flèche |
+| `data-cursor-shape="expand"` | Au survol, le curseur devient l'icône « agrandir » (`public/cursor-expand.svg`) |
 
 **JS d'une vue.** Créez `src/scripts/views/xxx.js`, puis déclarez-le dans `views` de `src/scripts/core/page.js`. Il s'exécute dans le `gsap.context()` de la page. Ses tweens, ScrollTriggers et SplitText sont donc annulés automatiquement quand on quitte la page. Renvoyez une fonction pour retirer vos propres écouteurs d'événements.
 

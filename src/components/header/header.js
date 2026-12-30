@@ -6,10 +6,11 @@ export function updateNav(namespace, { animate = true } = {}) {
   document.querySelector('.site-header')?.setAttribute('data-page', namespace)
 
   const links = [...document.querySelectorAll('[data-nav]')]
-  const active = links.find((link) => link.dataset.nav.split(' ').includes(namespace))
+  const isActive = (link) => link.dataset.nav.split(' ').includes(namespace)
+  const active = links.find(isActive) // celui de la navbar, avant le menu mobile dans la page
 
   for (const link of links) {
-    link.classList.toggle('is-active', link === active)
+    link.classList.toggle('is-active', isActive(link))
     link.toggleAttribute('aria-current', new URL(link.href).pathname === location.pathname)
     if (link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'page')
   }
@@ -27,6 +28,14 @@ export function updateNav(namespace, { animate = true } = {}) {
 export function initLogoHover() {
   const logo = document.querySelector('.site-header__logo')
   if (!logo) return
+
+  // Sur mobile, le symbole est affiché en permanence (header.css) : rien à révéler au survol.
+  gsap.matchMedia().add('(min-width: 721px)', () => logoHover(logo))
+}
+
+function logoHover(logo) {
+  const listeners = new AbortController()
+  const on = (type, listener) => logo.addEventListener(type, listener, { signal: listeners.signal })
 
   const word = logo.querySelector('img')
   const symbol = logo.querySelector('.site-header__symbol')
@@ -63,20 +72,26 @@ export function initLogoHover() {
   }
   const keyboardFocus = () => logo.matches(':focus-visible')
 
-  logo.addEventListener('pointerenter', (e) => {
+  on('pointerenter', (e) => {
     if (e.pointerType !== 'mouse') return
     const x = under(e)
     slide(x, x)
     show()
   })
-  logo.addEventListener('pointermove', (e) => e.pointerType === 'mouse' && slide(under(e)))
-  logo.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && !keyboardFocus() && hide())
-  logo.addEventListener('focus', () => {
+  on('pointermove', (e) => e.pointerType === 'mouse' && slide(under(e)))
+  on('pointerleave', (e) => e.pointerType === 'mouse' && !keyboardFocus() && hide())
+  on('focus', () => {
     if (!keyboardFocus()) return
     slide(0, 0)
     show()
   })
-  logo.addEventListener('blur', hide)
+  on('blur', hide)
+
+  return () => {
+    listeners.abort()
+    stop()
+    gsap.set([word, symbol, ...bubbles], { clearProps: 'all' })
+  }
 }
 
 const TOP_ZONE = 80
@@ -100,6 +115,31 @@ export function initHeaderScroll() {
   lastY = scrollY
   addEventListener('scroll', onScroll, { passive: true })
   header.addEventListener('focusin', revealHeader)
+}
+
+let veil = null
+let pointerY = Infinity
+
+/** Fond assombri et flouté quand la souris est dans la zone de la navbar (.header-veil). */
+export function initHeaderVeil() {
+  veil = document.querySelector('.header-veil')
+  if (!header || !veil) return
+
+  // Écouté sur le document : la navbar laisse passer la souris entre le logo et les liens.
+  const onPointer = (e) => {
+    pointerY = e.pointerType === 'mouse' ? e.clientY : Infinity
+    updateVeil()
+  }
+  for (const type of ['pointermove', 'pointerover']) document.addEventListener(type, onPointer, { passive: true })
+  document.addEventListener('pointerout', (e) => {
+    if (e.relatedTarget) return
+    pointerY = Infinity
+    updateVeil()
+  })
+}
+
+function updateVeil() {
+  if (veil) header.classList.toggle('is-hovered', !hidden && pointerY < veil.offsetHeight)
 }
 
 export function revealHeader() {
@@ -126,6 +166,7 @@ function onScroll() {
 function setHidden(value) {
   if (!header || value === hidden) return
   hidden = value
+  updateVeil()
 
   gsap.to(header, {
     yPercent: hidden ? -100 : 0,

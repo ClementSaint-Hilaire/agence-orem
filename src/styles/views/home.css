@@ -60,9 +60,20 @@
   container-type: size;
 }
 
+/* Mobile : pas de hero, la page commence aux projets (même limite dans views/home.js).
+   Seul le h1 reste dans la page, invisible, pour Google et les lecteurs d'écran. */
 @media (max-width: 720px) {
-  .hero__stage {
-    --u: calc(100cqw / 860);
+  .hero {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hero__stage > :not(.hero__title) {
+    display: none;
   }
 }
 

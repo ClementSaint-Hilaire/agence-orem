@@ -1,30 +1,33 @@
 import { gsap } from 'gsap'
 import { playIntro } from '../core/page.js'
 import { ease } from '../core/motion.js'
+import { isMenuOpen } from '@/components/menu-mobile/menu-mobile.js'
 
 // data-shared et non data-flip-id : GSAP Flip pose lui-même des data-flip-id (ex. trait du menu).
 
 // data-shared vide = pas partagé (composant media appelé sans prop « shared »)
 const SHARED = '[data-shared]:not([data-shared=""])'
 
+let pair = null
 let running = null
 
+/** La page suivante s'ouvre toujours en haut : sans visuel d'arrivée visible à cet endroit, c'est « instant » qui joue. */
 export const sharedElementTransition = {
   name: 'shared-element',
 
   // Règle Barba : la page suivante est déjà chargée quand elle est évaluée.
-  to: { custom: (data) => Boolean(findSharedElement(data)) },
+  to: { custom: (data) => Boolean((pair = findSharedElement(data))) },
 
-  leave(data) {
-    const { from, to } = findSharedElement(data)
-    running = { clone: freezeClone(from), target: to }
+  leave({ current }) {
+    running = { clone: freezeClone(pair.from), target: pair.to }
+    pair = null
 
-    return gsap.to(data.current.container, { autoAlpha: 0, duration: 0.5, ease: 'power2.out' })
+    return gsap.to(current.container, { autoAlpha: 0, duration: 0.5, ease: 'power2.out' })
   },
 
   beforeEnter({ next }) {
     gsap.set(next.container, { autoAlpha: 0 })
-    scrollToShow(running.target)
+    window.scrollTo({ top: 0, behavior: 'instant' })
   },
 
   enter({ next }) {
@@ -92,38 +95,33 @@ export function morphClone(clone, target, { fadeOut = 0, ready, onComplete, ...v
   })
 }
 
-export function findSharedElement({ trigger, current, next }) {
-  if (!next?.container) return null
+function findSharedElement({ trigger, current, next }) {
+  if (!next?.container || isMenuOpen()) return null // le menu mobile couvre la page : morphing invisible
 
-  const match = (el) => {
-    const to = next.container.querySelector(`[data-shared="${CSS.escape(el.dataset.shared)}"]`)
-    return to ? { from: el, to } : null
-  }
+  const clicked = trigger instanceof Element ? (trigger.closest(SHARED) ?? trigger.querySelector(SHARED)) : null
+  const sources = clicked ? [clicked] : [...current.container.querySelectorAll(SHARED)].filter(isMostlyVisible)
+  const pairs = sources
+    .map((from) => ({ from, to: next.container.querySelector(`[data-shared="${CSS.escape(from.dataset.shared)}"]`) }))
+    .filter(({ to }) => to)
+  if (!pairs.length) return null
 
-  if (trigger instanceof Element) {
-    const el = trigger.closest(SHARED) ?? trigger.querySelector(SHARED)
-    if (el) return match(el)
-  }
+  return seenFromTop(next.container, () => pairs.find(({ to }) => isMostlyVisible(to))) ?? null
+}
 
-  for (const el of current.container.querySelectorAll(SHARED)) {
-    if (isMostlyVisible(el)) {
-      const pair = match(el)
-      if (pair) return pair
-    }
-  }
-  return null
+// La page suivante n'est pas encore dans le document : on l'y pose le temps de la mesure, calée en
+// haut de l'écran comme à l'arrivée. Tout est synchrone, rien ne s'affiche.
+function seenFromTop(container, measure) {
+  const { cssText } = container.style
+  Object.assign(container.style, { position: 'fixed', top: 0, left: 0, width: '100%' })
+  document.querySelector('[data-barba="wrapper"]').append(container)
+  const result = measure()
+  container.remove()
+  container.style.cssText = cssText
+  return result
 }
 
 function isMostlyVisible(el) {
   const { top, bottom, height } = el.getBoundingClientRect()
   const visible = Math.min(bottom, innerHeight) - Math.max(top, 0)
   return height > 0 && visible >= Math.min(height, innerHeight) * 0.4
-}
-
-function scrollToShow(el) {
-  const { top, height } = el.getBoundingClientRect()
-  const y = top + scrollY
-  let target = 0
-  if (y > innerHeight / 2) target = height >= innerHeight ? y : y - (innerHeight - height) / 2
-  window.scrollTo({ top: Math.max(0, target), behavior: 'instant' })
 }

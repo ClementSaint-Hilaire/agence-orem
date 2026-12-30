@@ -1,0 +1,257 @@
+/* Couvre toute la modale, comme .case-close-rail : le bloc y reste collé au bas de l'écran (sticky).
+   Et non fixed, qui se calerait sur la page pendant les transitions (transform). */
+.article-dock-rail {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.article-dock {
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --title-width: 121.62px;
+  --title-gap: 2px;
+  --form-width: min(486px, 100cqw - 24px);
+  --form-bottom: 110px; /* titres et graduations, sous le formulaire */
+
+  position: sticky;
+  bottom: var(--dock-bottom);
+  container-type: inline-size;
+  color: var(--light);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.article-dock__zone {
+  position: relative;
+  width: max-content;
+  margin-inline: auto;
+  pointer-events: auto;
+}
+
+/* Zone de survol et de toucher élargie, comme celle des boutons (base/links.css). */
+.article-dock:not([data-state='form']) .article-dock__zone::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--hit-extend) * -1);
+}
+
+.article-dock__panel {
+  position: relative;
+  overflow: clip;
+  width: 102px;
+  height: 29px;
+  border: 0.5px solid #ffffff1a;
+  background: var(--dark);
+  /* Du contact à la lumière ambiante : chaque couche est plus large et plus diffuse. */
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.24),
+    0 4px 8px rgb(0 0 0 / 0.24),
+    0 12px 24px rgb(0 0 0 / 0.32),
+    0 24px 48px rgb(0 0 0 / 0.36),
+    0 40px 96px rgb(0 0 0 / 0.4);
+  transition:
+    width 0.7s var(--ease),
+    height 0.7s var(--ease);
+}
+
+/* Tout est calé sur le bas du bloc, qui grandit vers le haut. */
+.article-dock__form,
+.article-dock__chapters,
+.article-dock__ruler {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.article-dock__ruler {
+  bottom: 8px;
+  z-index: 1; /* au-dessus de la zone de clic élargie des titres */
+  display: flex;
+  justify-content: space-between;
+  width: 85px;
+  height: 12px;
+  transition:
+    bottom 0.7s var(--ease),
+    width 0.7s var(--ease),
+    height 0.7s var(--ease);
+}
+
+/* Toute la bande sous les titres se survole et se clique, pas seulement les graduations. */
+.article-dock__ruler::before {
+  content: '';
+  position: absolute;
+  inset: -8px -8px -12px;
+}
+
+.article-dock__tick {
+  position: relative;
+  width: 1px;
+  height: 100%;
+  background: #808080;
+  transform-origin: bottom;
+  pointer-events: none;
+  transition: transform 0.7s var(--ease);
+}
+
+.article-dock__tick.is-current {
+  background: var(--light);
+}
+
+.article-dock__chapters {
+  bottom: 34px;
+  width: var(--title-width);
+  height: 39.6px; /* trois lignes */
+  opacity: 0;
+  transition:
+    bottom 0.7s var(--ease),
+    opacity 0.2s;
+}
+
+.article-dock__track {
+  display: flex;
+  gap: var(--title-gap);
+  width: max-content;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* --index : rang du chapitre affiché au centre */
+  translate: calc(var(--index, 0) * (var(--title-width) + var(--title-gap)) * -1);
+  transition: translate 0.6s var(--ease);
+}
+
+.article-dock__track > li {
+  display: flex;
+  align-items: center;
+  width: var(--title-width);
+}
+
+.article-dock__chapter {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #f2f2f259;
+  font-family: var(--font-secondary);
+  font-size: 11px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.4s;
+}
+
+.article-dock__chapter > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.article-dock__chapter.is-active,
+.article-dock__chapter:focus-visible {
+  color: var(--light);
+}
+
+.article-dock__chapter:focus-visible {
+  outline: none;
+}
+
+.article-dock__chapter:focus-visible > span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .article-dock__chapter:hover {
+    color: var(--light);
+  }
+}
+
+.article-dock__form {
+  --form-gap: 16px;
+  --message-height: clamp(80px, 100svh - 480px, 160px);
+
+  bottom: var(--form-bottom);
+  overflow-y: auto;
+  width: calc(var(--form-width) - 24px);
+  max-height: calc(100svh - var(--form-bottom) - 12px - 2 * var(--dock-bottom));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* Deux colonnes aussi sur mobile : le formulaire doit tenir dans l'écran. */
+.article-dock .contact-form__fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.article-dock .contact-field input {
+  text-overflow: ellipsis;
+}
+
+/* Titres des chapitres */
+.article-dock:not([data-state='mini']) .article-dock__chapters {
+  opacity: 1;
+  transition:
+    bottom 0.7s var(--ease),
+    opacity 0.4s 0.1s;
+}
+
+.article-dock:not([data-state='mini']) .article-dock__ruler {
+  height: 18.24px;
+}
+
+/* Épaissies par transform : une largeur de 1,52 px serait arrondie, tantôt à 1 px, tantôt à 2. */
+.article-dock:not([data-state='mini']) .article-dock__tick {
+  transform: scaleX(1.52);
+}
+
+.article-dock[data-state='chapters'] .article-dock__panel {
+  width: 160px;
+  height: 82px;
+}
+
+.article-dock[data-state='chapters'] .article-dock__ruler {
+  width: 145.5px;
+}
+
+/* Formulaire. Même durée et même courbe que le défilement qui l'accompagne (SETTLE_FORM, article-dock.js). */
+.article-dock[data-state='form'] :is(.article-dock__panel, .article-dock__ruler, .article-dock__tick) {
+  transition-duration: 1s;
+  transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.article-dock[data-state='form'] .article-dock__panel {
+  width: var(--form-width);
+  height: calc(var(--dock-form) + var(--form-bottom) + 12px);
+}
+
+.article-dock[data-state='form'] .article-dock__ruler {
+  bottom: 12px;
+  width: 153.5px;
+}
+
+.article-dock[data-state='form'] .article-dock__chapters {
+  bottom: 46px;
+  transition:
+    bottom 1s cubic-bezier(0.33, 1, 0.68, 1),
+    opacity 0.4s 0.1s;
+}
+
+.article-dock[data-state='form'] .article-dock__form {
+  opacity: 1;
+  transition: opacity 0.5s 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-dock * {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,9 @@
+<!-- Une ligne du tableau des articles. Mêmes props que article-card. -->
+<a class="article-row" href="{{ href }}" data-cursor-shape="expand" aria-labelledby="article-{{ slug }}" aria-describedby="article-{{ slug }}-categorie article-{{ slug }}-date">
+  <h2 class="article-row__cell article-row__title" id="article-{{ slug }}">{{ title }}</h2>
+  <span class="article-row__cell" id="article-{{ slug }}-categorie">{{ categorie }}</span>
+  <span class="article-row__cell" id="article-{{ slug }}-date"><time datetime="{{ date }}">{{ jour }}</time></span>
+  <span class="article-row__cell">
+    <!-- @include media src="{{ src }}" alt="" loading="lazy" class="article-card__media" -->
+  </span>
+</a>

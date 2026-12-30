@@ -1,0 +1,34 @@
+<!-- Formulaire de contact : page Contact et fin des articles. Renseigner l'attribut action (POST
+     FormData) ; vide, rien n'est envoyé et le visiteur en est averti (contact-form.js). -->
+<form class="contact-form" data-component="contact-form" aria-label="Contact" action="" method="post">
+  <div class="contact-form__fields">
+    <label class="contact-field">
+      <span>Prénom &amp; Nom</span>
+      <input name="name" type="text" autocomplete="name" placeholder="Steve Travail" required />
+    </label>
+    <label class="contact-field">
+      <span>Entreprise</span>
+      <input name="company" type="text" autocomplete="organization" placeholder="Orem" />
+    </label>
+    <label class="contact-field">
+      <span>Numéro de téléphone</span>
+      <input name="phone" type="tel" autocomplete="tel" placeholder="+33 123 456 789" />
+    </label>
+    <label class="contact-field">
+      <span>email</span>
+      <input name="email" type="email" autocomplete="email" placeholder="exemple@domaine.com" required />
+    </label>
+    <label class="contact-field contact-field--wide">
+      <span>Message</span>
+      <textarea name="message" placeholder="Parlez-nous de votre projet" required></textarea>
+    </label>
+  </div>
+
+  <div class="contact-form__footer">
+    <p class="contact-form__status" role="status"></p>
+    <button type="submit" class="contact-form__submit">
+      Envoyer
+      <img src="/images/contact/send.svg" alt="" width="16" height="16" />
+    </button>
+  </div>
+</form>

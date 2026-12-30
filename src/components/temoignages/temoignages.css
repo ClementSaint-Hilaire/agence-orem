@@ -27,7 +27,8 @@
   visibility: hidden;
 }
 
-.temoignages__slide.is-active {
+.temoignages__slide.is-active,
+.temoignages.is-swiping .temoignages__slide {
   visibility: visible;
 }
 
@@ -93,10 +94,22 @@
 }
 
 .temoignages__author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--muted);
   font-family: var(--font-secondary);
   font-size: 12.5px;
   font-weight: 300;
+  text-wrap: balance;
+}
+
+.temoignages__avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .temoignages__cta {
@@ -246,6 +259,7 @@
   }
 }
 
+.temoignages.is-auto.is-swiping .temoignages__bar.is-active .temoignages__fill,
 .modal-backdrop .temoignages.is-auto .temoignages__bar.is-active .temoignages__fill {
   animation-play-state: paused;
 }
@@ -264,6 +278,8 @@
 @media (max-width: 720px) {
   .temoignages {
     min-height: 680px;
+    overflow-x: clip; /* les diapositives voisines attendent hors du cadre */
+    touch-action: pan-y pinch-zoom; /* glissement horizontal : temoignages.js */
   }
 
   .temoignages__slide {
@@ -283,6 +299,11 @@
 
   .temoignages__quote {
     font-size: 16px;
+  }
+
+  .temoignages__quiz {
+    align-self: stretch;
+    justify-content: space-between;
   }
 
   .temoignages__spacer {

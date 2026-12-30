@@ -19,12 +19,6 @@
   --cta-veil: var(--cta-darken);
 }
 
-/* Pages projet, à fond clair : la navbar (mix-blend-mode: difference) y affiche « Contact » en
-   foncé. Assombrir davantage la couleur source l'éclaircit à l'écran. */
-.site-header[data-page='projet'] .nav-cta {
-  --cta-veil: rgb(0 0 0 / 0.2);
-}
-
 @media (hover: hover) {
   :where(.nav-cta, .temoignages__cta, .temoignages__quiz, .modale__cta, .contact-form__submit, .quiz__cta, .quiz__accept, .branding-btn):not(:disabled):hover {
     box-shadow: inset 0 0 0 100vmax var(--cta-veil);

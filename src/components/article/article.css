@@ -1,0 +1,212 @@
+/* Place du formulaire en fin d'article (article-dock) : il s'y ouvre sans rien couvrir.
+   --dock-form, sa hauteur, est posée par article-dock.js. */
+.case:has(.article-dock:not([hidden])) {
+  --dock-bottom: 24px;
+  --dock-space: calc(var(--dock-form, 388px) + 122px + var(--dock-bottom));
+}
+
+.article {
+  --side: min(74px, 7.4vw);
+  --column: 560px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 94px var(--side) calc(64px + var(--dock-space, 0px));
+  color: var(--light-muted);
+  font-family: var(--font-primary);
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.article > * {
+  width: 100%;
+  max-width: var(--column);
+}
+
+.article strong {
+  color: var(--light);
+  font-weight: 400;
+}
+
+/* Auteur, catégorie. Marges négatives : voir .article__copy. Padding réduit : d'une ligne à l'autre,
+   deux liens ne doivent pas se chevaucher (partage des zones de clic, core/hit-areas.js). */
+.article__link {
+  display: inline-block; /* sinon l'effet de pression ne s'applique pas */
+  margin: -2px 0 -4px;
+  padding: 2px 0 4px;
+  color: var(--light);
+  white-space: nowrap;
+}
+
+.article__link:focus-visible {
+  outline: none;
+}
+
+.article__head {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 580px;
+}
+
+.article__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Faute de place, le second texte passe à la ligne. */
+.article__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0;
+}
+
+/* Marges négatives : le trait de .link-line ne décale pas la ligne. */
+.article__copy {
+  margin: -4px 0 -6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+
+.article__copy:focus-visible {
+  outline: none;
+}
+
+.article__title {
+  margin: 0;
+  color: var(--light);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.article__lead {
+  margin: 0;
+}
+
+.article__cover {
+  --placeholder: var(--dark-secondary);
+
+  max-width: 800px;
+  aspect-ratio: 1950 / 1200;
+  border-radius: 0;
+}
+
+/* Le texte : des <h2> et des <p>, sans classe. */
+.article__text > * {
+  margin: 0;
+}
+
+.article__text > p + p {
+  margin-top: 1.2em;
+}
+
+.article__text > h2,
+.article__heading {
+  color: var(--light);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.article__text > h2 + p {
+  margin-top: 32px;
+}
+
+.article__text > p + h2 {
+  margin-top: 54px;
+}
+
+/* Un titre ne reçoit le focus que par le script (article-dock.js) : pas de contour. */
+.article :is(h1, h2):focus {
+  outline: none;
+}
+
+.article__rule {
+  width: 128px;
+  margin: 32px auto;
+  border: 0;
+  border-top: 1px solid #ffffff1a;
+}
+
+/* Entre deux blocs de l'article, déjà espacés de 40 px : 32 px de part et d'autre, comme dans le texte. */
+.article > .article__rule {
+  margin-block: -8px;
+}
+
+.article__author {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.article__photo {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+}
+
+.article__author .article__row {
+  row-gap: 0;
+}
+
+.article__bio {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.article__heading {
+  margin: 0 0 16px;
+}
+
+/* D'un bord à l'autre de la modale : les cartes ne sont pas coupées à la largeur du texte, sur
+   lequel la première et la dernière restent alignées. */
+.article__more {
+  --inset: max(var(--side), (100% - var(--column)) / 2);
+
+  width: calc(100% + 2 * var(--side));
+  max-width: none;
+}
+
+.article__more > .article__heading {
+  margin-inline: var(--inset);
+}
+
+.article__suggestions {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto; /* barre de défilement masquée : base/reset.css */
+  -webkit-user-select: none; /* se glisse à la souris (core/drag-scroll.js) */
+  user-select: none;
+  overscroll-behavior-x: contain; /* arrivé au bord, le geste ne doit pas revenir à la page précédente */
+  margin: 0;
+  padding: 0 var(--inset);
+  scroll-padding-inline: var(--inset);
+  list-style: none;
+}
+
+.article__suggestions > li {
+  flex: 0 0 244px;
+}
+
+@media (max-width: 720px) {
+  .article {
+    padding-block: 80px calc(40px + var(--dock-space, 0px));
+  }
+
+  .article__title {
+    font-size: 26px;
+  }
+}

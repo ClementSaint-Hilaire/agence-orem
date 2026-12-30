@@ -1,0 +1,9 @@
+<!-- Carte d'article. slug : unique dans la page. date : AAAA-MM-JJ ; jour : la même, telle qu'affichée. -->
+<a class="article-card" href="{{ href }}" data-cursor-shape="expand" aria-labelledby="article-{{ slug }}" aria-describedby="article-{{ slug }}-infos">
+  <!-- @include media src="{{ src }}" alt="" loading="{{ loading }}" priority="{{ priority }}" class="article-card__media" -->
+  <div class="article-card__meta" id="article-{{ slug }}-infos">
+    <span class="article-card__category">{{ categorie }}</span>
+    <time datetime="{{ date }}">{{ jour }}</time>
+  </div>
+  <h2 class="article-card__title" id="article-{{ slug }}">{{ title }}</h2>
+</a>
